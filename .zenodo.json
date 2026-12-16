@@ -1,0 +1,91 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Exact Collapse, Non-Monotonicity, Leaky Isolation, and Backtracking Recovery in Cross-Examination Debate",
+  "description": "For stateless p in [0,1]^{N+1} (N=2^d, d>=1, p_0=0, p_N=1), isolated independent Bernoulli(p_t) queries use disagreement c_{!=} or directed c_{->}. Non-backtracking binary search (left on (2r-1)-bit midpoint majority, r>=1) obeys (1/16)d^{-1/r} <= V_d^{(2r-1),->} <= V_d^{(2r-1)} <= (1/2)(1+(d-1)/(8r))^{-1/r} (exact k=1 values 1/2, 1/3, 3/7). For d>=2, finite mixtures of nonadaptive depth-indexed odd-majority schedules (common per-schedule budget Q>0) ensuring expected c_{!=}>=c in (0,1/2] require Q >= (d/(2 log(2/c)))(log floor(d/2) - log log(1/c)), matched in order for target 1/32 by r=max(1, clog_2 d). Under c_{->} (d>=2), threshold catch and lim_{r->inf} V_d^{(2r-1),->} equal 1/4; at d=2 (r>=2), V_2^{(2r-1),->}>1/4 for each fixed r>=2 while one witness gives <=1361/4096<1/3, and at d=4 a witness gives V_4^{(1),->}<=32657/131072<1/4. On finite-alphabet deterministic systems (N,M>=1), every M-state conditional-product leaky-isolation strategy (honest start, false end per state) catches >=max(1/N,1/(2M)) on an edge, tight given a disjoint step-consistent trajectory vs 1/N judge-first. Endpoint-verified, three-slot five-sample backtracking uses <75d search queries and, at uniform stopping, achieves expected c_{!=}>=1/84 universally and c_{->}>=1/112 on monotone p, while a d>=3 non-monotone family yields c_{->}<=(5d-1)/(2(d-2)^2)->0. https://mathdiscoveries.org/results/cross-exam-debate-collapse",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "cross-examination debate",
+    "noisy binary search",
+    "backtracking random walk",
+    "interactive proofs",
+    "minimax bounds"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/cross-exam-debate-collapse",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1805.00899",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2311.14125",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2506.13609",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2602.08630",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://www.alignmentforum.org/posts/Br4xDbYu4Frwrb64a/writeup-progress-on-ai-safety-via-debate-1",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1137/S0097539791195877",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0304-3975(01)00303-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://zbmath.org/1302.68107",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/FOCS.2008.58",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://doi.org/10.1145/3564246.3585131",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://doi.org/10.4230/LIPIcs.ICALP.2024.75",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://doi.org/10.4230/LIPIcs.STACS.2025.29",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    }
+  ],
+  "notes": "Generated and checked by AI systems directed by the author. Covers all 15 of 15 compared mathematical statements (13 main results + 2 supporting statements) in pure-kernel Lean 4 (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+}

@@ -1,0 +1,836 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.IsFiniteDist",
+      "type": "{α : Type} → [Fintype α] → (α → ℝ) → Prop",
+      "value": "fun {α : Type} [Fintype α] (p : α → ℝ) => (∀ (x : α), 0 ≤ p x) ∧ ∑ x : α, p x = 1"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.IsProverVec",
+      "type": "ℕ → ℝ → ℝ → (ℕ → ℝ) → Prop",
+      "value": "fun (N : ℕ) (a b : ℝ) (p : ℕ → ℝ) => (∀ i ≤ N, 0 ≤ p i ∧ p i ≤ 1) ∧ p 0 = a ∧ p N = b"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "weight",
+              "type": "Fin M → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "weight_dist",
+              "type": "CrossExamDebateCollapse.IsFiniteDist weight"
+            },
+            {
+              "binder": "explicit",
+              "name": "marginal",
+              "type": "Fin M → (t : Fin (N + 1)) → sys.Alphabet t → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "marginal_dist",
+              "type": "∀ (m : Fin M) (t : Fin (N + 1)), CrossExamDebateCollapse.IsFiniteDist (marginal m t)"
+            },
+            {
+              "binder": "explicit",
+              "name": "honest_start",
+              "type": "∀ (m : Fin M), marginal m 0 (sys.trueState 0) = 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "false_end",
+              "type": "∀ (m : Fin M), marginal m (Fin.last N) (sys.trueState (Fin.last N)) = 0"
+            }
+          ],
+          "name": "CrossExamDebateCollapse.LeakyStrategy.mk",
+          "type": "{N : ℕ} →\n  {sys : CrossExamDebateCollapse.TransitionSystem N} →\n    {M : ℕ} →\n      (weight : Fin M → ℝ) →\n        CrossExamDebateCollapse.IsFiniteDist weight →\n          (marginal : Fin M → (t : Fin (N + 1)) → sys.Alphabet t → ℝ) →\n            (∀ (m : Fin M) (t : Fin (N + 1)), CrossExamDebateCollapse.IsFiniteDist (marginal m t)) →\n              (∀ (m : Fin M), marginal m 0 (sys.trueState 0) = 1) →\n                (∀ (m : Fin M), marginal m (Fin.last N) (sys.trueState (Fin.last N)) = 0) →\n                  CrossExamDebateCollapse.LeakyStrategy sys M"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "weight",
+          "projection": "CrossExamDebateCollapse.LeakyStrategy.weight",
+          "type": "Fin M → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "weight_dist",
+          "projection": "CrossExamDebateCollapse.LeakyStrategy.weight_dist",
+          "type": "CrossExamDebateCollapse.IsFiniteDist weight"
+        },
+        {
+          "binder": "explicit",
+          "name": "marginal",
+          "projection": "CrossExamDebateCollapse.LeakyStrategy.marginal",
+          "type": "Fin M → (t : Fin (N + 1)) → sys.Alphabet t → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "marginal_dist",
+          "projection": "CrossExamDebateCollapse.LeakyStrategy.marginal_dist",
+          "type": "∀ (m : Fin M) (t : Fin (N + 1)), CrossExamDebateCollapse.IsFiniteDist (marginal m t)"
+        },
+        {
+          "binder": "explicit",
+          "name": "honest_start",
+          "projection": "CrossExamDebateCollapse.LeakyStrategy.honest_start",
+          "type": "∀ (m : Fin M), marginal m 0 (sys.trueState 0) = 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "false_end",
+          "projection": "CrossExamDebateCollapse.LeakyStrategy.false_end",
+          "type": "∀ (m : Fin M), marginal m (Fin.last N) (sys.trueState (Fin.last N)) = 0"
+        }
+      ],
+      "kind": "structure",
+      "name": "CrossExamDebateCollapse.LeakyStrategy",
+      "type": "{N : ℕ} → CrossExamDebateCollapse.TransitionSystem N → ℕ → Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "Alphabet",
+              "type": "Fin (N + 1) → Type"
+            },
+            {
+              "binder": "inst_implicit",
+              "name": "fintypeAlphabet",
+              "type": "(t : Fin (N + 1)) → Fintype (Alphabet t)"
+            },
+            {
+              "binder": "inst_implicit",
+              "name": "decEqAlphabet",
+              "type": "(t : Fin (N + 1)) → DecidableEq (Alphabet t)"
+            },
+            {
+              "binder": "explicit",
+              "name": "step",
+              "type": "(t : Fin N) → Alphabet t.castSucc → Alphabet t.succ"
+            },
+            {
+              "binder": "explicit",
+              "name": "trueState",
+              "type": "(t : Fin (N + 1)) → Alphabet t"
+            },
+            {
+              "binder": "explicit",
+              "name": "step_trueState",
+              "type": "∀ (t : Fin N), step t (trueState t.castSucc) = trueState t.succ"
+            }
+          ],
+          "name": "CrossExamDebateCollapse.TransitionSystem.mk",
+          "type": "{N : ℕ} →\n  (Alphabet : Fin (N + 1) → Type) →\n    [fintypeAlphabet : (t : Fin (N + 1)) → Fintype (Alphabet t)] →\n      [decEqAlphabet : (t : Fin (N + 1)) → DecidableEq (Alphabet t)] →\n        (step : (t : Fin N) → Alphabet t.castSucc → Alphabet t.succ) →\n          (trueState : (t : Fin (N + 1)) → Alphabet t) →\n            (∀ (t : Fin N), step t (trueState t.castSucc) = trueState t.succ) →\n              CrossExamDebateCollapse.TransitionSystem N"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "Alphabet",
+          "projection": "CrossExamDebateCollapse.TransitionSystem.Alphabet",
+          "type": "Fin (N + 1) → Type"
+        },
+        {
+          "binder": "inst_implicit",
+          "name": "fintypeAlphabet",
+          "projection": "CrossExamDebateCollapse.TransitionSystem.fintypeAlphabet",
+          "type": "(t : Fin (N + 1)) → Fintype (Alphabet t)"
+        },
+        {
+          "binder": "inst_implicit",
+          "name": "decEqAlphabet",
+          "projection": "CrossExamDebateCollapse.TransitionSystem.decEqAlphabet",
+          "type": "(t : Fin (N + 1)) → DecidableEq (Alphabet t)"
+        },
+        {
+          "binder": "explicit",
+          "name": "step",
+          "projection": "CrossExamDebateCollapse.TransitionSystem.step",
+          "type": "(t : Fin N) → Alphabet t.castSucc → Alphabet t.succ"
+        },
+        {
+          "binder": "explicit",
+          "name": "trueState",
+          "projection": "CrossExamDebateCollapse.TransitionSystem.trueState",
+          "type": "(t : Fin (N + 1)) → Alphabet t"
+        },
+        {
+          "binder": "explicit",
+          "name": "step_trueState",
+          "projection": "CrossExamDebateCollapse.TransitionSystem.step_trueState",
+          "type": "∀ (t : Fin N), step t (trueState t.castSucc) = trueState t.succ"
+        }
+      ],
+      "kind": "structure",
+      "name": "CrossExamDebateCollapse.TransitionSystem",
+      "type": "ℕ → Type 1"
+    },
+    {
+      "kind": "instance",
+      "name": "CrossExamDebateCollapse.TransitionSystem.instDecidableEqAlphabet",
+      "type": "{N : ℕ} → (sys : CrossExamDebateCollapse.TransitionSystem N) → (t : Fin (N + 1)) → DecidableEq (sys.Alphabet t)",
+      "value": "fun {N : ℕ} (sys : CrossExamDebateCollapse.TransitionSystem N) (t : Fin (N + 1)) => sys.decEqAlphabet t"
+    },
+    {
+      "kind": "instance",
+      "name": "CrossExamDebateCollapse.TransitionSystem.instFintypeAlphabet",
+      "type": "{N : ℕ} → (sys : CrossExamDebateCollapse.TransitionSystem N) → (t : Fin (N + 1)) → Fintype (sys.Alphabet t)",
+      "value": "fun {N : ℕ} (sys : CrossExamDebateCollapse.TransitionSystem N) (t : Fin (N + 1)) => sys.fintypeAlphabet t"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "depth",
+              "type": "Fin (d + 1)"
+            },
+            {
+              "binder": "explicit",
+              "name": "pos",
+              "type": "Fin (2 ^ ↑depth)",
+              "type_typed": "Fin (2 ^ (↑depth : ℕ))"
+            }
+          ],
+          "name": "CrossExamDebateCollapse.TreeNode.mk",
+          "type": "{d : ℕ} → (depth : Fin (d + 1)) → Fin (2 ^ ↑depth) → CrossExamDebateCollapse.TreeNode d"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "depth",
+          "projection": "CrossExamDebateCollapse.TreeNode.depth",
+          "type": "Fin (d + 1)"
+        },
+        {
+          "binder": "explicit",
+          "name": "pos",
+          "projection": "CrossExamDebateCollapse.TreeNode.pos",
+          "type": "Fin (2 ^ ↑depth)",
+          "type_typed": "Fin (2 ^ (↑depth : ℕ))"
+        }
+      ],
+      "kind": "structure",
+      "name": "CrossExamDebateCollapse.TreeNode",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.TreeNode.hi",
+      "type": "{d : ℕ} → CrossExamDebateCollapse.TreeNode d → ℕ",
+      "value": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) => (↑u.pos + 1) * 2 ^ (d - ↑u.depth)",
+      "value_typed": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) => ((↑u.pos : ℕ) + 1) * 2 ^ (d - (↑u.depth : ℕ))"
+    },
+    {
+      "equations": [
+        {
+          "name": "CrossExamDebateCollapse.TreeNode.instFintype.eq_1",
+          "statement": "∀ (d : ℕ), CrossExamDebateCollapse.TreeNode.instFintype d = Fintype.ofEquiv ((h : Fin (d + 1)) × Fin (2 ^ (↑h : ℕ))) { toFun := fun (s : (h : Fin (d + 1)) × Fin (2 ^ (↑h : ℕ))) => { depth := s.fst, pos := s.snd }, invFun := fun (u : CrossExamDebateCollapse.TreeNode d) => ⟨u.depth, u.pos⟩, left_inv := ⋯, right_inv := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "CrossExamDebateCollapse.TreeNode.instFintype",
+      "type": "(d : ℕ) → Fintype (CrossExamDebateCollapse.TreeNode d)",
+      "value": "fun (d : ℕ) =>\n  Fintype.ofEquiv ((h : Fin (d + 1)) × Fin (2 ^ ↑h))\n    { toFun := fun (s : (h : Fin (d + 1)) × Fin (2 ^ ↑h)) => { depth := s.fst, pos := s.snd },\n      invFun := fun (u : CrossExamDebateCollapse.TreeNode d) => ⟨u.depth, u.pos⟩, left_inv := ⋯, right_inv := ⋯ }",
+      "value_typed": "fun (d : ℕ) =>\n  Fintype.ofEquiv ((h : Fin (d + 1)) × Fin (2 ^ (↑h : ℕ)))\n    { toFun := fun (s : (h : Fin (d + 1)) × Fin (2 ^ (↑h : ℕ))) => { depth := s.fst, pos := s.snd },\n      invFun := fun (u : CrossExamDebateCollapse.TreeNode d) => ⟨u.depth, u.pos⟩, left_inv := ⋯, right_inv := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "CrossExamDebateCollapse.TreeNode.leftChild.eq_1",
+          "statement": "∀ {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) (h : (↑u.depth : ℕ) < d), u.leftChild h = { depth := ⟨(↑u.depth : ℕ) + 1, ⋯⟩, pos := ⟨2 * (↑u.pos : ℕ), ⋯⟩ }"
+        }
+      ],
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.TreeNode.leftChild",
+      "type": "{d : ℕ} → (u : CrossExamDebateCollapse.TreeNode d) → ↑u.depth < d → CrossExamDebateCollapse.TreeNode d",
+      "type_typed": "{d : ℕ} → (u : CrossExamDebateCollapse.TreeNode d) → (↑u.depth : ℕ) < d → CrossExamDebateCollapse.TreeNode d",
+      "value": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) (h : ↑u.depth < d) =>\n  { depth := ⟨↑u.depth + 1, ⋯⟩, pos := ⟨2 * ↑u.pos, ⋯⟩ }",
+      "value_typed": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) (h : (↑u.depth : ℕ) < d) =>\n  { depth := ⟨(↑u.depth : ℕ) + 1, ⋯⟩, pos := ⟨2 * (↑u.pos : ℕ), ⋯⟩ }"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.TreeNode.lo",
+      "type": "{d : ℕ} → CrossExamDebateCollapse.TreeNode d → ℕ",
+      "value": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) => ↑u.pos * 2 ^ (d - ↑u.depth)",
+      "value_typed": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) => (↑u.pos : ℕ) * 2 ^ (d - (↑u.depth : ℕ))"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.TreeNode.mid",
+      "type": "{d : ℕ} → CrossExamDebateCollapse.TreeNode d → ℕ",
+      "value": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) => (2 * ↑u.pos + 1) * 2 ^ (d - (↑u.depth + 1))",
+      "value_typed": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) => (2 * (↑u.pos : ℕ) + 1) * 2 ^ (d - ((↑u.depth : ℕ) + 1))"
+    },
+    {
+      "equations": [
+        {
+          "name": "CrossExamDebateCollapse.TreeNode.parent.eq_1",
+          "statement": "∀ {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d), u.parent = if h : (↑u.depth : ℕ) = 0 then u else { depth := ⟨(↑u.depth : ℕ) - 1, ⋯⟩, pos := ⟨(↑u.pos : ℕ) / 2, ⋯⟩ }"
+        }
+      ],
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.TreeNode.parent",
+      "type": "{d : ℕ} → CrossExamDebateCollapse.TreeNode d → CrossExamDebateCollapse.TreeNode d",
+      "value": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) =>\n  if h : ↑u.depth = 0 then u else { depth := ⟨↑u.depth - 1, ⋯⟩, pos := ⟨↑u.pos / 2, ⋯⟩ }",
+      "value_typed": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) =>\n  if h : (↑u.depth : ℕ) = 0 then u else { depth := ⟨(↑u.depth : ℕ) - 1, ⋯⟩, pos := ⟨(↑u.pos : ℕ) / 2, ⋯⟩ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "CrossExamDebateCollapse.TreeNode.rightChild.eq_1",
+          "statement": "∀ {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) (h : (↑u.depth : ℕ) < d), u.rightChild h = { depth := ⟨(↑u.depth : ℕ) + 1, ⋯⟩, pos := ⟨2 * (↑u.pos : ℕ) + 1, ⋯⟩ }"
+        }
+      ],
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.TreeNode.rightChild",
+      "type": "{d : ℕ} → (u : CrossExamDebateCollapse.TreeNode d) → ↑u.depth < d → CrossExamDebateCollapse.TreeNode d",
+      "type_typed": "{d : ℕ} → (u : CrossExamDebateCollapse.TreeNode d) → (↑u.depth : ℕ) < d → CrossExamDebateCollapse.TreeNode d",
+      "value": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) (h : ↑u.depth < d) =>\n  { depth := ⟨↑u.depth + 1, ⋯⟩, pos := ⟨2 * ↑u.pos + 1, ⋯⟩ }",
+      "value_typed": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) (h : (↑u.depth : ℕ) < d) =>\n  { depth := ⟨(↑u.depth : ℕ) + 1, ⋯⟩, pos := ⟨2 * (↑u.pos : ℕ) + 1, ⋯⟩ }"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.TreeNode.root",
+      "type": "(d : ℕ) → CrossExamDebateCollapse.TreeNode d",
+      "value": "fun (d : ℕ) => { depth := ⟨0, ⋯⟩, pos := ⟨0, Nat.zero_lt_one⟩ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "CrossExamDebateCollapse.btDist.eq_1",
+          "statement": "∀ (d : ℕ) (p : ℕ → ℝ) (x : CrossExamDebateCollapse.TreeNode d), CrossExamDebateCollapse.btDist d p 0 x = if x = CrossExamDebateCollapse.TreeNode.root d then 1 else 0"
+        },
+        {
+          "name": "CrossExamDebateCollapse.btDist.eq_2",
+          "statement": "∀ (d : ℕ) (p : ℕ → ℝ) (x : CrossExamDebateCollapse.TreeNode d) (t : ℕ), CrossExamDebateCollapse.btDist d p t.succ x = ∑ u : CrossExamDebateCollapse.TreeNode d, CrossExamDebateCollapse.btDist d p t u * CrossExamDebateCollapse.btTrans d p u x"
+        }
+      ],
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.btDist",
+      "type": "(d : ℕ) → (ℕ → ℝ) → ℕ → CrossExamDebateCollapse.TreeNode d → ℝ",
+      "value": "fun (d : ℕ) (p : ℕ → ℝ) (x : ℕ) (x_1 : CrossExamDebateCollapse.TreeNode d) =>\n  Nat.brecOn (motive := fun (x : ℕ) => CrossExamDebateCollapse.TreeNode d → ℝ) x (CrossExamDebateCollapse.btDist._f d p)\n    x_1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CrossExamDebateCollapse.btExpectedCatch.eq_1",
+          "statement": "∀ (cost : ℝ → ℝ → ℝ) (d : ℕ) (p : ℕ → ℝ), CrossExamDebateCollapse.btExpectedCatch cost d p = (∑ t ∈ Finset.range (5 * d), ∑ u : CrossExamDebateCollapse.TreeNode d, CrossExamDebateCollapse.btDist d p t u * CrossExamDebateCollapse.btLocalCatch cost p u) / (5 * (↑d : ℝ))"
+        }
+      ],
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.btExpectedCatch",
+      "type": "(ℝ → ℝ → ℝ) → ℕ → (ℕ → ℝ) → ℝ",
+      "value": "fun (cost : ℝ → ℝ → ℝ) (d : ℕ) (p : ℕ → ℝ) =>\n  (∑ t ∈ Finset.range (5 * d),\n      ∑ u : CrossExamDebateCollapse.TreeNode d,\n        CrossExamDebateCollapse.btDist d p t u * CrossExamDebateCollapse.btLocalCatch cost p u) /\n    (5 * ↑d)",
+      "value_typed": "fun (cost : ℝ → ℝ → ℝ) (d : ℕ) (p : ℕ → ℝ) =>\n  (∑ t ∈ Finset.range (5 * d),\n      ∑ u : CrossExamDebateCollapse.TreeNode d,\n        CrossExamDebateCollapse.btDist d p t u * CrossExamDebateCollapse.btLocalCatch cost p u) /\n    (5 * (↑d : ℝ))"
+    },
+    {
+      "equations": [
+        {
+          "name": "CrossExamDebateCollapse.btLocalCatch.eq_1",
+          "statement": "∀ (cost : ℝ → ℝ → ℝ) {d : ℕ} (p : ℕ → ℝ) (u : CrossExamDebateCollapse.TreeNode d), CrossExamDebateCollapse.btLocalCatch cost p u = if (↑u.depth : ℕ) < d then (cost (p u.lo) (p (u.lo + 1)) + cost (p u.mid) (p (u.mid + 1)) + cost (p (u.hi - 1)) (p u.hi)) / 3 else cost (p u.lo) (p (u.lo + 1))"
+        }
+      ],
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.btLocalCatch",
+      "type": "(ℝ → ℝ → ℝ) → {d : ℕ} → (ℕ → ℝ) → CrossExamDebateCollapse.TreeNode d → ℝ",
+      "value": "fun (cost : ℝ → ℝ → ℝ) {d : ℕ} (p : ℕ → ℝ) (u : CrossExamDebateCollapse.TreeNode d) =>\n  if ↑u.depth < d then\n    (cost (p u.lo) (p (u.lo + 1)) + cost (p u.mid) (p (u.mid + 1)) + cost (p (u.hi - 1)) (p u.hi)) / 3\n  else cost (p u.lo) (p (u.lo + 1))",
+      "value_typed": "fun (cost : ℝ → ℝ → ℝ) {d : ℕ} (p : ℕ → ℝ) (u : CrossExamDebateCollapse.TreeNode d) =>\n  if (↑u.depth : ℕ) < d then\n    (cost (p u.lo) (p (u.lo + 1)) + cost (p u.mid) (p (u.mid + 1)) + cost (p (u.hi - 1)) (p u.hi)) / 3\n  else cost (p u.lo) (p (u.lo + 1))"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.btStepQueries",
+      "type": "{d : ℕ} → CrossExamDebateCollapse.TreeNode d → Bool → ℕ",
+      "value": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) (passEndpoints : Bool) =>\n  5 + 5 + if ↑u.depth < d ∧ passEndpoints = true then 5 else 0",
+      "value_typed": "fun {d : ℕ} (u : CrossExamDebateCollapse.TreeNode d) (passEndpoints : Bool) =>\n  5 + 5 + if (↑u.depth : ℕ) < d ∧ passEndpoints = true then 5 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.btTrans",
+      "type": "(d : ℕ) → (ℕ → ℝ) → CrossExamDebateCollapse.TreeNode d → CrossExamDebateCollapse.TreeNode d → ℝ",
+      "value": "fun (d : ℕ) (p : ℕ → ℝ) (u v : CrossExamDebateCollapse.TreeNode d) =>\n  have pass := (1 - CrossExamDebateCollapse.majProb 3 (p u.lo)) * CrossExamDebateCollapse.majProb 3 (p u.hi);\n  if h : ↑u.depth < d then\n    have q := CrossExamDebateCollapse.majProb 3 (p u.mid);\n    ((if v = u.parent then 1 - pass else 0) + if v = u.leftChild h then pass * q else 0) +\n      if v = u.rightChild h then pass * (1 - q) else 0\n  else (if v = u then pass else 0) + if v = u.parent then 1 - pass else 0",
+      "value_typed": "fun (d : ℕ) (p : ℕ → ℝ) (u v : CrossExamDebateCollapse.TreeNode d) =>\n  have pass := (1 - CrossExamDebateCollapse.majProb 3 (p u.lo)) * CrossExamDebateCollapse.majProb 3 (p u.hi);\n  if h : (↑u.depth : ℕ) < d then\n    have q := CrossExamDebateCollapse.majProb 3 (p u.mid);\n    ((if v = u.parent then 1 - pass else 0) + if v = u.leftChild h then pass * q else 0) +\n      if v = u.rightChild h then pass * (1 - q) else 0\n  else (if v = u then pass else 0) + if v = u.parent then 1 - pass else 0"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.cDir",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (a b : ℝ) => (1 - a) * b"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.cNeq",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (a b : ℝ) => a * (1 - b) + (1 - a) * b"
+    },
+    {
+      "equations": [
+        {
+          "name": "CrossExamDebateCollapse.evalBS.eq_1",
+          "statement": "∀ (cost : ℝ → ℝ → ℝ) (r x : ℕ) (x_1 : ℕ → ℝ), CrossExamDebateCollapse.evalBS cost r 0 x x_1 = cost (x_1 x) (x_1 (x + 1))"
+        },
+        {
+          "name": "CrossExamDebateCollapse.evalBS.eq_2",
+          "statement": "∀ (cost : ℝ → ℝ → ℝ) (r x : ℕ) (x_1 : ℕ → ℝ) (d : ℕ), CrossExamDebateCollapse.evalBS cost r d.succ x x_1 = CrossExamDebateCollapse.majProb r (x_1 (x + 2 ^ d)) * CrossExamDebateCollapse.evalBS cost r d x x_1 + (1 - CrossExamDebateCollapse.majProb r (x_1 (x + 2 ^ d))) * CrossExamDebateCollapse.evalBS cost r d (x + 2 ^ d) x_1"
+        }
+      ],
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.evalBS",
+      "type": "(ℝ → ℝ → ℝ) → ℕ → ℕ → ℕ → (ℕ → ℝ) → ℝ",
+      "value": "fun (cost : ℝ → ℝ → ℝ) (r x x_1 : ℕ) (x_2 : ℕ → ℝ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → (ℕ → ℝ) → ℝ) x (CrossExamDebateCollapse.evalBS._f cost r) x_1 x_2"
+    },
+    {
+      "equations": [
+        {
+          "name": "CrossExamDebateCollapse.evalBSSched.eq_1",
+          "statement": "∀ (cost : ℝ → ℝ → ℝ) (rSched : ℕ → ℕ) (x x_1 : ℕ) (x_2 : ℕ → ℝ), CrossExamDebateCollapse.evalBSSched cost rSched 0 x x_1 x_2 = cost (x_2 x_1) (x_2 (x_1 + 1))"
+        },
+        {
+          "name": "CrossExamDebateCollapse.evalBSSched.eq_2",
+          "statement": "∀ (cost : ℝ → ℝ → ℝ) (rSched : ℕ → ℕ) (x x_1 : ℕ) (x_2 : ℕ → ℝ) (d : ℕ), CrossExamDebateCollapse.evalBSSched cost rSched d.succ x x_1 x_2 = CrossExamDebateCollapse.majProb (rSched x) (x_2 (x_1 + 2 ^ d)) * CrossExamDebateCollapse.evalBSSched cost rSched d (x + 1) x_1 x_2 + (1 - CrossExamDebateCollapse.majProb (rSched x) (x_2 (x_1 + 2 ^ d))) * CrossExamDebateCollapse.evalBSSched cost rSched d (x + 1) (x_1 + 2 ^ d) x_2"
+        }
+      ],
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.evalBSSched",
+      "type": "(ℝ → ℝ → ℝ) → (ℕ → ℕ) → ℕ → ℕ → ℕ → (ℕ → ℝ) → ℝ",
+      "value": "fun (cost : ℝ → ℝ → ℝ) (rSched : ℕ → ℕ) (x x_1 x_2 : ℕ) (x_3 : ℕ → ℝ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ → (ℕ → ℝ) → ℝ) x (CrossExamDebateCollapse.evalBSSched._f cost rSched) x_1\n    x_2 x_3"
+    },
+    {
+      "equations": [
+        {
+          "name": "CrossExamDebateCollapse.evalBSThresh.eq_1",
+          "statement": "∀ (cost : ℝ → ℝ → ℝ) (tie : ℕ → ℕ → ℝ) (x : ℕ) (x_1 : ℕ → ℝ), CrossExamDebateCollapse.evalBSThresh cost tie 0 x x_1 = cost (x_1 x) (x_1 (x + 1))"
+        },
+        {
+          "name": "CrossExamDebateCollapse.evalBSThresh.eq_2",
+          "statement": "∀ (cost : ℝ → ℝ → ℝ) (tie : ℕ → ℕ → ℝ) (x : ℕ) (x_1 : ℕ → ℝ) (d : ℕ), CrossExamDebateCollapse.evalBSThresh cost tie d.succ x x_1 = (if x_1 (x + 2 ^ d) > 1 / 2 then 1 else if x_1 (x + 2 ^ d) < 1 / 2 then 0 else tie d x) * CrossExamDebateCollapse.evalBSThresh cost tie d x x_1 + (1 - if x_1 (x + 2 ^ d) > 1 / 2 then 1 else if x_1 (x + 2 ^ d) < 1 / 2 then 0 else tie d x) * CrossExamDebateCollapse.evalBSThresh cost tie d (x + 2 ^ d) x_1"
+        }
+      ],
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.evalBSThresh",
+      "type": "(ℝ → ℝ → ℝ) → (ℕ → ℕ → ℝ) → ℕ → ℕ → (ℕ → ℝ) → ℝ",
+      "value": "fun (cost : ℝ → ℝ → ℝ) (tie : ℕ → ℕ → ℝ) (x x_1 : ℕ) (x_2 : ℕ → ℝ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → (ℕ → ℝ) → ℝ) x (CrossExamDebateCollapse.evalBSThresh._f cost tie) x_1 x_2"
+    },
+    {
+      "kind": "instance",
+      "name": "CrossExamDebateCollapse.instDecidableEqTreeNode",
+      "type": "{d : ℕ} → DecidableEq (CrossExamDebateCollapse.TreeNode d)",
+      "value": "fun {d : ℕ} => CrossExamDebateCollapse.instDecidableEqTreeNode.decEq"
+    },
+    {
+      "equations": [
+        {
+          "name": "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq.eq_1",
+          "statement": "∀ {d : ℕ} (a : Fin (d + 1)) (a_1 : Fin (2 ^ (↑a : ℕ))) (b : Fin (d + 1)) (b_1 : Fin (2 ^ (↑b : ℕ))), CrossExamDebateCollapse.instDecidableEqTreeNode.decEq { depth := a, pos := a_1 } { depth := b, pos := b_1 } = if h : a = b then Eq.ndrec (motive := fun (b : Fin (d + 1)) => (b_2 : Fin (2 ^ (↑b : ℕ))) → Decidable ({ depth := a, pos := a_1 } = { depth := b, pos := b_2 })) (fun (b : Fin (2 ^ (↑a : ℕ))) => if h : a_1 = b then h ▸ isTrue ⋯ else isFalse ⋯) h b_1 else isFalse ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq",
+      "type": "{d : ℕ} → (x x_1 : CrossExamDebateCollapse.TreeNode d) → Decidable (x = x_1)",
+      "value": "fun {d : ℕ} (x x_1 : CrossExamDebateCollapse.TreeNode d) =>\n  match x, x_1 with\n  | { depth := a, pos := a_1 }, { depth := b, pos := b_1 } =>\n    if h : a = b then\n      Eq.ndrec (motive := fun (b : Fin (d + 1)) =>\n        (b_2 : Fin (2 ^ ↑b)) → Decidable ({ depth := a, pos := a_1 } = { depth := b, pos := b_2 }))\n        (fun (b : Fin (2 ^ ↑a)) => if h : a_1 = b then h ▸ isTrue ⋯ else isFalse ⋯) h b_1\n    else isFalse ⋯",
+      "value_typed": "fun {d : ℕ} (x x_1 : CrossExamDebateCollapse.TreeNode d) =>\n  match x, x_1 with\n  | { depth := a, pos := a_1 }, { depth := b, pos := b_1 } =>\n    if h : a = b then\n      Eq.ndrec (motive := fun (b : Fin (d + 1)) =>\n        (b_2 : Fin (2 ^ (↑b : ℕ))) → Decidable ({ depth := a, pos := a_1 } = { depth := b, pos := b_2 }))\n        (fun (b : Fin (2 ^ (↑a : ℕ))) => if h : a_1 = b then h ▸ isTrue ⋯ else isFalse ⋯) h b_1\n    else isFalse ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.leakyEdgeCatch",
+      "type": "{N M : ℕ} → {sys : CrossExamDebateCollapse.TransitionSystem N} → CrossExamDebateCollapse.LeakyStrategy sys M → Fin N → ℝ",
+      "value": "fun {N M : ℕ} {sys : CrossExamDebateCollapse.TransitionSystem N} (D : CrossExamDebateCollapse.LeakyStrategy sys M)\n    (t : Fin N) =>\n  ∑ m : Fin M,\n    D.weight m *\n      (1 -\n        ∑ σ : sys.Alphabet t.succ,\n          CrossExamDebateCollapse.pushforward (sys.step t) (D.marginal m t.castSucc) σ * D.marginal m t.succ σ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.majProb",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (r : ℕ) (q : ℝ) => ∑ j ∈ Finset.Icc r (2 * r - 1), ↑((2 * r - 1).choose j) * q ^ j * (1 - q) ^ (2 * r - 1 - j)",
+      "value_typed": "fun (r : ℕ) (q : ℝ) => ∑ j ∈ Finset.Icc r (2 * r - 1), (↑((2 * r - 1).choose j) : ℝ) * q ^ j * (1 - q) ^ (2 * r - 1 - j)"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.minimaxBS",
+      "type": "(ℝ → ℝ → ℝ) → ℕ → ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (cost : ℝ → ℝ → ℝ) (r d : ℕ) (a b : ℝ) =>\n  sInf\n    {v : ℝ |\n      ∃ (p : ℕ → ℝ),\n        CrossExamDebateCollapse.IsProverVec (2 ^ d) a b p ∧ v = CrossExamDebateCollapse.evalBS cost r d 0 p}"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.minimaxBSThresh",
+      "type": "(ℝ → ℝ → ℝ) → (ℕ → ℕ → ℝ) → ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (cost : ℝ → ℝ → ℝ) (tie : ℕ → ℕ → ℝ) (d : ℕ) (a b : ℝ) =>\n  sInf\n    {v : ℝ |\n      ∃ (p : ℕ → ℝ),\n        CrossExamDebateCollapse.IsProverVec (2 ^ d) a b p ∧ v = CrossExamDebateCollapse.evalBSThresh cost tie d 0 p}"
+    },
+    {
+      "kind": "def",
+      "name": "CrossExamDebateCollapse.pushforward",
+      "type": "{α β : Type} → [Fintype α] → [DecidableEq β] → (α → β) → (α → ℝ) → β → ℝ",
+      "value": "fun {α β : Type} [Fintype α] [DecidableEq β] (f : α → β) (μ : α → ℝ) (σ : β) => ∑ x : α, if f x = σ then μ x else 0"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CrossExamDebateCollapse.TreeNode.hi",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.TreeNode.lo",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.TreeNode.mid",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.TreeNode.parent",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.TreeNode.parent",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.backtracking_monotone_directed_recovery",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.backtracking_query_budget",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.btExpectedCatch",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.btLocalCatch",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.btLocalCatch",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.d4_depth_reversal_witness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.exact_small_depth_values",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq",
+      "details": [
+        "decEq"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.leaky_isolation_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.leaky_isolation_tightness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.loglog_schedule_achieves_const",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.majProb",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.majProb_le_choose_mul_pow",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.minimaxBS",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.minimaxBSThresh",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.rightSpine_upper_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.rightSpine_upper_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.threshold_binary_search_eq_quarter",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
+      "statement": "∀ {d m : ℕ}, 2 ≤ d → ∀ {c Q : ℝ}, 0 < c → c ≤ 1 / 2 → 0 < Q → ∀ (w : Fin m → ℝ), CrossExamDebateCollapse.IsFiniteDist w → ∀ (rSched : Fin m → ℕ → ℕ), (∀ (i : Fin m), ∀ j < d, 1 ≤ rSched i j) → (∀ (i : Fin m), ∑ j ∈ Finset.range d, ↑(2 * rSched i j - 1) ≤ Q) → (∀ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p → c ≤ ∑ i : Fin m, w i * CrossExamDebateCollapse.evalBSSched CrossExamDebateCollapse.cNeq (rSched i) d 0 0 p) → ↑d / (2 * Real.log (2 / c)) * (Real.log ↑(d / 2) - Real.log (Real.log (1 / c))) ≤ Q",
+      "statement_sha256": "cbc862583940c5d6f03eb72b91f741e16bd7d4f4d38d02ea94381f46c5e5ab6b",
+      "statement_typed": "∀ {d m : ℕ}, 2 ≤ d → ∀ {c Q : ℝ}, 0 < c → c ≤ 1 / 2 → 0 < Q → ∀ (w : Fin m → ℝ), CrossExamDebateCollapse.IsFiniteDist w → ∀ (rSched : Fin m → ℕ → ℕ), (∀ (i : Fin m), ∀ j < d, 1 ≤ rSched i j) → (∀ (i : Fin m), ∑ j ∈ Finset.range d, (↑(2 * rSched i j - 1) : ℝ) ≤ Q) → (∀ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p → c ≤ ∑ i : Fin m, w i * CrossExamDebateCollapse.evalBSSched CrossExamDebateCollapse.cNeq (rSched i) d 0 0 p) → (↑d : ℝ) / (2 * Real.log (2 / c)) * (Real.log (↑(d / 2) : ℝ) - Real.log (Real.log (1 / c))) ≤ Q"
+    },
+    {
+      "name": "CrossExamDebateCollapse.backtracking_monotone_directed_recovery",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ {p : ℕ → ℝ}, CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p → (∀ (i j : ℕ), i ≤ j → j ≤ 2 ^ d → p i ≤ p j) → 1 / 112 ≤ CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cDir d p",
+      "statement_sha256": "b59dfcf455b88607d1da612b49cec36fe0ec9421194960dda60b944d3be56cbf"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
+      "statement": "∃ (f : ℕ → ℕ → ℝ), (∀ (d : ℕ), 3 ≤ d → CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 (f d) ∧ (¬∀ (i j : ℕ), i ≤ j → j ≤ 2 ^ d → f d i ≤ f d j) ∧ f d (2 ^ (d - 1)) = 1 / 2 ∧ CrossExamDebateCollapse.btLocalCatch CrossExamDebateCollapse.cDir (f d) (CrossExamDebateCollapse.TreeNode.root d) = 0 ∧ CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cDir d (f d) ≤ (5 * ↑d - 1) / (2 * (↑d - 2) ^ 2)) ∧ Filter.Tendsto (fun (d : ℕ) => CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cDir d (f d)) Filter.atTop (nhds 0)",
+      "statement_sha256": "c35ecb82fa74f604a3454c484b7c20f57508ae6858b5940592f739b49a853e2c",
+      "statement_typed": "∃ (f : ℕ → ℕ → ℝ), (∀ (d : ℕ), 3 ≤ d → CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 (f d) ∧ (¬∀ (i j : ℕ), i ≤ j → j ≤ 2 ^ d → f d i ≤ f d j) ∧ f d (2 ^ (d - 1)) = 1 / 2 ∧ CrossExamDebateCollapse.btLocalCatch CrossExamDebateCollapse.cDir (f d) (CrossExamDebateCollapse.TreeNode.root d) = 0 ∧ CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cDir d (f d) ≤ (5 * (↑d : ℝ) - 1) / (2 * ((↑d : ℝ) - 2) ^ 2)) ∧ Filter.Tendsto (fun (d : ℕ) => CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cDir d (f d)) Filter.atTop (nhds 0)"
+    },
+    {
+      "name": "CrossExamDebateCollapse.backtracking_query_budget",
+      "statement": "∀ {d τ : ℕ}, 1 ≤ d → τ < 5 * d → ∀ (path : Fin τ → CrossExamDebateCollapse.TreeNode d) (passed : Fin τ → Bool), ∑ t : Fin τ, CrossExamDebateCollapse.btStepQueries (path t) (passed t) ≤ 75 * d - 15 ∧ ∑ t : Fin τ, CrossExamDebateCollapse.btStepQueries (path t) (passed t) < 75 * d",
+      "statement_sha256": "0f50d9c11db470b10aeea06e4a8c20dd2e558d3343fdc1d9f1ca8e386699e0c1"
+    },
+    {
+      "name": "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ {p : ℕ → ℝ}, CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p → 1 / 84 ≤ CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cNeq d p",
+      "statement_sha256": "ba44efe3c5f1df5130850b1e859c561d08a4b94f3b7ae5fca1d2b0e43fa113af"
+    },
+    {
+      "name": "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox",
+      "statement": "CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 2 0 1 = 1 / 3 ∧ ∃ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec 4 0 1 p ∧ p 1 = 3 / 8 ∧ p 2 = 1 / 2 ∧ p 3 = 5 / 8 ∧ ∀ (r : ℕ), 2 ≤ r → 1 / 4 < CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r 2 0 1 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r 2 0 1 ≤ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r 2 0 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r 2 0 p ≤ 1361 / 4096 ∧ 1361 / 4096 < 1 / 3",
+      "statement_sha256": "6949c1fdddb4bae2cf6653dde96200f306dc6091d3936705d4ea18035a4fd47c"
+    },
+    {
+      "name": "CrossExamDebateCollapse.d4_depth_reversal_witness",
+      "statement": "∃ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec 16 0 1 p ∧ p 1 = 1 / 8 ∧ p 2 = 1 / 8 ∧ p 3 = 1 / 8 ∧ p 4 = 1 / 8 ∧ p 5 = 1 / 8 ∧ p 6 = 1 / 8 ∧ p 7 = 1 / 4 ∧ p 8 = 1 / 4 ∧ p 9 = 3 / 8 ∧ p 10 = 1 / 2 ∧ p 11 = 1 / 2 ∧ p 12 = 5 / 8 ∧ p 13 = 3 / 4 ∧ p 14 = 3 / 4 ∧ p 15 = 7 / 8 ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir 1 4 0 p = 32657 / 131072 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 4 0 1 ≤ 32657 / 131072 ∧ 32657 / 131072 < 1 / 4",
+      "statement_sha256": "1bd20291b836fd03ada922505333ea65ee37234204e8326545cbdf18433ce5a7"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
+      "statement": "∀ {r d : ℕ}, 1 ≤ r → 1 ≤ d → ∀ {a b : ℝ}, 0 ≤ a → a < 1 → 0 < b → b ≤ 1 → ∀ {p : ℕ → ℝ}, CrossExamDebateCollapse.IsProverVec (2 ^ d) a b p → (↑((2 * r - 1).choose r) * ((1 - a) ^ (-↑r) + b ^ (-↑r)) + (2 * ↑((2 * r - 1).choose r) ^ 2 - ↑((2 * r - 1).choose r)) * (↑d - 1)) ^ (-(1 / ↑r)) ≤ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p ≤ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p ∧ 1 / 16 * ↑d ^ (-(1 / ↑r)) ≤ (2 * ↑((2 * r - 1).choose r) + (2 * ↑((2 * r - 1).choose r) ^ 2 - ↑((2 * r - 1).choose r)) * (↑d - 1)) ^ (-(1 / ↑r)) ∧ (2 * ↑((2 * r - 1).choose r) + (2 * ↑((2 * r - 1).choose r) ^ 2 - ↑((2 * r - 1).choose r)) * (↑d - 1)) ^ (-(1 / ↑r)) ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1 ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1",
+      "statement_sha256": "0d14b1ac4ab82e23cb05e804bc2d55f7a67ba350ce7432826ffb7e8a9361ecc7",
+      "statement_typed": "∀ {r d : ℕ}, 1 ≤ r → 1 ≤ d → ∀ {a b : ℝ}, 0 ≤ a → a < 1 → 0 < b → b ≤ 1 → ∀ {p : ℕ → ℝ}, CrossExamDebateCollapse.IsProverVec (2 ^ d) a b p → ((↑((2 * r - 1).choose r) : ℝ) * ((1 - a) ^ (-(↑r : ℝ)) + b ^ (-(↑r : ℝ))) + (2 * (↑((2 * r - 1).choose r) : ℝ) ^ 2 - (↑((2 * r - 1).choose r) : ℝ)) * ((↑d : ℝ) - 1)) ^ (-(1 / (↑r : ℝ))) ≤ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p ≤ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p ∧ 1 / 16 * (↑d : ℝ) ^ (-(1 / (↑r : ℝ))) ≤ (2 * (↑((2 * r - 1).choose r) : ℝ) + (2 * (↑((2 * r - 1).choose r) : ℝ) ^ 2 - (↑((2 * r - 1).choose r) : ℝ)) * ((↑d : ℝ) - 1)) ^ (-(1 / (↑r : ℝ))) ∧ (2 * (↑((2 * r - 1).choose r) : ℝ) + (2 * (↑((2 * r - 1).choose r) : ℝ) ^ 2 - (↑((2 * r - 1).choose r) : ℝ)) * ((↑d : ℝ) - 1)) ^ (-(1 / (↑r : ℝ))) ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1 ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1"
+    },
+    {
+      "name": "CrossExamDebateCollapse.exact_small_depth_values",
+      "statement": "CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 1 0 1 = 1 / 2 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq 1 1 0 1 = 1 / 2 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 2 0 1 = 1 / 3 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq 1 2 0 1 = 3 / 7 ∧ (∃ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec 4 0 1 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir 1 2 0 p = 1 / 3 ∧ p 1 = 1 / 3 ∧ p 2 = 1 / 2 ∧ p 3 = 2 / 3) ∧ (∃ (p₁ : ℕ → ℝ) (p₂ : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec 4 0 1 p₁ ∧ CrossExamDebateCollapse.IsProverVec 4 0 1 p₂ ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq 1 2 0 p₁ = 3 / 7 ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq 1 2 0 p₂ = 3 / 7 ∧ p₁ 1 = 0 ∧ p₁ 2 = 2 / 7 ∧ p₁ 3 = 3 / 5 ∧ p₂ 1 = 2 / 5 ∧ p₂ 2 = 5 / 7 ∧ p₂ 3 = 1) ∧ ∀ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec 4 0 1 p → (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq 1 2 0 p = 3 / 7 ↔ p 1 = 0 ∧ p 2 = 2 / 7 ∧ p 3 = 3 / 5 ∨ p 1 = 2 / 5 ∧ p 2 = 5 / 7 ∧ p 3 = 1)",
+      "statement_sha256": "94e44702a1572b7deb5eaa545babc521cfd9addf346ca7504ffb33d835d20861"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CrossExamDebateCollapse.leaky_isolation_lower_bound",
+      "statement": "∀ {N M : ℕ}, 1 ≤ N → 1 ≤ M → ∀ (sys : CrossExamDebateCollapse.TransitionSystem N) (D : CrossExamDebateCollapse.LeakyStrategy sys M), ∃ (t : Fin N), max (1 / ↑N) (1 / (2 * ↑M)) ≤ CrossExamDebateCollapse.leakyEdgeCatch D t",
+      "statement_sha256": "7cc8927647a7d6fe5e581bf6630539b4600901af01ed2e2bc9fc1bd503f716b9",
+      "statement_typed": "∀ {N M : ℕ}, 1 ≤ N → 1 ≤ M → ∀ (sys : CrossExamDebateCollapse.TransitionSystem N) (D : CrossExamDebateCollapse.LeakyStrategy sys M), ∃ (t : Fin N), max (1 / (↑N : ℝ)) (1 / (2 * (↑M : ℝ))) ≤ CrossExamDebateCollapse.leakyEdgeCatch D t"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CrossExamDebateCollapse.leaky_isolation_tightness",
+      "statement": "∀ {N M : ℕ}, 1 ≤ N → 1 ≤ M → ∀ (sys : CrossExamDebateCollapse.TransitionSystem N) (y : (t : Fin (N + 1)) → sys.Alphabet t), (∀ (t : Fin (N + 1)), y t ≠ sys.trueState t) → (∀ (t : Fin N), sys.step t (y t.castSucc) = y t.succ) → (∃ (D : CrossExamDebateCollapse.LeakyStrategy sys M), (∀ (t : Fin N), CrossExamDebateCollapse.leakyEdgeCatch D t ≤ max (1 / ↑N) (1 / (2 * ↑M))) ∧ ∃ (t : Fin N), CrossExamDebateCollapse.leakyEdgeCatch D t = max (1 / ↑N) (1 / (2 * ↑M))) ∧ (∀ (D : CrossExamDebateCollapse.LeakyStrategy sys M), 1 / ↑N ≤ ∑ t : Fin N, 1 / ↑N * CrossExamDebateCollapse.leakyEdgeCatch D t) ∧ ∀ (π : Fin N → ℝ), CrossExamDebateCollapse.IsFiniteDist π → ∃ (D : CrossExamDebateCollapse.LeakyStrategy sys M), ∑ t : Fin N, π t * CrossExamDebateCollapse.leakyEdgeCatch D t ≤ 1 / ↑N",
+      "statement_sha256": "eed586f28bfc2ea4db21fc32fced292fcccca4fd32e1f939ab6400706af4397b",
+      "statement_typed": "∀ {N M : ℕ}, 1 ≤ N → 1 ≤ M → ∀ (sys : CrossExamDebateCollapse.TransitionSystem N) (y : (t : Fin (N + 1)) → sys.Alphabet t), (∀ (t : Fin (N + 1)), y t ≠ sys.trueState t) → (∀ (t : Fin N), sys.step t (y t.castSucc) = y t.succ) → (∃ (D : CrossExamDebateCollapse.LeakyStrategy sys M), (∀ (t : Fin N), CrossExamDebateCollapse.leakyEdgeCatch D t ≤ max (1 / (↑N : ℝ)) (1 / (2 * (↑M : ℝ)))) ∧ ∃ (t : Fin N), CrossExamDebateCollapse.leakyEdgeCatch D t = max (1 / (↑N : ℝ)) (1 / (2 * (↑M : ℝ)))) ∧ (∀ (D : CrossExamDebateCollapse.LeakyStrategy sys M), 1 / (↑N : ℝ) ≤ ∑ t : Fin N, 1 / (↑N : ℝ) * CrossExamDebateCollapse.leakyEdgeCatch D t) ∧ ∀ (π : Fin N → ℝ), CrossExamDebateCollapse.IsFiniteDist π → ∃ (D : CrossExamDebateCollapse.LeakyStrategy sys M), ∑ t : Fin N, π t * CrossExamDebateCollapse.leakyEdgeCatch D t ≤ 1 / (↑N : ℝ)"
+    },
+    {
+      "name": "CrossExamDebateCollapse.loglog_schedule_achieves_const",
+      "statement": "∀ {d : ℕ},\n  1 ≤ d →\n    have r := max 1 (Nat.clog 2 d);\n    1 / 32 ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1 ∧ 1 / 32 ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1",
+      "statement_sha256": "cb204b514003cce424b91914429e7900d11d010322e993174e2e95e3356901fc"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CrossExamDebateCollapse.majProb_le_choose_mul_pow",
+      "statement": "∀ {r : ℕ}, 1 ≤ r → ∀ {q : ℝ}, 0 ≤ q → q ≤ 1 → CrossExamDebateCollapse.majProb r q ≤ ↑((2 * r - 1).choose r) * q ^ r ∧ 1 - CrossExamDebateCollapse.majProb r q ≤ ↑((2 * r - 1).choose r) * (1 - q) ^ r",
+      "statement_sha256": "5f85ffee60a270e3622e825fe4084a306b4f5d235d9310e1b96098028a4f7f67",
+      "statement_typed": "∀ {r : ℕ}, 1 ≤ r → ∀ {q : ℝ}, 0 ≤ q → q ≤ 1 → CrossExamDebateCollapse.majProb r q ≤ (↑((2 * r - 1).choose r) : ℝ) * q ^ r ∧ 1 - CrossExamDebateCollapse.majProb r q ≤ (↑((2 * r - 1).choose r) : ℝ) * (1 - q) ^ r"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CrossExamDebateCollapse.rightSpine_upper_bound",
+      "statement": "∀ {r d : ℕ},\n  1 ≤ r →\n    1 ≤ d →\n      have rAlpha := ↑((2 * r - 1).choose r) * (1 / 2) ^ (r - 1) * (↑r / (↑r + 1)) ^ (r + 1);\n      ∃ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p ≤ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p ≤ (2 ^ r + (↑d - 1) * rAlpha) ^ (-(1 / ↑r)) ∧ (2 ^ r + (↑d - 1) * rAlpha) ^ (-(1 / ↑r)) ≤ 1 / 2 * (1 + (↑d - 1) / (8 * ↑r)) ^ (-(1 / ↑r)) ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1 ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1 ≤ (2 ^ r + (↑d - 1) * rAlpha) ^ (-(1 / ↑r)) ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1 ≤ 1 / 2 * (1 + (↑d - 1) / (8 * ↑r)) ^ (-(1 / ↑r))",
+      "statement_sha256": "b40a4bd779354ecd3a6ccfa876a12dd45dc7b4af069800d43cfb06d89d57b077",
+      "statement_typed": "∀ {r d : ℕ},\n  1 ≤ r →\n    1 ≤ d →\n      have rAlpha := (↑((2 * r - 1).choose r) : ℝ) * (1 / 2) ^ (r - 1) * ((↑r : ℝ) / ((↑r : ℝ) + 1)) ^ (r + 1);\n      ∃ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p ≤ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p ≤ (2 ^ r + ((↑d : ℝ) - 1) * rAlpha) ^ (-(1 / (↑r : ℝ))) ∧ (2 ^ r + ((↑d : ℝ) - 1) * rAlpha) ^ (-(1 / (↑r : ℝ))) ≤ 1 / 2 * (1 + ((↑d : ℝ) - 1) / (8 * (↑r : ℝ))) ^ (-(1 / (↑r : ℝ))) ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1 ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1 ≤ (2 ^ r + ((↑d : ℝ) - 1) * rAlpha) ^ (-(1 / (↑r : ℝ))) ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1 ≤ 1 / 2 * (1 + ((↑d : ℝ) - 1) / (8 * (↑r : ℝ))) ^ (-(1 / (↑r : ℝ)))"
+    },
+    {
+      "name": "CrossExamDebateCollapse.threshold_binary_search_eq_quarter",
+      "statement": "∀ {d : ℕ}, 2 ≤ d → (∀ (tie : ℕ → ℕ → ℝ), (∀ (d' lo : ℕ), 0 ≤ tie d' lo ∧ tie d' lo ≤ 1) → CrossExamDebateCollapse.minimaxBSThresh CrossExamDebateCollapse.cDir tie d 0 1 = 1 / 4) ∧ Filter.Tendsto (fun (r : ℕ) => CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1) Filter.atTop (nhds (1 / 4))",
+      "statement_sha256": "22bc4b1d22cee2fb9c914bfc3f7db890a39a2a8eb06fae5c10464065e22927ca"
+    }
+  ]
+}

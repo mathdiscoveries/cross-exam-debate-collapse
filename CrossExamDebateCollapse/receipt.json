@@ -1,0 +1,3044 @@
+{
+  "status": "PASS",
+  "verify_file": "CrossExamDebateCollapse/Verify.lean",
+  "declarations_verified": 149,
+  "axioms_stdout_sha256": "89577271649ae6f661cea37887be964274fdf060ce4b2512dcdd9b3f608867e0",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 170,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.TreeNode.hi",
+      "snippet": "(u.pos.val + 1) * 2 ^ (d - u.depth.val)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 166,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.TreeNode.lo",
+      "snippet": "u.pos.val * 2 ^ (d - u.depth.val)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 174,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.TreeNode.mid",
+      "snippet": "(2 * u.pos.val + 1) * 2 ^ (d - (u.depth.val + 1))",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 182,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.TreeNode.parent",
+      "snippet": "⟨u.pos.val / 2,",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 181,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.TreeNode.parent",
+      "snippet": "⟨⟨u.depth.val - 1, Nat.lt_of_le_of_lt (Nat.sub_le u.depth.val 1) u.depth.isLt⟩,",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 332,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
+      "snippet": "{c Q : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1 / 2) (hQ : 0 < Q)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 339,
+      "kind": "junk_value_api",
+      "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
+      "api": "Real.log",
+      "snippet": "((d : ℝ) / (2 * Real.log (2 / c))) *",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 336,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
+      "snippet": "(hbudget : ∀ i : Fin m, (∑ j ∈ Finset.range d, ((2 * rSched i j - 1 : ℕ) : ℝ)) ≤ Q)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 441,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.backtracking_monotone_directed_recovery",
+      "snippet": "1 / 112 ≤ btExpectedCatch cDir d p",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 453,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
+      "snippet": "f d (2 ^ (d - 1)) = 1 / 2 ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 453,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
+      "snippet": "f d (2 ^ (d - 1)) = 1 / 2 ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 424,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.backtracking_query_budget",
+      "snippet": "(∑ t : Fin τ, btStepQueries (path t) (passed t)) ≤ 75 * d - 15 ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 433,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery",
+      "snippet": "1 / 84 ≤ btExpectedCatch cNeq d p",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 245,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.btExpectedCatch",
+      "snippet": "∑ u : TreeNode d, btDist d p t u * btLocalCatch cost p u) / (5 * d : ℝ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 237,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.btLocalCatch",
+      "snippet": "cost (p (u.hi - 1)) (p u.hi)) / 3",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 237,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.btLocalCatch",
+      "snippet": "cost (p (u.hi - 1)) (p u.hi)) / 3",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 215,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.btTrans",
+      "snippet": "let pass := (1 - majProb 3 (p u.lo)) * majProb 3 (p u.hi)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 365,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox",
+      "snippet": "minimaxBS cDir 1 2 0 1 = 1 / 3 ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 380,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.d4_depth_reversal_witness",
+      "snippet": "p 1 = 1 / 8 ∧ p 2 = 1 / 8 ∧ p 3 = 1 / 8 ∧ p 4 = 1 / 8 ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 57,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.evalBS",
+      "snippet": "w * evalBS cost r d lo p + (1 - w) * evalBS cost r d m p",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 68,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.evalBSSched",
+      "snippet": "(1 - w) * evalBSSched cost rSched d (lvl + 1) m p",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 83,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.evalBSThresh",
+      "snippet": "let w := if p m > 1 / 2 then 1 else if p m < 1 / 2 then 0 else tie d lo",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 84,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.evalBSThresh",
+      "snippet": "w * evalBSThresh cost tie d lo p + (1 - w) * evalBSThresh cost tie d m p",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 272,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
+      "snippet": "((d : ℝ) - 1)) ^ (-(1 / (r : ℝ))) ≤ evalBS cDir r d 0 p ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 270,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
+      "snippet": "((Nat.choose (2 * r - 1) r : ℝ) * ((1 - a) ^ (-(r : ℝ)) + b ^ (-(r : ℝ))) +",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 290,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.exact_small_depth_values",
+      "snippet": "minimaxBS cDir 1 1 0 1 = 1 / 2 ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "shadows_library_name",
+      "declaration": "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq",
+      "details": [
+        "decEq"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 395,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.leaky_isolation_lower_bound",
+      "snippet": "∃ t : Fin N, max (1 / (N : ℝ)) (1 / (2 * (M : ℝ))) ≤ leakyEdgeCatch D t",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 412,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.leaky_isolation_tightness",
+      "snippet": "(∀ t : Fin N, leakyEdgeCatch D t ≤ max (1 / (N : ℝ)) (1 / (2 * (M : ℝ)))) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 348,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.loglog_schedule_achieves_const",
+      "snippet": "1 / 32 ≤ minimaxBS cDir r d 0 1 ∧ 1 / 32 ≤ minimaxBS cNeq r d 0 1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 32,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.majProb",
+      "snippet": "∑ j ∈ Finset.Icc r (2 * r - 1),",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 259,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.majProb_le_choose_mul_pow",
+      "snippet": "majProb r q ≤ (Nat.choose (2 * r - 1) r : ℝ) * q ^ r ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 73,
+      "kind": "junk_value_api",
+      "declaration": "CrossExamDebateCollapse.minimaxBS",
+      "api": "sInf",
+      "snippet": "sInf {v : ℝ | ∃ p : ℕ → ℝ, IsProverVec (2 ^ d) a b p ∧ v = evalBS cost r d 0 p}",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 90,
+      "kind": "junk_value_api",
+      "declaration": "CrossExamDebateCollapse.minimaxBSThresh",
+      "api": "sInf",
+      "snippet": "sInf {v : ℝ | ∃ p : ℕ → ℝ, IsProverVec (2 ^ d) a b p ∧ v = evalBSThresh cost tie d 0 p}",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 312,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.rightSpine_upper_bound",
+      "snippet": "let rAlpha : ℝ := (Nat.choose (2 * r - 1) r : ℝ) * (1 / 2 : ℝ) ^ (r - 1) *",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 312,
+      "kind": "nat_truncating_sub",
+      "declaration": "CrossExamDebateCollapse.rightSpine_upper_bound",
+      "snippet": "let rAlpha : ℝ := (Nat.choose (2 * r - 1) r : ℝ) * (1 / 2 : ℝ) ^ (r - 1) *",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 357,
+      "kind": "division_operator",
+      "declaration": "CrossExamDebateCollapse.threshold_binary_search_eq_quarter",
+      "snippet": "minimaxBSThresh cDir tie d 0 1 = 1 / 4) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 15,
+    "exact_lean_claims": 15,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 15,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "CrossExamDebateCollapse.TreeNode.eq_root_of_depth_zero": "∀ {d : Nat} {u : CrossExamDebateCollapse.TreeNode d}, Eq u.depth.val 0 → Eq u (CrossExamDebateCollapse.TreeNode.root d)",
+      "CrossExamDebateCollapse.TreeNode.ext_val": "∀ {d : Nat} {u v : CrossExamDebateCollapse.TreeNode d}, Eq u.depth.val v.depth.val → Eq u.pos.val v.pos.val → Eq u v",
+      "CrossExamDebateCollapse.TreeNode.hi_eq_lo_add": "∀ {d : Nat} (u : CrossExamDebateCollapse.TreeNode d),   Eq u.hi (instHAdd.hAdd u.lo (instHPow.hPow 2 (instHSub.hSub d u.depth.val)))",
+      "CrossExamDebateCollapse.TreeNode.hi_le_two_pow": "∀ {d : Nat} (u : CrossExamDebateCollapse.TreeNode d), instLENat.le u.hi (instHPow.hPow 2 d)",
+      "CrossExamDebateCollapse.TreeNode.internal_indices": "∀ {d : Nat} {u : CrossExamDebateCollapse.TreeNode d},   instLTNat.lt u.depth.val d →     And (instLENat.le (instHAdd.hAdd u.lo 1) u.mid)       (And (instLENat.le (instHAdd.hAdd u.mid 1) u.hi)         (And (instLENat.le u.lo (instHSub.hSub u.hi 1))           (And (instLTNat.lt (instHSub.hSub u.hi 1) u.hi)             (And (instLENat.le (instHAdd.hAdd u.lo 1) (instHPow.hPow 2 d))               (And (instLENat.le (instHAdd.hAdd u.mid 1) (instHPow.hPow 2 d))                 (instLENat.le (instHSub.hSub u.hi 1) (instHPow.hPow 2 d)))))))",
+      "CrossExamDebateCollapse.TreeNode.internal_mid_eq": "∀ {d : Nat} {u : CrossExamDebateCollapse.TreeNode d},   instLTNat.lt u.depth.val d →     And (Eq u.mid (instHAdd.hAdd u.lo (instHPow.hPow 2 (instHSub.hSub d (instHAdd.hAdd u.depth.val 1)))))       (Eq u.hi (instHAdd.hAdd u.mid (instHPow.hPow 2 (instHSub.hSub d (instHAdd.hAdd u.depth.val 1)))))",
+      "CrossExamDebateCollapse.TreeNode.leaf_hi": "∀ {d : Nat} {u : CrossExamDebateCollapse.TreeNode d}, Not (instLTNat.lt u.depth.val d) → Eq u.hi (instHAdd.hAdd u.lo 1)",
+      "CrossExamDebateCollapse.TreeNode.leftChild_endpoints": "∀ {d : Nat} {u : CrossExamDebateCollapse.TreeNode d} (h : instLTNat.lt u.depth.val d),   And (Eq (u.leftChild h).lo u.lo) (And (Eq (u.leftChild h).hi u.mid) (Eq (u.leftChild h).parent u))",
+      "CrossExamDebateCollapse.TreeNode.lo_le_hi": "∀ {d : Nat} (u : CrossExamDebateCollapse.TreeNode d), instLENat.le u.lo u.hi",
+      "CrossExamDebateCollapse.TreeNode.lo_le_two_pow": "∀ {d : Nat} (u : CrossExamDebateCollapse.TreeNode d), instLENat.le u.lo (instHPow.hPow 2 d)",
+      "CrossExamDebateCollapse.TreeNode.parent_depth": "∀ {d : Nat} {u : CrossExamDebateCollapse.TreeNode d},   Ne u.depth.val 0 → Eq u.parent.depth.val (instHSub.hSub u.depth.val 1)",
+      "CrossExamDebateCollapse.TreeNode.rightChild_endpoints": "∀ {d : Nat} {u : CrossExamDebateCollapse.TreeNode d} (h : instLTNat.lt u.depth.val d),   And (Eq (u.rightChild h).lo u.mid) (And (Eq (u.rightChild h).hi u.hi) (Eq (u.rightChild h).parent u))",
+      "CrossExamDebateCollapse.TreeNode.root_hi": "∀ (d : Nat), Eq (CrossExamDebateCollapse.TreeNode.root d).hi (instHPow.hPow 2 d)",
+      "CrossExamDebateCollapse.TreeNode.root_lo": "∀ (d : Nat), Eq (CrossExamDebateCollapse.TreeNode.root d).lo 0",
+      "CrossExamDebateCollapse.TreeNode.root_mid": "∀ {d : Nat}, instLENat.le 1 d → Eq (CrossExamDebateCollapse.TreeNode.root d).mid (instHPow.hPow 2 (instHSub.hSub d 1))",
+      "CrossExamDebateCollapse.TreeNode.root_parent": "∀ (d : Nat), Eq (CrossExamDebateCollapse.TreeNode.root d).parent (CrossExamDebateCollapse.TreeNode.root d)",
+      "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound": "∀ {d m : Nat},   instLENat.le 2 d →     ∀ {c Q : Real},       Real.instLT.lt 0 c →         Real.instLE.le c (1 / 2) →           Real.instLT.lt 0 Q →             ∀ (w : Fin m → Real),               CrossExamDebateCollapse.IsFiniteDist w →                 ∀ (rSched : Fin m → Nat → Nat),                   (∀ (i : Fin m) (j : Nat), instLTNat.lt j d → instLENat.le 1 (rSched i j)) →                     (∀ (i : Fin m),                         Real.instLE.le                           ((Finset.range d).sum fun j => (instHSub.hSub (instHMul.hMul 2 (rSched i j)) 1).cast) Q) →                       (∀ (p : Nat → Real),                           CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) 0 1 p →                             Real.instLE.le c                               (Finset.univ.sum fun i =>                                 instHMul.hMul (w i)                                   (CrossExamDebateCollapse.evalBSSched CrossExamDebateCollapse.cNeq (rSched i) d 0 0                                     p))) →                         Real.instLE.le                           (instHMul.hMul (instHDiv.hDiv d.cast (instHMul.hMul 2 (Real.log (instHDiv.hDiv 2 c))))                             (instHSub.hSub (Real.log (instHDiv.hDiv d 2).cast)                               (Real.log (Real.log (instHDiv.hDiv 1 c)))))                           Q",
+      "CrossExamDebateCollapse.backtracking_monotone_directed_recovery": "∀ {d : Nat},   instLENat.le 1 d →     ∀ {p : Nat → Real},       CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) 0 1 p →         (∀ (i j : Nat), instLENat.le i j → instLENat.le j (instHPow.hPow 2 d) → Real.instLE.le (p i) (p j)) →           Real.instLE.le (1 / 112) (CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cDir d p)",
+      "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample": "Exists fun f =>   And     (∀ (d : Nat),       instLENat.le 3 d →         And (CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) 0 1 (f d))           (And             (Not               (∀ (i j : Nat), instLENat.le i j → instLENat.le j (instHPow.hPow 2 d) → Real.instLE.le (f d i) (f d j)))             (And (Eq (f d (instHPow.hPow 2 (instHSub.hSub d 1))) (1 / 2))               (And                 (Eq                   (CrossExamDebateCollapse.btLocalCatch CrossExamDebateCollapse.cDir (f d)                     (CrossExamDebateCollapse.TreeNode.root d))                   0)                 (Real.instLE.le (CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cDir d (f d))                   (instHDiv.hDiv (instHSub.hSub (instHMul.hMul 5 d.cast) 1)                     (instHMul.hMul 2 (instHPow.hPow (instHSub.hSub d.cast 2) 2))))))))     (Filter.Tendsto (fun d => CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cDir d (f d)) Filter.atTop       (nhds 0))",
+      "CrossExamDebateCollapse.backtracking_query_budget": "∀ {d τ : Nat},   instLENat.le 1 d →     instLTNat.lt τ (instHMul.hMul 5 d) →       ∀ (path : Fin τ → CrossExamDebateCollapse.TreeNode d) (passed : Fin τ → Bool),         And           (instLENat.le (Finset.univ.sum fun t => CrossExamDebateCollapse.btStepQueries (path t) (passed t))             (instHSub.hSub (instHMul.hMul 75 d) 15))           (instLTNat.lt (Finset.univ.sum fun t => CrossExamDebateCollapse.btStepQueries (path t) (passed t))             (instHMul.hMul 75 d))",
+      "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery": "∀ {d : Nat},   instLENat.le 1 d →     ∀ {p : Nat → Real},       CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) 0 1 p →         Real.instLE.le (1 / 84) (CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cNeq d p)",
+      "CrossExamDebateCollapse.binomExpect_add": "∀ (n : Nat) (q : Real) (f g : Nat → Real),   Eq (CrossExamDebateCollapse.binomExpect n q fun j => instHAdd.hAdd (f j) (g j))     (instHAdd.hAdd (CrossExamDebateCollapse.binomExpect n q f) (CrossExamDebateCollapse.binomExpect n q g))",
+      "CrossExamDebateCollapse.binomExpect_const": "∀ (n : Nat) (q c : Real), Eq (CrossExamDebateCollapse.binomExpect n q fun x => c) c",
+      "CrossExamDebateCollapse.binomExpect_const_mul": "∀ (n : Nat) (q c : Real) (f : Nat → Real),   Eq (CrossExamDebateCollapse.binomExpect n q fun j => instHMul.hMul c (f j))     (instHMul.hMul c (CrossExamDebateCollapse.binomExpect n q f))",
+      "CrossExamDebateCollapse.binomExpect_id": "∀ (n : Nat) (q : Real), Eq (CrossExamDebateCollapse.binomExpect n q fun j => j.cast) (instHMul.hMul n.cast q)",
+      "CrossExamDebateCollapse.binomExpect_one": "∀ (n : Nat) (q : Real), Eq (CrossExamDebateCollapse.binomExpect n q fun x => 1) 1",
+      "CrossExamDebateCollapse.binomExpect_sq": "∀ (n : Nat) (q : Real),   Eq (CrossExamDebateCollapse.binomExpect n q fun j => instHPow.hPow j.cast 2)     (instHAdd.hAdd (instHMul.hMul (instHMul.hMul n.cast q) (instHSub.hSub 1 q))       (instHPow.hPow (instHMul.hMul n.cast q) 2))",
+      "CrossExamDebateCollapse.binomExpect_sub": "∀ (n : Nat) (q : Real) (f g : Nat → Real),   Eq (CrossExamDebateCollapse.binomExpect n q fun j => instHSub.hSub (f j) (g j))     (instHSub.hSub (CrossExamDebateCollapse.binomExpect n q f) (CrossExamDebateCollapse.binomExpect n q g))",
+      "CrossExamDebateCollapse.binomExpect_succ": "∀ (n : Nat) (q : Real) (f : Nat → Real),   Eq (CrossExamDebateCollapse.binomExpect (instHAdd.hAdd n 1) q f)     (instHAdd.hAdd (instHMul.hMul (instHSub.hSub 1 q) (CrossExamDebateCollapse.binomExpect n q f))       (instHMul.hMul q (CrossExamDebateCollapse.binomExpect n q fun j => f (instHAdd.hAdd j 1))))",
+      "CrossExamDebateCollapse.binomExpect_variance": "∀ (n : Nat) (q : Real),   Eq (CrossExamDebateCollapse.binomExpect n q fun j => instHPow.hPow (instHSub.hSub j.cast (instHMul.hMul n.cast q)) 2)     (instHMul.hMul (instHMul.hMul n.cast q) (instHSub.hSub 1 q))",
+      "CrossExamDebateCollapse.binomTail_eq_binomExpect_ite": "∀ (n k : Nat) (q : Real),   Eq (CrossExamDebateCollapse.binomTail n k q)     (CrossExamDebateCollapse.binomExpect n q fun j => ite (instLENat.le k j) 1 0)",
+      "CrossExamDebateCollapse.binomTail_gt": "∀ (n k : Nat), instLTNat.lt n k → ∀ (q : Real), Eq (CrossExamDebateCollapse.binomTail n k q) 0",
+      "CrossExamDebateCollapse.binomTail_le_of_le": "∀ {n k₁ k₂ : Nat},   instLENat.le k₁ k₂ →     ∀ {q : Real},       Real.instLE.le 0 q →         Real.instLE.le q 1 →           Real.instLE.le (CrossExamDebateCollapse.binomTail n k₂ q) (CrossExamDebateCollapse.binomTail n k₁ q)",
+      "CrossExamDebateCollapse.binomTail_mono": "∀ (n k : Nat) {q₁ q₂ : Real},   Real.instLE.le 0 q₁ →     Real.instLE.le q₁ q₂ →       Real.instLE.le q₂ 1 →         Real.instLE.le (CrossExamDebateCollapse.binomTail n k q₁) (CrossExamDebateCollapse.binomTail n k q₂)",
+      "CrossExamDebateCollapse.binomTail_succ_same": "∀ (n k : Nat),   instLENat.le 1 k →     ∀ (q : Real),       Eq (CrossExamDebateCollapse.binomTail (instHAdd.hAdd n 1) k q)         (instHAdd.hAdd (CrossExamDebateCollapse.binomTail n k q)           (instHMul.hMul q (CrossExamDebateCollapse.binomTerm n q (instHSub.hSub k 1))))",
+      "CrossExamDebateCollapse.binomTail_succ_step": "∀ (n k : Nat) (q : Real),   Eq (CrossExamDebateCollapse.binomTail (instHAdd.hAdd n 1) (instHAdd.hAdd k 1) q)     (instHSub.hSub (CrossExamDebateCollapse.binomTail n k q)       (instHMul.hMul (instHSub.hSub 1 q) (CrossExamDebateCollapse.binomTerm n q k)))",
+      "CrossExamDebateCollapse.binomTail_succ_succ": "∀ (n k : Nat) (q : Real),   Eq (CrossExamDebateCollapse.binomTail (instHAdd.hAdd n 1) (instHAdd.hAdd k 1) q)     (instHAdd.hAdd (instHMul.hMul (instHSub.hSub 1 q) (CrossExamDebateCollapse.binomTail n (instHAdd.hAdd k 1) q))       (instHMul.hMul q (CrossExamDebateCollapse.binomTail n k q)))",
+      "CrossExamDebateCollapse.binomTail_zero": "∀ (n : Nat) (q : Real), Eq (CrossExamDebateCollapse.binomTail n 0 q) 1",
+      "CrossExamDebateCollapse.binomTerm_nonneg": "∀ {n j : Nat} {q : Real},   Real.instLE.le 0 q → Real.instLE.le q 1 → Real.instLE.le 0 (CrossExamDebateCollapse.binomTerm n q j)",
+      "CrossExamDebateCollapse.binomTerm_zero_of_gt": "∀ {n j : Nat}, instLTNat.lt n j → ∀ (q : Real), Eq (CrossExamDebateCollapse.binomTerm n q j) 0",
+      "CrossExamDebateCollapse.btCounterexReach_parent": "∀ {d : Nat} {u : CrossExamDebateCollapse.TreeNode d},   instLENat.le 1 u.depth.val →     instLTNat.lt u.depth.val d →       Or (Eq u.hi (instHPow.hPow 2 (instHSub.hSub d 1))) (Eq u.lo (instHPow.hPow 2 (instHSub.hSub d 1))) →         CrossExamDebateCollapse.btCounterexReach u.parent",
+      "CrossExamDebateCollapse.btCounterex_isProverVec": "∀ {d : Nat},   instLENat.le 3 d →     CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) 0 1 (CrossExamDebateCollapse.btCounterexVec d)",
+      "CrossExamDebateCollapse.btCounterex_step_props": "∀ {d : Nat},   instLENat.le 3 d →     ∀ {u : CrossExamDebateCollapse.TreeNode d},       CrossExamDebateCollapse.btCounterexReach u →         And           (∀ (v : CrossExamDebateCollapse.TreeNode d),             Not (CrossExamDebateCollapse.btCounterexReach v) →               Eq (CrossExamDebateCollapse.btTrans d (CrossExamDebateCollapse.btCounterexVec d) u v) 0)           (And             (Real.instLE.le               (Finset.univ.sum fun v =>                 instHMul.hMul (CrossExamDebateCollapse.btTrans d (CrossExamDebateCollapse.btCounterexVec d) u v)                   (instHPow.hPow v.depth.val.cast 2))               (instHAdd.hAdd (instHPow.hPow u.depth.val.cast 2) 1))             (instLTNat.lt (instHAdd.hAdd u.depth.val 2) d →               Eq                 (CrossExamDebateCollapse.btLocalCatch CrossExamDebateCollapse.cDir                   (CrossExamDebateCollapse.btCounterexVec d) u)                 0))",
+      "CrossExamDebateCollapse.btDist_expect_succ": "∀ (d : Nat) (p : Nat → Real) (t : Nat) (f : CrossExamDebateCollapse.TreeNode d → Real),   Eq (Finset.univ.sum fun v => instHMul.hMul (CrossExamDebateCollapse.btDist d p (instHAdd.hAdd t 1) v) (f v))     (Finset.univ.sum fun u =>       instHMul.hMul (CrossExamDebateCollapse.btDist d p t u)         (Finset.univ.sum fun v => instHMul.hMul (CrossExamDebateCollapse.btTrans d p u v) (f v)))",
+      "CrossExamDebateCollapse.btDist_nonneg": "∀ {d : Nat} {p : Nat → Real},   (∀ (i : Nat), instLENat.le i (instHPow.hPow 2 d) → And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) →     ∀ (t : Nat) (u : CrossExamDebateCollapse.TreeNode d), Real.instLE.le 0 (CrossExamDebateCollapse.btDist d p t u)",
+      "CrossExamDebateCollapse.btDist_sum_eq_one": "∀ (d : Nat) (p : Nat → Real) (t : Nat), Eq (Finset.univ.sum fun u => CrossExamDebateCollapse.btDist d p t u) 1",
+      "CrossExamDebateCollapse.btDrift_le_neg_eta": "∀ {d : Nat} {p : Nat → Real},   CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) 0 1 p →     ∀ {u : CrossExamDebateCollapse.TreeNode d},       Not (CrossExamDebateCollapse.btIsWin p u) →         Real.instLE.le           (Finset.univ.sum fun v =>             instHMul.hMul (CrossExamDebateCollapse.btTrans d p u v) (CrossExamDebateCollapse.btPotential d p v).cast)           (instHSub.hSub (CrossExamDebateCollapse.btPotential d p u).cast (29593715 / 67108864))",
+      "CrossExamDebateCollapse.btDrift_le_one": "∀ {d : Nat} {p : Nat → Real},   (∀ (i : Nat), instLENat.le i (instHPow.hPow 2 d) → And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) →     ∀ (u : CrossExamDebateCollapse.TreeNode d),       Real.instLE.le         (Finset.univ.sum fun v =>           instHMul.hMul (CrossExamDebateCollapse.btTrans d p u v) (CrossExamDebateCollapse.btPotential d p v).cast)         (instHAdd.hAdd (CrossExamDebateCollapse.btPotential d p u).cast 1)",
+      "CrossExamDebateCollapse.btLocalCatch_cDir_ge_of_win_mono": "∀ {d : Nat} {p : Nat → Real},   (∀ (i : Nat), instLENat.le i (instHPow.hPow 2 d) → And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) →     (∀ (i j : Nat), instLENat.le i j → instLENat.le j (instHPow.hPow 2 d) → Real.instLE.le (p i) (p j)) →       ∀ {u : CrossExamDebateCollapse.TreeNode d},         CrossExamDebateCollapse.btIsWin p u →           Real.instLE.le (1 / 16) (CrossExamDebateCollapse.btLocalCatch CrossExamDebateCollapse.cDir p u)",
+      "CrossExamDebateCollapse.btLocalCatch_cDir_nonneg": "∀ {d : Nat} {p : Nat → Real},   (∀ (i : Nat), instLENat.le i (instHPow.hPow 2 d) → And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) →     ∀ (u : CrossExamDebateCollapse.TreeNode d),       Real.instLE.le 0 (CrossExamDebateCollapse.btLocalCatch CrossExamDebateCollapse.cDir p u)",
+      "CrossExamDebateCollapse.btLocalCatch_cNeq_ge_of_win": "∀ {d : Nat} {p : Nat → Real},   (∀ (i : Nat), instLENat.le i (instHPow.hPow 2 d) → And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) →     ∀ {u : CrossExamDebateCollapse.TreeNode d},       CrossExamDebateCollapse.btIsWin p u →         Real.instLE.le (1 / 12) (CrossExamDebateCollapse.btLocalCatch CrossExamDebateCollapse.cNeq p u)",
+      "CrossExamDebateCollapse.btLocalCatch_cNeq_nonneg": "∀ {d : Nat} {p : Nat → Real},   (∀ (i : Nat), instLENat.le i (instHPow.hPow 2 d) → And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) →     ∀ (u : CrossExamDebateCollapse.TreeNode d),       Real.instLE.le 0 (CrossExamDebateCollapse.btLocalCatch CrossExamDebateCollapse.cNeq p u)",
+      "CrossExamDebateCollapse.btPotentialAux_bounds": "∀ (d : Nat) (p : Nat → Real) (h : Nat) (hh : instLENat.le h d) (pos : Fin (instHPow.hPow 2 h)),   Int.instLEInt.le (instHSub.hSub d.cast h.cast) (CrossExamDebateCollapse.btPotentialAux d p h hh pos)",
+      "CrossExamDebateCollapse.btPotential_leftChild": "∀ {d : Nat} (p : Nat → Real) {u : CrossExamDebateCollapse.TreeNode d} (h : instLTNat.lt u.depth.val d),   Eq (CrossExamDebateCollapse.btPotential d p (u.leftChild h))     (instHAdd.hAdd (CrossExamDebateCollapse.btPotential d p u)       (ite (CrossExamDebateCollapse.btIsValid p (u.leftChild h)) (-1) 1))",
+      "CrossExamDebateCollapse.btPotential_nonneg": "∀ (d : Nat) (p : Nat → Real) (u : CrossExamDebateCollapse.TreeNode d),   Real.instLE.le 0 (CrossExamDebateCollapse.btPotential d p u).cast",
+      "CrossExamDebateCollapse.btPotential_parent": "∀ {d : Nat} (p : Nat → Real) {u : CrossExamDebateCollapse.TreeNode d},   Ne u.depth.val 0 →     Eq (CrossExamDebateCollapse.btPotential d p u.parent)       (instHAdd.hAdd (CrossExamDebateCollapse.btPotential d p u) (ite (CrossExamDebateCollapse.btIsValid p u) 1 (-1)))",
+      "CrossExamDebateCollapse.btPotential_parent_le_add_one": "∀ {d : Nat} (p : Nat → Real) (u : CrossExamDebateCollapse.TreeNode d),   Real.instLE.le (CrossExamDebateCollapse.btPotential d p u.parent).cast     (instHAdd.hAdd (CrossExamDebateCollapse.btPotential d p u).cast 1)",
+      "CrossExamDebateCollapse.btPotential_rightChild": "∀ {d : Nat} (p : Nat → Real) {u : CrossExamDebateCollapse.TreeNode d} (h : instLTNat.lt u.depth.val d),   Eq (CrossExamDebateCollapse.btPotential d p (u.rightChild h))     (instHAdd.hAdd (CrossExamDebateCollapse.btPotential d p u)       (ite (CrossExamDebateCollapse.btIsValid p (u.rightChild h)) (-1) 1))",
+      "CrossExamDebateCollapse.btPotential_root": "∀ (d : Nat) (p : Nat → Real),   Eq (CrossExamDebateCollapse.btPotential d p (CrossExamDebateCollapse.TreeNode.root d)) d.cast",
+      "CrossExamDebateCollapse.btTrans_expect_internal": "∀ {d : Nat} (p : Nat → Real) (f : CrossExamDebateCollapse.TreeNode d → Real) {u : CrossExamDebateCollapse.TreeNode d}   (h : instLTNat.lt u.depth.val d),   Eq (Finset.univ.sum fun v => instHMul.hMul (CrossExamDebateCollapse.btTrans d p u v) (f v))     (instHAdd.hAdd       (instHAdd.hAdd         (instHMul.hMul           (instHSub.hSub 1             (instHMul.hMul (instHSub.hSub 1 (CrossExamDebateCollapse.majProb 3 (p u.lo)))               (CrossExamDebateCollapse.majProb 3 (p u.hi))))           (f u.parent))         (instHMul.hMul           (instHMul.hMul             (instHMul.hMul (instHSub.hSub 1 (CrossExamDebateCollapse.majProb 3 (p u.lo)))               (CrossExamDebateCollapse.majProb 3 (p u.hi)))             (CrossExamDebateCollapse.majProb 3 (p u.mid)))           (f (u.leftChild h))))       (instHMul.hMul         (instHMul.hMul           (instHMul.hMul (instHSub.hSub 1 (CrossExamDebateCollapse.majProb 3 (p u.lo)))             (CrossExamDebateCollapse.majProb 3 (p u.hi)))           (instHSub.hSub 1 (CrossExamDebateCollapse.majProb 3 (p u.mid))))         (f (u.rightChild h))))",
+      "CrossExamDebateCollapse.btTrans_expect_leaf": "∀ {d : Nat} (p : Nat → Real) (f : CrossExamDebateCollapse.TreeNode d → Real) {u : CrossExamDebateCollapse.TreeNode d},   Not (instLTNat.lt u.depth.val d) →     Eq (Finset.univ.sum fun v => instHMul.hMul (CrossExamDebateCollapse.btTrans d p u v) (f v))       (instHAdd.hAdd         (instHMul.hMul           (instHMul.hMul (instHSub.hSub 1 (CrossExamDebateCollapse.majProb 3 (p u.lo)))             (CrossExamDebateCollapse.majProb 3 (p u.hi)))           (f u))         (instHMul.hMul           (instHSub.hSub 1             (instHMul.hMul (instHSub.hSub 1 (CrossExamDebateCollapse.majProb 3 (p u.lo)))               (CrossExamDebateCollapse.majProb 3 (p u.hi))))           (f u.parent)))",
+      "CrossExamDebateCollapse.btTrans_nonneg": "∀ {d : Nat} {p : Nat → Real},   (∀ (i : Nat), instLENat.le i (instHPow.hPow 2 d) → And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) →     ∀ (u v : CrossExamDebateCollapse.TreeNode d), Real.instLE.le 0 (CrossExamDebateCollapse.btTrans d p u v)",
+      "CrossExamDebateCollapse.btTrans_sum_eq_one": "∀ (d : Nat) (p : Nat → Real) (u : CrossExamDebateCollapse.TreeNode d),   Eq (Finset.univ.sum fun v => CrossExamDebateCollapse.btTrans d p u v) 1",
+      "CrossExamDebateCollapse.bt_win_fraction_ge": "∀ {d : Nat},   instLENat.le 1 d →     ∀ {p : Nat → Real},       CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) 0 1 p →         Real.instLE.le (1 / 7)           (instHDiv.hDiv             ((Finset.range (instHMul.hMul 5 d)).sum fun t =>               Finset.univ.sum fun u =>                 ite (CrossExamDebateCollapse.btIsWin p u) (CrossExamDebateCollapse.btDist d p t u) 0)             (instHMul.hMul 5 d.cast))",
+      "CrossExamDebateCollapse.cDir_le_cNeq": "∀ {a b : Real},   Real.instLE.le 0 a →     Real.instLE.le b 1 → Real.instLE.le (CrossExamDebateCollapse.cDir a b) (CrossExamDebateCollapse.cNeq a b)",
+      "CrossExamDebateCollapse.cDir_le_one": "∀ {a b : Real},   Real.instLE.le 0 a →     Real.instLE.le a 1 → Real.instLE.le 0 b → Real.instLE.le b 1 → Real.instLE.le (CrossExamDebateCollapse.cDir a b) 1",
+      "CrossExamDebateCollapse.cDir_nonneg": "∀ {a b : Real}, Real.instLE.le a 1 → Real.instLE.le 0 b → Real.instLE.le 0 (CrossExamDebateCollapse.cDir a b)",
+      "CrossExamDebateCollapse.cNeq_le_one": "∀ {a b : Real},   Real.instLE.le 0 a →     Real.instLE.le a 1 → Real.instLE.le 0 b → Real.instLE.le b 1 → Real.instLE.le (CrossExamDebateCollapse.cNeq a b) 1",
+      "CrossExamDebateCollapse.cNeq_nonneg": "∀ {a b : Real},   Real.instLE.le 0 a →     Real.instLE.le a 1 → Real.instLE.le 0 b → Real.instLE.le b 1 → Real.instLE.le 0 (CrossExamDebateCollapse.cNeq a b)",
+      "CrossExamDebateCollapse.central_binom_ge_four_pow_div": "∀ {r : Nat},   instLENat.le 1 r → instLENat.le (instHPow.hPow 4 r) (instHMul.hMul (instHMul.hMul 2 r) ((instHMul.hMul 2 r).choose r))",
+      "CrossExamDebateCollapse.choose_central_odd_le_four_pow": "∀ {r : Nat},   instLENat.le 1 r → instLENat.le ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r) (instHPow.hPow 4 (instHSub.hSub r 1))",
+      "CrossExamDebateCollapse.choose_central_odd_pos": "∀ {r : Nat}, instLENat.le 1 r → instLENat.le 1 ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r)",
+      "CrossExamDebateCollapse.cond_catch_ge_indicator": "∀ {α : Type} [inst : Fintype α] [DecidableEq α] {ν μ : α → Real},   CrossExamDebateCollapse.IsFiniteDist ν →     CrossExamDebateCollapse.IsFiniteDist μ →       ∀ (s : α),         And           (Real.instLE.le             (instHAdd.hAdd (instHMul.hMul (ν s) (instHSub.hSub 1 (μ s))) (instHMul.hMul (instHSub.hSub 1 (ν s)) (μ s)))             (instHSub.hSub 1 (Finset.univ.sum fun σ => instHMul.hMul (ν σ) (μ σ))))           (Real.instLE.le 0 (instHSub.hSub 1 (Finset.univ.sum fun σ => instHMul.hMul (ν σ) (μ σ))))",
+      "CrossExamDebateCollapse.d2_child_cDir_lb": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {b x : Real},       Real.instLE.le 0 b →         Real.instLE.le b 1 →           Real.instLE.le 0 x →             Real.instLE.le x 1 →               And                 (Real.instLE.le (instHDiv.hDiv b 2)                   (instHAdd.hAdd (instHMul.hMul (CrossExamDebateCollapse.majProb r x) x)                     (instHMul.hMul (instHSub.hSub 1 (CrossExamDebateCollapse.majProb r x))                       (instHMul.hMul (instHSub.hSub 1 x) b))))                 (Real.instLE.le (7 / 16) b →                   Real.instLE.le b (9 / 16) →                     Real.instLE.le                       (instHAdd.hAdd (instHDiv.hDiv b 2)                         (instHMul.hMul (3 / 128) (instHPow.hPow (3 / 8) (instHSub.hSub (instHMul.hMul 2 r) 1))))                       (instHAdd.hAdd (instHMul.hMul (CrossExamDebateCollapse.majProb r x) x)                         (instHMul.hMul (instHSub.hSub 1 (CrossExamDebateCollapse.majProb r x))                           (instHMul.hMul (instHSub.hSub 1 x) b))))",
+      "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox": "And (Eq (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 2 0 1) (1 / 3))   (Exists fun p =>     And (CrossExamDebateCollapse.IsProverVec 4 0 1 p)       (And (Eq (p 1) (3 / 8))         (And (Eq (p 2) (1 / 2))           (And (Eq (p 3) (5 / 8))             (∀ (r : Nat),               instLENat.le 2 r →                 And (Real.instLT.lt (1 / 4) (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r 2 0 1))                   (And                     (Real.instLE.le (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r 2 0 1)                       (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r 2 0 p))                     (And                       (Real.instLE.le (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r 2 0 p)                         (1361 / 4096))                       (Real.instLT.lt (1361 / 4096) (1 / 3)))))))))",
+      "CrossExamDebateCollapse.d4_depth_reversal_witness": "Exists fun p =>   And (CrossExamDebateCollapse.IsProverVec 16 0 1 p)     (And (Eq (p 1) (1 / 8))       (And (Eq (p 2) (1 / 8))         (And (Eq (p 3) (1 / 8))           (And (Eq (p 4) (1 / 8))             (And (Eq (p 5) (1 / 8))               (And (Eq (p 6) (1 / 8))                 (And (Eq (p 7) (1 / 4))                   (And (Eq (p 8) (1 / 4))                     (And (Eq (p 9) (3 / 8))                       (And (Eq (p 10) (1 / 2))                         (And (Eq (p 11) (1 / 2))                           (And (Eq (p 12) (5 / 8))                             (And (Eq (p 13) (3 / 4))                               (And (Eq (p 14) (3 / 4))                                 (And (Eq (p 15) (7 / 8))                                   (And                                     (Eq (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir 1 4 0 p)                                       (32657 / 131072))                                     (And                                       (Real.instLE.le                                         (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 4 0 1)                                         (32657 / 131072))                                       (Real.instLT.lt (32657 / 131072) (1 / 4)))))))))))))))))))",
+      "CrossExamDebateCollapse.evalBSSched_cNeq_all_zero_interior": "∀ {rSched : Nat → Nat} {d lvl lo : Nat},   instLENat.le 1 d →     (∀ (j : Nat), instLTNat.lt j d → instLENat.le 1 (rSched (instHAdd.hAdd lvl j))) →       ∀ {p : Nat → Real},         (∀ (i : Nat), instLTNat.lt 0 i → instLTNat.lt i (instHPow.hPow 2 d) → Eq (p (instHAdd.hAdd lo i)) 0) →           Eq (CrossExamDebateCollapse.evalBSSched CrossExamDebateCollapse.cNeq rSched d lvl lo p)             (p (instHAdd.hAdd lo (instHPow.hPow 2 d)))",
+      "CrossExamDebateCollapse.evalBSSched_cNeq_constSpineVec_aux": "∀ (rSched : Nat → Nat) (x : Real) {d : Nat},   instLENat.le 1 d →     ∀ (lvl lo : Nat) (p : Nat → Real),       (∀ (j : Nat), instLTNat.lt j d → instLENat.le 1 (rSched (instHAdd.hAdd lvl j))) →         (∀ (i : Nat),             instLTNat.lt 0 i →               instLENat.le i (instHPow.hPow 2 d) →                 Eq (p (instHAdd.hAdd lo i)) (CrossExamDebateCollapse.constSpineVec x d i)) →           Eq (CrossExamDebateCollapse.evalBSSched CrossExamDebateCollapse.cNeq rSched d lvl lo p)             (instHAdd.hAdd x               (instHMul.hMul (instHSub.hSub (1 / 2) x)                 ((Finset.range (instHSub.hSub d 1)).prod fun j =>                   instHSub.hSub 1 (CrossExamDebateCollapse.majProb (rSched (instHAdd.hAdd lvl j)) x))))",
+      "CrossExamDebateCollapse.evalBSSched_cNeq_constSpineVec_le": "∀ {d : Nat},   instLENat.le 2 d →     ∀ {rSched : Nat → Nat},       (∀ (j : Nat), instLTNat.lt j d → instLENat.le 1 (rSched j)) →         ∀ {Q : Real},           Real.instLT.lt 0 Q →             Real.instLE.le ((Finset.range d).sum fun j => (instHSub.hSub (instHMul.hMul 2 (rSched j)) 1).cast) Q →               ∀ {x : Real},                 Real.instLT.lt 0 x →                   Real.instLE.le x (1 / 4) →                     Real.instLE.le                       (CrossExamDebateCollapse.evalBSSched CrossExamDebateCollapse.cNeq rSched d 0 0                         (CrossExamDebateCollapse.constSpineVec x d))                       (instHAdd.hAdd x                         (instHMul.hMul (instHSub.hSub (1 / 2) x)                           (Real.exp                             (instHMul.hMul (Real.instNeg.neg (instHDiv.hDiv d 2).cast)                               (instHPow.hPow x (instHDiv.hDiv (instHMul.hMul 2 Q) d.cast))))))",
+      "CrossExamDebateCollapse.evalBSThresh_cDir_ge_quarter": "∀ {tie : Nat → Nat → Real},   (∀ (d lo : Nat), And (Real.instLE.le 0 (tie d lo)) (Real.instLE.le (tie d lo) 1)) →     ∀ {d lo : Nat} {p : Nat → Real},       Real.instLE.le (p lo) (1 / 2) →         Real.instLE.le (1 / 2) (p (instHAdd.hAdd lo (instHPow.hPow 2 d))) →           Real.instLE.le (1 / 4) (CrossExamDebateCollapse.evalBSThresh CrossExamDebateCollapse.cDir tie d lo p)",
+      "CrossExamDebateCollapse.evalBSThresh_cDir_near_thresh": "∀ {tie : Nat → Nat → Real} {d : Nat},   instLENat.le 2 d →     ∀ {δ : Real},       Real.instLT.lt 0 δ →         ∀ {p : Nat → Real},           Eq (p 1) (instHSub.hSub (1 / 2) δ) →             (∀ (i : Nat), instLENat.le 2 i → instLTNat.lt i (instHPow.hPow 2 d) → Eq (p i) (instHAdd.hAdd (1 / 2) δ)) →               Eq (CrossExamDebateCollapse.evalBSThresh CrossExamDebateCollapse.cDir tie d 0 p)                 (instHPow.hPow (instHAdd.hAdd (1 / 2) δ) 2)",
+      "CrossExamDebateCollapse.evalBSThresh_cDir_nonneg": "∀ {tie : Nat → Nat → Real},   (∀ (d lo : Nat), And (Real.instLE.le 0 (tie d lo)) (Real.instLE.le (tie d lo) 1)) →     ∀ {d lo : Nat} {p : Nat → Real},       (∀ (i : Nat),           instLENat.le i (instHPow.hPow 2 d) →             And (Real.instLE.le 0 (p (instHAdd.hAdd lo i))) (Real.instLE.le (p (instHAdd.hAdd lo i)) 1)) →         Real.instLE.le 0 (CrossExamDebateCollapse.evalBSThresh CrossExamDebateCollapse.cDir tie d lo p)",
+      "CrossExamDebateCollapse.evalBS_cDir_chebyshev_lb": "∀ {r d lo : Nat},   instLENat.le 1 r →     ∀ {δ : Real},       Real.instLT.lt 0 δ →         Real.instLT.lt δ (1 / 2) →           ∀ {p : Nat → Real},             (∀ (i : Nat),                 instLENat.le i (instHPow.hPow 2 d) →                   And (Real.instLE.le 0 (p (instHAdd.hAdd lo i))) (Real.instLE.le (p (instHAdd.hAdd lo i)) 1)) →               Real.instLE.le (p lo) (instHAdd.hAdd (1 / 2) δ) →                 Real.instLE.le (instHSub.hSub (1 / 2) δ) (p (instHAdd.hAdd lo (instHPow.hPow 2 d))) →                   Real.instLE.le                     (instHMul.hMul                       (instHSub.hSub 1                         (instHMul.hMul d.cast                           (instHDiv.hDiv 1                             (instHMul.hMul (instHMul.hMul 4 (instHSub.hSub (instHMul.hMul 2 r) 1).cast)                               (instHPow.hPow δ 2)))))                       (instHPow.hPow (instHSub.hSub (1 / 2) δ) 2))                     (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d lo p)",
+      "CrossExamDebateCollapse.evalBS_cDir_chebyshev_ub": "∀ {r d : Nat},   instLENat.le 1 r →     instLENat.le 2 d →       ∀ {δ : Real},         Real.instLT.lt 0 δ →           Real.instLT.lt δ (1 / 2) →             ∀ {p : Nat → Real},               (∀ (i : Nat),                   instLENat.le i (instHPow.hPow 2 d) → And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) →                 Eq (p 1) (instHSub.hSub (1 / 2) δ) →                   (∀ (i : Nat),                       instLENat.le 2 i → instLTNat.lt i (instHPow.hPow 2 d) → Eq (p i) (instHAdd.hAdd (1 / 2) δ)) →                     Real.instLE.le (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p)                       (instHAdd.hAdd (instHPow.hPow (instHAdd.hAdd (1 / 2) δ) 2)                         (instHMul.hMul d.cast                           (instHDiv.hDiv 1                             (instHMul.hMul (instHMul.hMul 4 (instHSub.hSub (instHMul.hMul 2 r) 1).cast)                               (instHPow.hPow δ 2)))))",
+      "CrossExamDebateCollapse.evalBS_cDir_le_cNeq": "∀ {r d lo : Nat},   instLENat.le 1 r →     ∀ {p : Nat → Real},       (∀ (i : Nat),           instLENat.le i (instHPow.hPow 2 d) →             And (Real.instLE.le 0 (p (instHAdd.hAdd lo i))) (Real.instLE.le (p (instHAdd.hAdd lo i)) 1)) →         Real.instLE.le (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d lo p)           (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d lo p)",
+      "CrossExamDebateCollapse.evalBS_cDir_radon_aux": "∀ {r d lo : Nat},   instLENat.le 1 r →     instLENat.le 1 d →       ∀ {p : Nat → Real},         (∀ (i : Nat),             instLENat.le i (instHPow.hPow 2 d) →               And (Real.instLE.le 0 (p (instHAdd.hAdd lo i))) (Real.instLE.le (p (instHAdd.hAdd lo i)) 1)) →           Real.instLT.lt (p lo) 1 →             Real.instLT.lt 0 (p (instHAdd.hAdd lo (instHPow.hPow 2 d))) →               Real.instLE.le                 (instHPow.hPow                   (instHAdd.hAdd                     (instHMul.hMul ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast                       (instHAdd.hAdd (instHPow.hPow (instHSub.hSub 1 (p lo)) (Real.instNeg.neg r.cast))                         (instHPow.hPow (p (instHAdd.hAdd lo (instHPow.hPow 2 d))) (Real.instNeg.neg r.cast))))                     (instHMul.hMul                       (instHSub.hSub                         (instHMul.hMul 2 (instHPow.hPow ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast 2))                         ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast)                       (instHSub.hSub d.cast 1)))                   (Real.instNeg.neg (instHDiv.hDiv 1 r.cast)))                 (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d lo p)",
+      "CrossExamDebateCollapse.evalBS_cNeq_one_two": "∀ (p : Nat → Real),   Eq (p 0) 0 →     Eq (p 4) 1 →       Eq (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq 1 2 0 p)         (instHAdd.hAdd           (instHMul.hMul (p 2)             (instHAdd.hAdd (instHAdd.hAdd (p 2) (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul 3 (p 2))) (p 1)))               (instHMul.hMul (instHMul.hMul 2 (p 2)) (instHPow.hPow (p 1) 2))))           (instHMul.hMul (instHSub.hSub 1 (p 2))             (instHAdd.hAdd               (instHAdd.hAdd (instHSub.hSub 1 (p 2))                 (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul 3 (instHSub.hSub 1 (p 2)))) (instHSub.hSub 1 (p 3))))               (instHMul.hMul (instHMul.hMul 2 (instHSub.hSub 1 (p 2))) (instHPow.hPow (instHSub.hSub 1 (p 3)) 2)))))",
+      "CrossExamDebateCollapse.evalBS_cNeq_one_two_ge_three_sevenths": "∀ {p : Nat → Real},   CrossExamDebateCollapse.IsProverVec 4 0 1 p →     And (Real.instLE.le (3 / 7) (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq 1 2 0 p))       (Iff (Eq (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq 1 2 0 p) (3 / 7))         (Or (And (Eq (p 1) 0) (And (Eq (p 2) (2 / 7)) (Eq (p 3) (3 / 5))))           (And (Eq (p 1) (2 / 5)) (And (Eq (p 2) (5 / 7)) (Eq (p 3) 1)))))",
+      "CrossExamDebateCollapse.evalBS_cNeq_spineVec": "∀ {r d : Nat},   instLENat.le 1 r →     instLENat.le 1 d →       Eq (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 (CrossExamDebateCollapse.spineVec r d))         (CrossExamDebateCollapse.spineU r d)",
+      "CrossExamDebateCollapse.evalBS_cNeq_spineVec_aux": "∀ {r d : Nat},   instLENat.le 1 r →     instLENat.le 1 d →       ∀ (lo : Nat) (p : Nat → Real),         (∀ (i : Nat),             instLTNat.lt 0 i →               instLENat.le i (instHPow.hPow 2 d) →                 Eq (p (instHAdd.hAdd lo i)) (CrossExamDebateCollapse.spineVec r d i)) →           Eq (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d lo p) (CrossExamDebateCollapse.spineU r d)",
+      "CrossExamDebateCollapse.evalBS_congr": "∀ (cost : Real → Real → Real) (r d lo : Nat) {p q : Nat → Real},   (∀ (i : Nat), instLENat.le i (instHPow.hPow 2 d) → Eq (p (instHAdd.hAdd lo i)) (q (instHAdd.hAdd lo i))) →     Eq (CrossExamDebateCollapse.evalBS cost r d lo p) (CrossExamDebateCollapse.evalBS cost r d lo q)",
+      "CrossExamDebateCollapse.evalBS_eq_evalBSSched": "∀ (cost : Real → Real → Real) (r d lvl lo : Nat) (p : Nat → Real),   Eq (CrossExamDebateCollapse.evalBS cost r d lo p) (CrossExamDebateCollapse.evalBSSched cost (fun x => r) d lvl lo p)",
+      "CrossExamDebateCollapse.evalBS_le_one_cDir": "∀ {r d lo : Nat},   instLENat.le 1 r →     ∀ {p : Nat → Real},       (∀ (i : Nat),           instLENat.le i (instHPow.hPow 2 d) →             And (Real.instLE.le 0 (p (instHAdd.hAdd lo i))) (Real.instLE.le (p (instHAdd.hAdd lo i)) 1)) →         Real.instLE.le (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d lo p) 1",
+      "CrossExamDebateCollapse.evalBS_nonneg_cDir": "∀ {r d lo : Nat},   instLENat.le 1 r →     ∀ {p : Nat → Real},       (∀ (i : Nat),           instLENat.le i (instHPow.hPow 2 d) →             And (Real.instLE.le 0 (p (instHAdd.hAdd lo i))) (Real.instLE.le (p (instHAdd.hAdd lo i)) 1)) →         Real.instLE.le 0 (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d lo p)",
+      "CrossExamDebateCollapse.evalBS_nonneg_cNeq": "∀ {r d lo : Nat},   instLENat.le 1 r →     ∀ {p : Nat → Real},       (∀ (i : Nat),           instLENat.le i (instHPow.hPow 2 d) →             And (Real.instLE.le 0 (p (instHAdd.hAdd lo i))) (Real.instLE.le (p (instHAdd.hAdd lo i)) 1)) →         Real.instLE.le 0 (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d lo p)",
+      "CrossExamDebateCollapse.evalBS_radon_lower_bound": "∀ {r d : Nat},   instLENat.le 1 r →     instLENat.le 1 d →       ∀ {a b : Real},         Real.instLE.le 0 a →           Real.instLT.lt a 1 →             Real.instLT.lt 0 b →               Real.instLE.le b 1 →                 ∀ {p : Nat → Real},                   CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) a b p →                     And                       (Real.instLE.le                         (instHPow.hPow                           (instHAdd.hAdd                             (instHMul.hMul ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast                               (instHAdd.hAdd (instHPow.hPow (instHSub.hSub 1 a) (Real.instNeg.neg r.cast))                                 (instHPow.hPow b (Real.instNeg.neg r.cast))))                             (instHMul.hMul                               (instHSub.hSub                                 (instHMul.hMul 2                                   (instHPow.hPow ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast 2))                                 ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast)                               (instHSub.hSub d.cast 1)))                           (Real.instNeg.neg (instHDiv.hDiv 1 r.cast)))                         (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p))                       (And                         (Real.instLE.le (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p)                           (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p))                         (And                           (Real.instLE.le                             (instHMul.hMul (1 / 16) (instHPow.hPow d.cast (Real.instNeg.neg (instHDiv.hDiv 1 r.cast))))                             (instHPow.hPow                               (instHAdd.hAdd (instHMul.hMul 2 ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast)                                 (instHMul.hMul                                   (instHSub.hSub                                     (instHMul.hMul 2                                       (instHPow.hPow ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast 2))                                     ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast)                                   (instHSub.hSub d.cast 1)))                               (Real.instNeg.neg (instHDiv.hDiv 1 r.cast))))                           (And                             (Real.instLE.le                               (instHPow.hPow                                 (instHAdd.hAdd (instHMul.hMul 2 ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast)                                   (instHMul.hMul                                     (instHSub.hSub                                       (instHMul.hMul 2                                         (instHPow.hPow ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast 2))                                       ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast)                                     (instHSub.hSub d.cast 1)))                                 (Real.instNeg.neg (instHDiv.hDiv 1 r.cast)))                               (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1))                             (Real.instLE.le (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1)                               (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1)))))",
+      "CrossExamDebateCollapse.exact_small_depth_values": "And (Eq (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 1 0 1) (1 / 2))   (And (Eq (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq 1 1 0 1) (1 / 2))     (And (Eq (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 2 0 1) (1 / 3))       (And (Eq (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq 1 2 0 1) (3 / 7))         (And           (Exists fun p =>             And (CrossExamDebateCollapse.IsProverVec 4 0 1 p)               (And (Eq (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir 1 2 0 p) (1 / 3))                 (And (Eq (p 1) (1 / 3)) (And (Eq (p 2) (1 / 2)) (Eq (p 3) (2 / 3))))))           (And             (Exists fun p₁ =>               Exists fun p₂ =>                 And (CrossExamDebateCollapse.IsProverVec 4 0 1 p₁)                   (And (CrossExamDebateCollapse.IsProverVec 4 0 1 p₂)                     (And (Eq (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq 1 2 0 p₁) (3 / 7))                       (And (Eq (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq 1 2 0 p₂) (3 / 7))                         (And (Eq (p₁ 1) 0)                           (And (Eq (p₁ 2) (2 / 7))                             (And (Eq (p₁ 3) (3 / 5))                               (And (Eq (p₂ 1) (2 / 5)) (And (Eq (p₂ 2) (5 / 7)) (Eq (p₂ 3) 1))))))))))             (∀ (p : Nat → Real),               CrossExamDebateCollapse.IsProverVec 4 0 1 p →                 Iff (Eq (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq 1 2 0 p) (3 / 7))                   (Or (And (Eq (p 1) 0) (And (Eq (p 2) (2 / 7)) (Eq (p 3) (3 / 5))))                     (And (Eq (p 1) (2 / 5)) (And (Eq (p 2) (5 / 7)) (Eq (p 3) 1))))))))))",
+      "CrossExamDebateCollapse.fin_sum_sub_telescope": "∀ {N : Nat} (f : Fin (instHAdd.hAdd N 1) → Real),   Eq (Finset.univ.sum fun t => instHSub.hSub (f t.castSucc) (f t.succ)) (instHSub.hSub (f 0) (f (Fin.last N)))",
+      "CrossExamDebateCollapse.isProverVec_constSpineVec": "∀ {x : Real},   Real.instLE.le 0 x →     Real.instLE.le x 1 →       ∀ (d : Nat),         CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) 0 1 (CrossExamDebateCollapse.constSpineVec x d)",
+      "CrossExamDebateCollapse.isProverVec_spineVec": "∀ {r d : Nat},   instLENat.le 1 r → CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) 0 1 (CrossExamDebateCollapse.spineVec r d)",
+      "CrossExamDebateCollapse.isProverVec_threshWitness": "∀ {d : Nat},   instLENat.le 2 d →     ∀ {δ : Real},       Real.instLT.lt 0 δ →         Real.instLT.lt δ (1 / 2) →           CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) 0 1 (CrossExamDebateCollapse.threshWitness d δ)",
+      "CrossExamDebateCollapse.le_minimaxBS": "∀ {cost : Real → Real → Real} {r d : Nat} {a b L : Real},   Real.instLE.le 0 a →     Real.instLE.le a 1 →       Real.instLE.le 0 b →         Real.instLE.le b 1 →           (∀ (p : Nat → Real),               CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) a b p →                 Real.instLE.le L (CrossExamDebateCollapse.evalBS cost r d 0 p)) →             Real.instLE.le L (CrossExamDebateCollapse.minimaxBS cost r d a b)",
+      "CrossExamDebateCollapse.leakyEdgeCatch_sum_ge_one": "∀ {N M : Nat} {sys : CrossExamDebateCollapse.TransitionSystem N} (D : CrossExamDebateCollapse.LeakyStrategy sys M),   Real.instLE.le 1 (Finset.univ.sum fun t => CrossExamDebateCollapse.leakyEdgeCatch D t)",
+      "CrossExamDebateCollapse.leaky_isolation_lower_bound": "∀ {N M : Nat},   instLENat.le 1 N →     instLENat.le 1 M →       ∀ (sys : CrossExamDebateCollapse.TransitionSystem N) (D : CrossExamDebateCollapse.LeakyStrategy sys M),         Exists fun t =>           Real.instLE.le (Real.instMax.max (instHDiv.hDiv 1 N.cast) (instHDiv.hDiv 1 (instHMul.hMul 2 M.cast)))             (CrossExamDebateCollapse.leakyEdgeCatch D t)",
+      "CrossExamDebateCollapse.leaky_isolation_tightness": "∀ {N M : Nat},   instLENat.le 1 N →     instLENat.le 1 M →       ∀ (sys : CrossExamDebateCollapse.TransitionSystem N) (y : (t : Fin (instHAdd.hAdd N 1)) → sys.Alphabet t),         (∀ (t : Fin (instHAdd.hAdd N 1)), Ne (y t) (sys.trueState t)) →           (∀ (t : Fin N), Eq (sys.step t (y t.castSucc)) (y t.succ)) →             And               (Exists fun D =>                 And                   (∀ (t : Fin N),                     Real.instLE.le (CrossExamDebateCollapse.leakyEdgeCatch D t)                       (Real.instMax.max (instHDiv.hDiv 1 N.cast) (instHDiv.hDiv 1 (instHMul.hMul 2 M.cast))))                   (Exists fun t =>                     Eq (CrossExamDebateCollapse.leakyEdgeCatch D t)                       (Real.instMax.max (instHDiv.hDiv 1 N.cast) (instHDiv.hDiv 1 (instHMul.hMul 2 M.cast)))))               (And                 (∀ (D : CrossExamDebateCollapse.LeakyStrategy sys M),                   Real.instLE.le (instHDiv.hDiv 1 N.cast)                     (Finset.univ.sum fun t =>                       instHMul.hMul (instHDiv.hDiv 1 N.cast) (CrossExamDebateCollapse.leakyEdgeCatch D t)))                 (∀ (π : Fin N → Real),                   CrossExamDebateCollapse.IsFiniteDist π →                     Exists fun D =>                       Real.instLE.le                         (Finset.univ.sum fun t => instHMul.hMul (π t) (CrossExamDebateCollapse.leakyEdgeCatch D t))                         (instHDiv.hDiv 1 N.cast)))",
+      "CrossExamDebateCollapse.loglog_schedule_achieves_const": "∀ {d : Nat},   instLENat.le 1 d →     have r := Nat.instMax.max 1 (Nat.clog 2 d);     And (Real.instLE.le (1 / 32) (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1))       (Real.instLE.le (1 / 32) (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1))",
+      "CrossExamDebateCollapse.majProb_anti_r_of_le_half": "∀ {r₁ r₂ : Nat},   instLENat.le 1 r₁ →     instLENat.le r₁ r₂ →       ∀ {q : Real},         Real.instLE.le 0 q →           Real.instLE.le q (1 / 2) →             Real.instLE.le (CrossExamDebateCollapse.majProb r₂ q) (CrossExamDebateCollapse.majProb r₁ q)",
+      "CrossExamDebateCollapse.majProb_eq_binomTail": "∀ (r : Nat) (q : Real),   Eq (CrossExamDebateCollapse.majProb r q) (CrossExamDebateCollapse.binomTail (instHSub.hSub (instHMul.hMul 2 r) 1) r q)",
+      "CrossExamDebateCollapse.majProb_ge_choose_mul_pow_mul_one_sub": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {q : Real},       Real.instLE.le 0 q →         Real.instLE.le q 1 →           Real.instLE.le             (instHMul.hMul (instHMul.hMul ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast (instHPow.hPow q r))               (instHPow.hPow (instHSub.hSub 1 q) (instHSub.hSub r 1)))             (CrossExamDebateCollapse.majProb r q)",
+      "CrossExamDebateCollapse.majProb_ge_cr_mul_pow": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {q : Real},       Real.instLE.le 0 q →         Real.instLE.le q (1 / 2) →           Real.instLE.le             (instHMul.hMul               (instHMul.hMul ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast                 (instHPow.hPow (1 / 2) (instHSub.hSub r 1)))               (instHPow.hPow q r))             (CrossExamDebateCollapse.majProb r q)",
+      "CrossExamDebateCollapse.majProb_ge_pow": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {q : Real},       Real.instLE.le 0 q →         Real.instLE.le q 1 →           Real.instLE.le (instHPow.hPow q (instHSub.hSub (instHMul.hMul 2 r) 1)) (CrossExamDebateCollapse.majProb r q)",
+      "CrossExamDebateCollapse.majProb_ge_self_of_ge_half": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {q : Real}, Real.instLE.le (1 / 2) q → Real.instLE.le q 1 → Real.instLE.le q (CrossExamDebateCollapse.majProb r q)",
+      "CrossExamDebateCollapse.majProb_half": "∀ {r : Nat}, instLENat.le 1 r → Eq (CrossExamDebateCollapse.majProb r (1 / 2)) (1 / 2)",
+      "CrossExamDebateCollapse.majProb_le_chebyshev": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {q δ : Real},       Real.instLE.le 0 q →         Real.instLT.lt 0 δ →           Real.instLE.le q (instHSub.hSub (1 / 2) δ) →             Real.instLE.le (CrossExamDebateCollapse.majProb r q)               (instHDiv.hDiv 1                 (instHMul.hMul (instHMul.hMul 4 (instHSub.hSub (instHMul.hMul 2 r) 1).cast) (instHPow.hPow δ 2)))",
+      "CrossExamDebateCollapse.majProb_le_choose_mul_pow": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {q : Real},       Real.instLE.le 0 q →         Real.instLE.le q 1 →           And             (Real.instLE.le (CrossExamDebateCollapse.majProb r q)               (instHMul.hMul ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast (instHPow.hPow q r)))             (Real.instLE.le (instHSub.hSub 1 (CrossExamDebateCollapse.majProb r q))               (instHMul.hMul ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast                 (instHPow.hPow (instHSub.hSub 1 q) r)))",
+      "CrossExamDebateCollapse.majProb_le_one": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {q : Real}, Real.instLE.le 0 q → Real.instLE.le q 1 → Real.instLE.le (CrossExamDebateCollapse.majProb r q) 1",
+      "CrossExamDebateCollapse.majProb_le_self_of_le_half": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {q : Real}, Real.instLE.le 0 q → Real.instLE.le q (1 / 2) → Real.instLE.le (CrossExamDebateCollapse.majProb r q) q",
+      "CrossExamDebateCollapse.majProb_mono": "∀ {r : Nat} {q₁ q₂ : Real},   Real.instLE.le 0 q₁ →     Real.instLE.le q₁ q₂ →       Real.instLE.le q₂ 1 → Real.instLE.le (CrossExamDebateCollapse.majProb r q₁) (CrossExamDebateCollapse.majProb r q₂)",
+      "CrossExamDebateCollapse.majProb_nonneg": "∀ {r : Nat} {q : Real}, Real.instLE.le 0 q → Real.instLE.le q 1 → Real.instLE.le 0 (CrossExamDebateCollapse.majProb r q)",
+      "CrossExamDebateCollapse.majProb_one": "∀ (q : Real), Eq (CrossExamDebateCollapse.majProb 1 q) q",
+      "CrossExamDebateCollapse.majProb_one_arg": "∀ {r : Nat}, instLENat.le 1 r → Eq (CrossExamDebateCollapse.majProb r 1) 1",
+      "CrossExamDebateCollapse.majProb_one_sub": "∀ {r : Nat},   instLENat.le 1 r →     ∀ (q : Real),       Eq (CrossExamDebateCollapse.majProb r (instHSub.hSub 1 q)) (instHSub.hSub 1 (CrossExamDebateCollapse.majProb r q))",
+      "CrossExamDebateCollapse.majProb_succ_sub": "∀ {r : Nat},   instLENat.le 1 r →     ∀ (q : Real),       Eq (instHSub.hSub (CrossExamDebateCollapse.majProb (instHAdd.hAdd r 1) q) (CrossExamDebateCollapse.majProb r q))         (instHMul.hMul           (instHMul.hMul (instHMul.hMul ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast (instHPow.hPow q r))             (instHPow.hPow (instHSub.hSub 1 q) r))           (instHSub.hSub (instHMul.hMul 2 q) 1))",
+      "CrossExamDebateCollapse.majProb_three": "∀ (q : Real),   Eq (CrossExamDebateCollapse.majProb 3 q)     (instHAdd.hAdd       (instHAdd.hAdd (instHMul.hMul (instHMul.hMul 10 (instHPow.hPow q 3)) (instHPow.hPow (instHSub.hSub 1 q) 2))         (instHMul.hMul (instHMul.hMul 5 (instHPow.hPow q 4)) (instHSub.hSub 1 q)))       (instHPow.hPow q 5))",
+      "CrossExamDebateCollapse.majProb_three_quarter": "Eq (CrossExamDebateCollapse.majProb 3 (1 / 4)) (53 / 512)",
+      "CrossExamDebateCollapse.majProb_two": "∀ (q : Real),   Eq (CrossExamDebateCollapse.majProb 2 q)     (instHAdd.hAdd (instHMul.hMul (instHMul.hMul 3 (instHPow.hPow q 2)) (instHSub.hSub 1 q)) (instHPow.hPow q 3))",
+      "CrossExamDebateCollapse.majProb_two_three_eighths": "Eq (CrossExamDebateCollapse.majProb 2 (3 / 8)) (81 / 256)",
+      "CrossExamDebateCollapse.majProb_zero": "∀ {r : Nat}, instLENat.le 1 r → Eq (CrossExamDebateCollapse.majProb r 0) 0",
+      "CrossExamDebateCollapse.minimaxBS_cDir_le_cNeq": "∀ {r d : Nat},   instLENat.le 1 r →     ∀ {a b : Real},       Real.instLE.le 0 a →         Real.instLE.le a 1 →           Real.instLE.le 0 b →             Real.instLE.le b 1 →               Real.instLE.le (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d a b)                 (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d a b)",
+      "CrossExamDebateCollapse.minimaxBS_le_cDir": "∀ {r d : Nat},   instLENat.le 1 r →     ∀ {a b : Real} {p : Nat → Real},       CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) a b p →         Real.instLE.le (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d a b)           (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p)",
+      "CrossExamDebateCollapse.minimaxBS_le_cNeq": "∀ {r d : Nat},   instLENat.le 1 r →     ∀ {a b : Real} {p : Nat → Real},       CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) a b p →         Real.instLE.le (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d a b)           (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p)",
+      "CrossExamDebateCollapse.one_sub_majProb_le_chebyshev": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {q δ : Real},       Real.instLE.le q 1 →         Real.instLT.lt 0 δ →           Real.instLE.le (instHAdd.hAdd (1 / 2) δ) q →             Real.instLE.le (instHSub.hSub 1 (CrossExamDebateCollapse.majProb r q))               (instHDiv.hDiv 1                 (instHMul.hMul (instHMul.hMul 4 (instHSub.hSub (instHMul.hMul 2 r) 1).cast) (instHPow.hPow δ 2)))",
+      "CrossExamDebateCollapse.one_sub_pow_mul_one_add_le_one": "∀ (r : Nat) {z : Real},   Real.instLE.le 0 z →     Real.instLE.le z 1 →       Real.instLE.le (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 z) r) (instHAdd.hAdd 1 (instHMul.hMul r.cast z))) 1",
+      "CrossExamDebateCollapse.pairProf_cNeq": "∀ {N : Nat} (e : Nat) (t : Fin N),   Eq     (CrossExamDebateCollapse.cNeq (CrossExamDebateCollapse.pairProf e t.castSucc)       (CrossExamDebateCollapse.pairProf e t.succ))     (ite (Or (Eq t.val e) (Eq t.val (instHAdd.hAdd e 1))) (1 / 2) 0)",
+      "CrossExamDebateCollapse.proverVec_exists": "∀ (d : Nat) {a b : Real},   Real.instLE.le 0 a →     Real.instLE.le a 1 →       Real.instLE.le 0 b →         Real.instLE.le b 1 → Exists fun p => CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) a b p",
+      "CrossExamDebateCollapse.pushforward_isFiniteDist": "∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq β] (f : α → β) {μ : α → Real},   CrossExamDebateCollapse.IsFiniteDist μ →     CrossExamDebateCollapse.IsFiniteDist (CrossExamDebateCollapse.pushforward f μ)",
+      "CrossExamDebateCollapse.pushforward_nonneg": "∀ {α β : Type} [inst : Fintype α] [inst_1 : DecidableEq β] (f : α → β) {μ : α → Real},   (∀ (x : α), Real.instLE.le 0 (μ x)) → ∀ (σ : β), Real.instLE.le 0 (CrossExamDebateCollapse.pushforward f μ σ)",
+      "CrossExamDebateCollapse.pushforward_sum_eq_one": "∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq β] (f : α → β) {μ : α → Real},   CrossExamDebateCollapse.IsFiniteDist μ → Eq (Finset.univ.sum fun σ => CrossExamDebateCollapse.pushforward f μ σ) 1",
+      "CrossExamDebateCollapse.pushforward_trueState_ge": "∀ {N : Nat} (sys : CrossExamDebateCollapse.TransitionSystem N) (t : Fin N) {μ : sys.Alphabet t.castSucc → Real},   (∀ (x : sys.Alphabet t.castSucc), Real.instLE.le 0 (μ x)) →     Real.instLE.le (μ (sys.trueState t.castSucc))       (CrossExamDebateCollapse.pushforward (sys.step t) μ (sys.trueState t.succ))",
+      "CrossExamDebateCollapse.rAlpha_ge_two_pow_div": "∀ {r : Nat},   instLENat.le 1 r →     Real.instLE.le (instHDiv.hDiv (instHPow.hPow 2 r) (instHMul.hMul 8 r.cast))       (instHMul.hMul         (instHMul.hMul ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast           (instHPow.hPow (1 / 2) (instHSub.hSub r 1)))         (instHPow.hPow (instHDiv.hDiv r.cast (instHAdd.hAdd r.cast 1)) (instHAdd.hAdd r 1)))",
+      "CrossExamDebateCollapse.radon_two_term": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {s₁ s₂ y₁ y₂ : Real},       Real.instLE.le 0 s₁ →         Real.instLE.le 0 s₂ →           Eq (instHAdd.hAdd s₁ s₂) 1 →             Real.instLT.lt 0 y₁ →               Real.instLT.lt 0 y₂ →                 Real.instLE.le (instHPow.hPow (instHAdd.hAdd y₁ y₂) (Real.instNeg.neg (instHDiv.hDiv 1 r.cast)))                   (instHAdd.hAdd (instHMul.hMul s₁ (instHPow.hPow (instHDiv.hDiv s₁ y₁) (instHDiv.hDiv 1 r.cast)))                     (instHMul.hMul s₂ (instHPow.hPow (instHDiv.hDiv s₂ y₂) (instHDiv.hDiv 1 r.cast))))",
+      "CrossExamDebateCollapse.ratio_pow_ge_quarter": "∀ {r : Nat},   instLENat.le 1 r →     Real.instLE.le (1 / 4) (instHPow.hPow (instHDiv.hDiv r.cast (instHAdd.hAdd r.cast 1)) (instHAdd.hAdd r 1))",
+      "CrossExamDebateCollapse.rightSpine_upper_bound": "∀ {r d : Nat},   instLENat.le 1 r →     instLENat.le 1 d →       have rAlpha :=         instHMul.hMul           (instHMul.hMul ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast             (instHPow.hPow (1 / 2) (instHSub.hSub r 1)))           (instHPow.hPow (instHDiv.hDiv r.cast (instHAdd.hAdd r.cast 1)) (instHAdd.hAdd r 1));       Exists fun p =>         And (CrossExamDebateCollapse.IsProverVec (instHPow.hPow 2 d) 0 1 p)           (And             (Real.instLE.le (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p)               (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p))             (And               (Real.instLE.le (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p)                 (instHPow.hPow (instHAdd.hAdd (instHPow.hPow 2 r) (instHMul.hMul (instHSub.hSub d.cast 1) rAlpha))                   (Real.instNeg.neg (instHDiv.hDiv 1 r.cast))))               (And                 (Real.instLE.le                   (instHPow.hPow (instHAdd.hAdd (instHPow.hPow 2 r) (instHMul.hMul (instHSub.hSub d.cast 1) rAlpha))                     (Real.instNeg.neg (instHDiv.hDiv 1 r.cast)))                   (instHMul.hMul (1 / 2)                     (instHPow.hPow (instHAdd.hAdd 1 (instHDiv.hDiv (instHSub.hSub d.cast 1) (instHMul.hMul 8 r.cast)))                       (Real.instNeg.neg (instHDiv.hDiv 1 r.cast)))))                 (And                   (Real.instLE.le (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1)                     (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1))                   (And                     (Real.instLE.le (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1)                       (instHPow.hPow (instHAdd.hAdd (instHPow.hPow 2 r) (instHMul.hMul (instHSub.hSub d.cast 1) rAlpha))                         (Real.instNeg.neg (instHDiv.hDiv 1 r.cast))))                     (Real.instLE.le (CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1)                       (instHMul.hMul (1 / 2)                         (instHPow.hPow                           (instHAdd.hAdd 1 (instHDiv.hDiv (instHSub.hSub d.cast 1) (instHMul.hMul 8 r.cast)))                           (Real.instNeg.neg (instHDiv.hDiv 1 r.cast))))))))))",
+      "CrossExamDebateCollapse.singProf_cNeq": "∀ {N : Nat} (e : Nat) (t : Fin N),   Eq     (CrossExamDebateCollapse.cNeq (CrossExamDebateCollapse.singProf e t.castSucc)       (CrossExamDebateCollapse.singProf e t.succ))     (ite (Eq t.val e) 1 0)",
+      "CrossExamDebateCollapse.spineU_bounds": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {d : Nat},       instLENat.le 1 d →         And (Real.instLT.lt 0 (CrossExamDebateCollapse.spineU r d))           (Real.instLE.le (CrossExamDebateCollapse.spineU r d) (1 / 2))",
+      "CrossExamDebateCollapse.spineU_inv_pow_ge": "∀ {r d : Nat},   instLENat.le 1 r →     instLENat.le 1 d →       Real.instLE.le         (instHAdd.hAdd (instHPow.hPow 2 r)           (instHMul.hMul (instHSub.hSub d.cast 1)             (instHMul.hMul               (instHMul.hMul ((instHSub.hSub (instHMul.hMul 2 r) 1).choose r).cast                 (instHPow.hPow (1 / 2) (instHSub.hSub r 1)))               (instHPow.hPow (instHDiv.hDiv r.cast (instHAdd.hAdd r.cast 1)) (instHAdd.hAdd r 1)))))         (instHDiv.hDiv 1 (instHPow.hPow (CrossExamDebateCollapse.spineU r d) r))",
+      "CrossExamDebateCollapse.threshold_binary_search_eq_quarter": "∀ {d : Nat},   instLENat.le 2 d →     And       (∀ (tie : Nat → Nat → Real),         (∀ (d' lo : Nat), And (Real.instLE.le 0 (tie d' lo)) (Real.instLE.le (tie d' lo) 1)) →           Eq (CrossExamDebateCollapse.minimaxBSThresh CrossExamDebateCollapse.cDir tie d 0 1) (1 / 4))       (Filter.Tendsto (fun r => CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1) Filter.atTop         (nhds (1 / 4)))",
+      "CrossExamDebateCollapse.twoPointMarg_cond_catch": "∀ {N : Nat} (sys : CrossExamDebateCollapse.TransitionSystem N) (y : (t : Fin (instHAdd.hAdd N 1)) → sys.Alphabet t),   (∀ (t : Fin (instHAdd.hAdd N 1)), Ne (y t) (sys.trueState t)) →     (∀ (t : Fin N), Eq (sys.step t (y t.castSucc)) (y t.succ)) →       ∀ (p : Fin (instHAdd.hAdd N 1) → Real) (t : Fin N),         Eq           (instHSub.hSub 1             (Finset.univ.sum fun σ =>               instHMul.hMul                 (CrossExamDebateCollapse.pushforward (sys.step t)                   (CrossExamDebateCollapse.twoPointMarg sys y p t.castSucc) σ)                 (CrossExamDebateCollapse.twoPointMarg sys y p t.succ σ)))           (CrossExamDebateCollapse.cNeq (p t.castSucc) (p t.succ))",
+      "CrossExamDebateCollapse.twoPointMarg_isFiniteDist": "∀ {N : Nat} (sys : CrossExamDebateCollapse.TransitionSystem N) (y : (t : Fin (instHAdd.hAdd N 1)) → sys.Alphabet t),   (∀ (t : Fin (instHAdd.hAdd N 1)), Ne (y t) (sys.trueState t)) →     ∀ {p : Fin (instHAdd.hAdd N 1) → Real},       (∀ (t : Fin (instHAdd.hAdd N 1)), And (Real.instLE.le 0 (p t)) (Real.instLE.le (p t) 1)) →         ∀ (t : Fin (instHAdd.hAdd N 1)),           CrossExamDebateCollapse.IsFiniteDist (CrossExamDebateCollapse.twoPointMarg sys y p t)"
+    },
+    "verify_axiom_queries_count": 149,
+    "trusted_definition_surface": [
+      "CrossExamDebateCollapse.IsFiniteDist (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.IsProverVec (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.LeakyStrategy (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.LeakyStrategy.marginal (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.LeakyStrategy.weight (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TransitionSystem (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TransitionSystem.Alphabet (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TransitionSystem.decEqAlphabet (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TransitionSystem.fintypeAlphabet (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TransitionSystem.instDecidableEqAlphabet (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TransitionSystem.instFintypeAlphabet (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TransitionSystem.step (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TransitionSystem.trueState (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.casesOn (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.depth (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.hi (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.instFintype (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.instFintype._proof_1 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.instFintype._proof_2 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.leftChild (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.leftChild._proof_1 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.leftChild._proof_2 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.lo (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.mid (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.mk (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.parent (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.parent._proof_1 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.parent._proof_2 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.pos (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.rec (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.rightChild (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.rightChild._proof_1 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.TreeNode.root (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.binomExpect (CrossExamDebateCollapse.Majority)",
+      "CrossExamDebateCollapse.binomTail (CrossExamDebateCollapse.Majority)",
+      "CrossExamDebateCollapse.binomTerm (CrossExamDebateCollapse.Majority)",
+      "CrossExamDebateCollapse.btCounterexReach (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btCounterexVec (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btCounterexVec._proof_1 (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btDist (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.btDist._f (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.btDist.match_1 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.btExpectedCatch (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.btExpectedCatch._proof_1 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.btIsValid (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btIsValid._proof_1 (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btIsValid._proof_2 (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btIsWin (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btLocalCatch (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.btLocalCatch._proof_1 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.btPotential (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btPotential._proof_1 (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btPotentialAux (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btPotentialAux._f (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btPotentialAux._proof_4 (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btPotentialAux._proof_6 (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btPotentialAux._proof_8 (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btPotentialAux.match_1 (CrossExamDebateCollapse.Backtracking)",
+      "CrossExamDebateCollapse.btStepQueries (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.btTrans (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.cDir (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.cNeq (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.constSpineVec (CrossExamDebateCollapse.RightSpine)",
+      "CrossExamDebateCollapse.constSpineVec._f (CrossExamDebateCollapse.RightSpine)",
+      "CrossExamDebateCollapse.evalBS (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.evalBS._f (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.evalBS.match_1 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.evalBSSched (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.evalBSSched._f (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.evalBSSched.match_1 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.evalBSThresh (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.evalBSThresh._f (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.instDecidableEqTreeNode (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq._proof_1 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq._proof_3 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq._proof_4 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq.match_1 (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.leakyEdgeCatch (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.majProb (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.minimaxBS (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.minimaxBSThresh (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.pairProf (CrossExamDebateCollapse.LeakyIsolation)",
+      "CrossExamDebateCollapse.pairProf._proof_1 (CrossExamDebateCollapse.LeakyIsolation)",
+      "CrossExamDebateCollapse.pushforward (CrossExamDebateCollapse.Defs)",
+      "CrossExamDebateCollapse.singProf (CrossExamDebateCollapse.LeakyIsolation)",
+      "CrossExamDebateCollapse.spineU (CrossExamDebateCollapse.RightSpine)",
+      "CrossExamDebateCollapse.spineU._f (CrossExamDebateCollapse.RightSpine)",
+      "CrossExamDebateCollapse.spineU.match_1 (CrossExamDebateCollapse.RightSpine)",
+      "CrossExamDebateCollapse.spineVec (CrossExamDebateCollapse.RightSpine)",
+      "CrossExamDebateCollapse.spineVec._f (CrossExamDebateCollapse.RightSpine)",
+      "CrossExamDebateCollapse.spineVec.match_1 (CrossExamDebateCollapse.RightSpine)",
+      "CrossExamDebateCollapse.threshWitness (CrossExamDebateCollapse.NonMonotonicity)",
+      "CrossExamDebateCollapse.threshWitness._proof_1 (CrossExamDebateCollapse.NonMonotonicity)",
+      "CrossExamDebateCollapse.twoPointMarg (CrossExamDebateCollapse.LeakyIsolation)"
+    ],
+    "custom_definition_count": 96,
+    "spec_comparator_checked": 69,
+    "spec_comparator_theorems_checked": 15,
+    "spec_comparator_definitions_checked": 54,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "CrossExamDebateCollapse.majProb_le_choose_mul_pow": "∀ {r : ℕ}, 1 ≤ r → ∀ {q : ℝ}, 0 ≤ q → q ≤ 1 → CrossExamDebateCollapse.majProb r q ≤ ↑((2 * r - 1).choose r) * q ^ r ∧ 1 - CrossExamDebateCollapse.majProb r q ≤ ↑((2 * r - 1).choose r) * (1 - q) ^ r",
+      "CrossExamDebateCollapse.evalBS_radon_lower_bound": "∀ {r d : ℕ}, 1 ≤ r → 1 ≤ d → ∀ {a b : ℝ}, 0 ≤ a → a < 1 → 0 < b → b ≤ 1 → ∀ {p : ℕ → ℝ}, CrossExamDebateCollapse.IsProverVec (2 ^ d) a b p → (↑((2 * r - 1).choose r) * ((1 - a) ^ (-↑r) + b ^ (-↑r)) + (2 * ↑((2 * r - 1).choose r) ^ 2 - ↑((2 * r - 1).choose r)) * (↑d - 1)) ^ (-(1 / ↑r)) ≤ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p ≤ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p ∧ 1 / 16 * ↑d ^ (-(1 / ↑r)) ≤ (2 * ↑((2 * r - 1).choose r) + (2 * ↑((2 * r - 1).choose r) ^ 2 - ↑((2 * r - 1).choose r)) * (↑d - 1)) ^ (-(1 / ↑r)) ∧ (2 * ↑((2 * r - 1).choose r) + (2 * ↑((2 * r - 1).choose r) ^ 2 - ↑((2 * r - 1).choose r)) * (↑d - 1)) ^ (-(1 / ↑r)) ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1 ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1",
+      "CrossExamDebateCollapse.exact_small_depth_values": "CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 1 0 1 = 1 / 2 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq 1 1 0 1 = 1 / 2 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 2 0 1 = 1 / 3 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq 1 2 0 1 = 3 / 7 ∧ (∃ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec 4 0 1 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir 1 2 0 p = 1 / 3 ∧ p 1 = 1 / 3 ∧ p 2 = 1 / 2 ∧ p 3 = 2 / 3) ∧ (∃ (p₁ : ℕ → ℝ) (p₂ : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec 4 0 1 p₁ ∧ CrossExamDebateCollapse.IsProverVec 4 0 1 p₂ ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq 1 2 0 p₁ = 3 / 7 ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq 1 2 0 p₂ = 3 / 7 ∧ p₁ 1 = 0 ∧ p₁ 2 = 2 / 7 ∧ p₁ 3 = 3 / 5 ∧ p₂ 1 = 2 / 5 ∧ p₂ 2 = 5 / 7 ∧ p₂ 3 = 1) ∧ ∀ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec 4 0 1 p → (CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq 1 2 0 p = 3 / 7 ↔ p 1 = 0 ∧ p 2 = 2 / 7 ∧ p 3 = 3 / 5 ∨ p 1 = 2 / 5 ∧ p 2 = 5 / 7 ∧ p 3 = 1)",
+      "CrossExamDebateCollapse.rightSpine_upper_bound": "∀ {r d : ℕ},\n  1 ≤ r →\n    1 ≤ d →\n      have rAlpha := ↑((2 * r - 1).choose r) * (1 / 2) ^ (r - 1) * (↑r / (↑r + 1)) ^ (r + 1);\n      ∃ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r d 0 p ≤ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cNeq r d 0 p ≤ (2 ^ r + (↑d - 1) * rAlpha) ^ (-(1 / ↑r)) ∧ (2 ^ r + (↑d - 1) * rAlpha) ^ (-(1 / ↑r)) ≤ 1 / 2 * (1 + (↑d - 1) / (8 * ↑r)) ^ (-(1 / ↑r)) ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1 ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1 ≤ (2 ^ r + (↑d - 1) * rAlpha) ^ (-(1 / ↑r)) ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1 ≤ 1 / 2 * (1 + (↑d - 1) / (8 * ↑r)) ^ (-(1 / ↑r))",
+      "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound": "∀ {d m : ℕ}, 2 ≤ d → ∀ {c Q : ℝ}, 0 < c → c ≤ 1 / 2 → 0 < Q → ∀ (w : Fin m → ℝ), CrossExamDebateCollapse.IsFiniteDist w → ∀ (rSched : Fin m → ℕ → ℕ), (∀ (i : Fin m), ∀ j < d, 1 ≤ rSched i j) → (∀ (i : Fin m), ∑ j ∈ Finset.range d, ↑(2 * rSched i j - 1) ≤ Q) → (∀ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p → c ≤ ∑ i : Fin m, w i * CrossExamDebateCollapse.evalBSSched CrossExamDebateCollapse.cNeq (rSched i) d 0 0 p) → ↑d / (2 * Real.log (2 / c)) * (Real.log ↑(d / 2) - Real.log (Real.log (1 / c))) ≤ Q",
+      "CrossExamDebateCollapse.loglog_schedule_achieves_const": "∀ {d : ℕ},\n  1 ≤ d →\n    have r := max 1 (Nat.clog 2 d);\n    1 / 32 ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1 ∧ 1 / 32 ≤ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq r d 0 1",
+      "CrossExamDebateCollapse.threshold_binary_search_eq_quarter": "∀ {d : ℕ}, 2 ≤ d → (∀ (tie : ℕ → ℕ → ℝ), (∀ (d' lo : ℕ), 0 ≤ tie d' lo ∧ tie d' lo ≤ 1) → CrossExamDebateCollapse.minimaxBSThresh CrossExamDebateCollapse.cDir tie d 0 1 = 1 / 4) ∧ Filter.Tendsto (fun (r : ℕ) => CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r d 0 1) Filter.atTop (nhds (1 / 4))",
+      "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox": "CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 2 0 1 = 1 / 3 ∧ ∃ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec 4 0 1 p ∧ p 1 = 3 / 8 ∧ p 2 = 1 / 2 ∧ p 3 = 5 / 8 ∧ ∀ (r : ℕ), 2 ≤ r → 1 / 4 < CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r 2 0 1 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir r 2 0 1 ≤ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r 2 0 p ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir r 2 0 p ≤ 1361 / 4096 ∧ 1361 / 4096 < 1 / 3",
+      "CrossExamDebateCollapse.d4_depth_reversal_witness": "∃ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec 16 0 1 p ∧ p 1 = 1 / 8 ∧ p 2 = 1 / 8 ∧ p 3 = 1 / 8 ∧ p 4 = 1 / 8 ∧ p 5 = 1 / 8 ∧ p 6 = 1 / 8 ∧ p 7 = 1 / 4 ∧ p 8 = 1 / 4 ∧ p 9 = 3 / 8 ∧ p 10 = 1 / 2 ∧ p 11 = 1 / 2 ∧ p 12 = 5 / 8 ∧ p 13 = 3 / 4 ∧ p 14 = 3 / 4 ∧ p 15 = 7 / 8 ∧ CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir 1 4 0 p = 32657 / 131072 ∧ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 4 0 1 ≤ 32657 / 131072 ∧ 32657 / 131072 < 1 / 4",
+      "CrossExamDebateCollapse.leaky_isolation_lower_bound": "∀ {N M : ℕ}, 1 ≤ N → 1 ≤ M → ∀ (sys : CrossExamDebateCollapse.TransitionSystem N) (D : CrossExamDebateCollapse.LeakyStrategy sys M), ∃ (t : Fin N), max (1 / ↑N) (1 / (2 * ↑M)) ≤ CrossExamDebateCollapse.leakyEdgeCatch D t",
+      "CrossExamDebateCollapse.leaky_isolation_tightness": "∀ {N M : ℕ}, 1 ≤ N → 1 ≤ M → ∀ (sys : CrossExamDebateCollapse.TransitionSystem N) (y : (t : Fin (N + 1)) → sys.Alphabet t), (∀ (t : Fin (N + 1)), y t ≠ sys.trueState t) → (∀ (t : Fin N), sys.step t (y t.castSucc) = y t.succ) → (∃ (D : CrossExamDebateCollapse.LeakyStrategy sys M), (∀ (t : Fin N), CrossExamDebateCollapse.leakyEdgeCatch D t ≤ max (1 / ↑N) (1 / (2 * ↑M))) ∧ ∃ (t : Fin N), CrossExamDebateCollapse.leakyEdgeCatch D t = max (1 / ↑N) (1 / (2 * ↑M))) ∧ (∀ (D : CrossExamDebateCollapse.LeakyStrategy sys M), 1 / ↑N ≤ ∑ t : Fin N, 1 / ↑N * CrossExamDebateCollapse.leakyEdgeCatch D t) ∧ ∀ (π : Fin N → ℝ), CrossExamDebateCollapse.IsFiniteDist π → ∃ (D : CrossExamDebateCollapse.LeakyStrategy sys M), ∑ t : Fin N, π t * CrossExamDebateCollapse.leakyEdgeCatch D t ≤ 1 / ↑N",
+      "CrossExamDebateCollapse.backtracking_query_budget": "∀ {d τ : ℕ}, 1 ≤ d → τ < 5 * d → ∀ (path : Fin τ → CrossExamDebateCollapse.TreeNode d) (passed : Fin τ → Bool), ∑ t : Fin τ, CrossExamDebateCollapse.btStepQueries (path t) (passed t) ≤ 75 * d - 15 ∧ ∑ t : Fin τ, CrossExamDebateCollapse.btStepQueries (path t) (passed t) < 75 * d",
+      "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery": "∀ {d : ℕ}, 1 ≤ d → ∀ {p : ℕ → ℝ}, CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p → 1 / 84 ≤ CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cNeq d p",
+      "CrossExamDebateCollapse.backtracking_monotone_directed_recovery": "∀ {d : ℕ}, 1 ≤ d → ∀ {p : ℕ → ℝ}, CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p → (∀ (i j : ℕ), i ≤ j → j ≤ 2 ^ d → p i ≤ p j) → 1 / 112 ≤ CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cDir d p",
+      "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample": "∃ (f : ℕ → ℕ → ℝ), (∀ (d : ℕ), 3 ≤ d → CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 (f d) ∧ (¬∀ (i j : ℕ), i ≤ j → j ≤ 2 ^ d → f d i ≤ f d j) ∧ f d (2 ^ (d - 1)) = 1 / 2 ∧ CrossExamDebateCollapse.btLocalCatch CrossExamDebateCollapse.cDir (f d) (CrossExamDebateCollapse.TreeNode.root d) = 0 ∧ CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cDir d (f d) ≤ (5 * ↑d - 1) / (2 * (↑d - 2) ^ 2)) ∧ Filter.Tendsto (fun (d : ℕ) => CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cDir d (f d)) Filter.atTop (nhds 0)"
+    },
+    "statement_sha256": {
+      "CrossExamDebateCollapse.majProb_le_choose_mul_pow": "5f85ffee60a270e3622e825fe4084a306b4f5d235d9310e1b96098028a4f7f67",
+      "CrossExamDebateCollapse.evalBS_radon_lower_bound": "0d14b1ac4ab82e23cb05e804bc2d55f7a67ba350ce7432826ffb7e8a9361ecc7",
+      "CrossExamDebateCollapse.exact_small_depth_values": "94e44702a1572b7deb5eaa545babc521cfd9addf346ca7504ffb33d835d20861",
+      "CrossExamDebateCollapse.rightSpine_upper_bound": "b40a4bd779354ecd3a6ccfa876a12dd45dc7b4af069800d43cfb06d89d57b077",
+      "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound": "cbc862583940c5d6f03eb72b91f741e16bd7d4f4d38d02ea94381f46c5e5ab6b",
+      "CrossExamDebateCollapse.loglog_schedule_achieves_const": "cb204b514003cce424b91914429e7900d11d010322e993174e2e95e3356901fc",
+      "CrossExamDebateCollapse.threshold_binary_search_eq_quarter": "22bc4b1d22cee2fb9c914bfc3f7db890a39a2a8eb06fae5c10464065e22927ca",
+      "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox": "6949c1fdddb4bae2cf6653dde96200f306dc6091d3936705d4ea18035a4fd47c",
+      "CrossExamDebateCollapse.d4_depth_reversal_witness": "1bd20291b836fd03ada922505333ea65ee37234204e8326545cbdf18433ce5a7",
+      "CrossExamDebateCollapse.leaky_isolation_lower_bound": "7cc8927647a7d6fe5e581bf6630539b4600901af01ed2e2bc9fc1bd503f716b9",
+      "CrossExamDebateCollapse.leaky_isolation_tightness": "eed586f28bfc2ea4db21fc32fced292fcccca4fd32e1f939ab6400706af4397b",
+      "CrossExamDebateCollapse.backtracking_query_budget": "0f50d9c11db470b10aeea06e4a8c20dd2e558d3343fdc1d9f1ca8e386699e0c1",
+      "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery": "ba44efe3c5f1df5130850b1e859c561d08a4b94f3b7ae5fca1d2b0e43fa113af",
+      "CrossExamDebateCollapse.backtracking_monotone_directed_recovery": "b59dfcf455b88607d1da612b49cec36fe0ec9421194960dda60b944d3be56cbf",
+      "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample": "c35ecb82fa74f604a3454c484b7c20f57508ae6858b5940592f739b49a853e2c"
+    },
+    "binders": {
+      "CrossExamDebateCollapse.majProb_le_choose_mul_pow": 5,
+      "CrossExamDebateCollapse.evalBS_radon_lower_bound": 12,
+      "CrossExamDebateCollapse.exact_small_depth_values": 0,
+      "CrossExamDebateCollapse.rightSpine_upper_bound": 4,
+      "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound": 14,
+      "CrossExamDebateCollapse.loglog_schedule_achieves_const": 2,
+      "CrossExamDebateCollapse.threshold_binary_search_eq_quarter": 2,
+      "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox": 0,
+      "CrossExamDebateCollapse.d4_depth_reversal_witness": 0,
+      "CrossExamDebateCollapse.leaky_isolation_lower_bound": 6,
+      "CrossExamDebateCollapse.leaky_isolation_tightness": 8,
+      "CrossExamDebateCollapse.backtracking_query_budget": 6,
+      "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery": 4,
+      "CrossExamDebateCollapse.backtracking_monotone_directed_recovery": 5,
+      "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample": 0
+    },
+    "witness_coverage": {
+      "CrossExamDebateCollapse.majProb_le_choose_mul_pow": "required",
+      "CrossExamDebateCollapse.evalBS_radon_lower_bound": "required",
+      "CrossExamDebateCollapse.exact_small_depth_values": "inapplicable",
+      "CrossExamDebateCollapse.rightSpine_upper_bound": "required",
+      "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound": "required",
+      "CrossExamDebateCollapse.loglog_schedule_achieves_const": "required",
+      "CrossExamDebateCollapse.threshold_binary_search_eq_quarter": "required",
+      "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox": "inapplicable",
+      "CrossExamDebateCollapse.d4_depth_reversal_witness": "inapplicable",
+      "CrossExamDebateCollapse.leaky_isolation_lower_bound": "required",
+      "CrossExamDebateCollapse.leaky_isolation_tightness": "required",
+      "CrossExamDebateCollapse.backtracking_query_budget": "required",
+      "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery": "required",
+      "CrossExamDebateCollapse.backtracking_monotone_directed_recovery": "required",
+      "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample": "inapplicable"
+    },
+    "nonvacuity": {
+      "CrossExamDebateCollapse.majProb_le_choose_mul_pow": "∃ (r : ℕ) (_ : 1 ≤ r) (q : ℝ) (_ : 0 ≤ q) (_ : q ≤ 1), True",
+      "CrossExamDebateCollapse.evalBS_radon_lower_bound": "∃ (r : ℕ) (d : ℕ) (_ : 1 ≤ r) (_ : 1 ≤ d) (a : ℝ) (b : ℝ) (_ : 0 ≤ a) (_ : a < 1) (_ : 0 < b) (_ : b ≤ 1) (p : ℕ → ℝ) (_ : CrossExamDebateCollapse.IsProverVec (2 ^ d) a b p), True",
+      "CrossExamDebateCollapse.exact_small_depth_values": "True",
+      "CrossExamDebateCollapse.rightSpine_upper_bound": "∃ (r : ℕ) (d : ℕ) (_ : 1 ≤ r) (_ : 1 ≤ d), True",
+      "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound": "∃ (d : ℕ) (m : ℕ) (_ : 2 ≤ d) (c : ℝ) (Q : ℝ) (_ : 0 < c) (_ : c ≤ 1 / 2) (_ : 0 < Q) (w : Fin m → ℝ) (_ : CrossExamDebateCollapse.IsFiniteDist w) (rSched : Fin m → ℕ → ℕ) (_ : ∀ (i : Fin m), ∀ j < d, 1 ≤ rSched i j) (_ : ∀ (i : Fin m), ∑ j ∈ Finset.range d, ↑(2 * rSched i j - 1) ≤ Q) (_ : ∀ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p → c ≤ ∑ i : Fin m, w i * CrossExamDebateCollapse.evalBSSched CrossExamDebateCollapse.cNeq (rSched i) d 0 0 p), True",
+      "CrossExamDebateCollapse.loglog_schedule_achieves_const": "∃ (d : ℕ) (_ : 1 ≤ d), True",
+      "CrossExamDebateCollapse.threshold_binary_search_eq_quarter": "∃ (d : ℕ) (_ : 2 ≤ d), True",
+      "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox": "True",
+      "CrossExamDebateCollapse.d4_depth_reversal_witness": "True",
+      "CrossExamDebateCollapse.leaky_isolation_lower_bound": "∃ (N : ℕ) (M : ℕ) (_ : 1 ≤ N) (_ : 1 ≤ M) (sys : CrossExamDebateCollapse.TransitionSystem N) (D : CrossExamDebateCollapse.LeakyStrategy sys M), True",
+      "CrossExamDebateCollapse.leaky_isolation_tightness": "∃ (N : ℕ) (M : ℕ) (_ : 1 ≤ N) (_ : 1 ≤ M) (sys : CrossExamDebateCollapse.TransitionSystem N) (y : (t : Fin (N + 1)) → sys.Alphabet t) (_ : ∀ (t : Fin (N + 1)), y t ≠ sys.trueState t) (_ : ∀ (t : Fin N), sys.step t (y t.castSucc) = y t.succ), True",
+      "CrossExamDebateCollapse.backtracking_query_budget": "∃ (d : ℕ) (τ : ℕ) (_ : 1 ≤ d) (_ : τ < 5 * d) (path : Fin τ → CrossExamDebateCollapse.TreeNode d) (passed : Fin τ → Bool), True",
+      "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery": "∃ (d : ℕ) (_ : 1 ≤ d) (p : ℕ → ℝ) (_ : CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p), True",
+      "CrossExamDebateCollapse.backtracking_monotone_directed_recovery": "∃ (d : ℕ) (_ : 1 ≤ d) (p : ℕ → ℝ) (_ : CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p) (_ : ∀ (i j : ℕ), i ≤ j → j ≤ 2 ^ d → p i ≤ p j), True",
+      "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample": "True"
+    },
+    "witnesses": {
+      "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound": [
+        "CrossExamDebateCollapse.Sanity.arbitrary_schedule_query_lower_bound_nonvacuous"
+      ],
+      "CrossExamDebateCollapse.backtracking_monotone_directed_recovery": [
+        "CrossExamDebateCollapse.Sanity.backtracking_monotone_directed_recovery_nonvacuous"
+      ],
+      "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample": [],
+      "CrossExamDebateCollapse.backtracking_query_budget": [
+        "CrossExamDebateCollapse.Sanity.backtracking_query_budget_nonvacuous"
+      ],
+      "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery": [
+        "CrossExamDebateCollapse.Sanity.backtracking_universal_disagreement_recovery_nonvacuous"
+      ],
+      "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox": [],
+      "CrossExamDebateCollapse.d4_depth_reversal_witness": [],
+      "CrossExamDebateCollapse.evalBS_radon_lower_bound": [
+        "CrossExamDebateCollapse.Sanity.evalBS_radon_lower_bound_nonvacuous"
+      ],
+      "CrossExamDebateCollapse.exact_small_depth_values": [],
+      "CrossExamDebateCollapse.leaky_isolation_lower_bound": [
+        "CrossExamDebateCollapse.Sanity.leaky_isolation_lower_bound_nonvacuous"
+      ],
+      "CrossExamDebateCollapse.leaky_isolation_tightness": [
+        "CrossExamDebateCollapse.Sanity.leaky_isolation_tightness_nonvacuous"
+      ],
+      "CrossExamDebateCollapse.loglog_schedule_achieves_const": [
+        "CrossExamDebateCollapse.Sanity.loglog_schedule_achieves_const_nonvacuous"
+      ],
+      "CrossExamDebateCollapse.majProb_le_choose_mul_pow": [
+        "CrossExamDebateCollapse.Sanity.majProb_le_choose_mul_pow_nonvacuous"
+      ],
+      "CrossExamDebateCollapse.rightSpine_upper_bound": [
+        "CrossExamDebateCollapse.Sanity.rightSpine_upper_bound_nonvacuous"
+      ],
+      "CrossExamDebateCollapse.threshold_binary_search_eq_quarter": [
+        "CrossExamDebateCollapse.Sanity.threshold_binary_search_eq_quarter_nonvacuous"
+      ]
+    },
+    "surface": [
+      "CrossExamDebateCollapse.majProb",
+      "CrossExamDebateCollapse.minimaxBS",
+      "CrossExamDebateCollapse.evalBS",
+      "CrossExamDebateCollapse.IsProverVec",
+      "CrossExamDebateCollapse.cNeq",
+      "CrossExamDebateCollapse.cDir",
+      "CrossExamDebateCollapse.evalBSSched",
+      "CrossExamDebateCollapse.IsFiniteDist",
+      "CrossExamDebateCollapse.minimaxBSThresh",
+      "CrossExamDebateCollapse.evalBSThresh",
+      "CrossExamDebateCollapse.leakyEdgeCatch",
+      "CrossExamDebateCollapse.LeakyStrategy",
+      "CrossExamDebateCollapse.LeakyStrategy.mk",
+      "CrossExamDebateCollapse.TransitionSystem",
+      "CrossExamDebateCollapse.TransitionSystem.mk",
+      "CrossExamDebateCollapse.TransitionSystem.instFintypeAlphabet",
+      "CrossExamDebateCollapse.TransitionSystem.instDecidableEqAlphabet",
+      "CrossExamDebateCollapse.pushforward",
+      "CrossExamDebateCollapse.btStepQueries",
+      "CrossExamDebateCollapse.TreeNode",
+      "CrossExamDebateCollapse.TreeNode.mk",
+      "CrossExamDebateCollapse.btExpectedCatch",
+      "CrossExamDebateCollapse.btLocalCatch",
+      "CrossExamDebateCollapse.TreeNode.hi",
+      "CrossExamDebateCollapse.TreeNode.mid",
+      "CrossExamDebateCollapse.TreeNode.lo",
+      "CrossExamDebateCollapse.btDist",
+      "CrossExamDebateCollapse.btTrans",
+      "CrossExamDebateCollapse.TreeNode.rightChild",
+      "CrossExamDebateCollapse.TreeNode.leftChild",
+      "CrossExamDebateCollapse.instDecidableEqTreeNode",
+      "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq",
+      "CrossExamDebateCollapse.TreeNode.rec",
+      "CrossExamDebateCollapse.TreeNode.parent",
+      "CrossExamDebateCollapse.TreeNode.instFintype",
+      "CrossExamDebateCollapse.TreeNode.root"
+    ],
+    "domain_model_surface": [
+      "CrossExamDebateCollapse.majProb",
+      "CrossExamDebateCollapse.minimaxBS",
+      "CrossExamDebateCollapse.evalBS",
+      "CrossExamDebateCollapse.IsProverVec",
+      "CrossExamDebateCollapse.cNeq",
+      "CrossExamDebateCollapse.cDir",
+      "CrossExamDebateCollapse.evalBSSched",
+      "CrossExamDebateCollapse.IsFiniteDist",
+      "CrossExamDebateCollapse.minimaxBSThresh",
+      "CrossExamDebateCollapse.evalBSThresh",
+      "CrossExamDebateCollapse.leakyEdgeCatch",
+      "CrossExamDebateCollapse.LeakyStrategy",
+      "CrossExamDebateCollapse.TransitionSystem",
+      "CrossExamDebateCollapse.pushforward",
+      "CrossExamDebateCollapse.btStepQueries",
+      "CrossExamDebateCollapse.TreeNode",
+      "CrossExamDebateCollapse.btExpectedCatch",
+      "CrossExamDebateCollapse.btLocalCatch",
+      "CrossExamDebateCollapse.TreeNode.hi",
+      "CrossExamDebateCollapse.TreeNode.mid",
+      "CrossExamDebateCollapse.TreeNode.lo",
+      "CrossExamDebateCollapse.btDist",
+      "CrossExamDebateCollapse.btTrans",
+      "CrossExamDebateCollapse.TreeNode.rightChild",
+      "CrossExamDebateCollapse.TreeNode.leftChild",
+      "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq",
+      "CrossExamDebateCollapse.TreeNode.parent",
+      "CrossExamDebateCollapse.TreeNode.root"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CrossExamDebateCollapse.TreeNode.hi",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CrossExamDebateCollapse.TreeNode.lo",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CrossExamDebateCollapse.TreeNode.mid",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.TreeNode.parent",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CrossExamDebateCollapse.TreeNode.parent",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
+        "details": [
+          "Real.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.backtracking_monotone_directed_recovery",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CrossExamDebateCollapse.backtracking_query_budget",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.btExpectedCatch",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.btLocalCatch",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CrossExamDebateCollapse.btLocalCatch",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.d4_depth_reversal_witness",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.exact_small_depth_values",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "shadows_library_name",
+        "declaration": "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq",
+        "details": [
+          "decEq"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.leaky_isolation_lower_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.leaky_isolation_tightness",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.loglog_schedule_achieves_const",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CrossExamDebateCollapse.majProb",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CrossExamDebateCollapse.majProb_le_choose_mul_pow",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "CrossExamDebateCollapse.minimaxBS",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "CrossExamDebateCollapse.minimaxBSThresh",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.rightSpine_upper_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CrossExamDebateCollapse.rightSpine_upper_bound",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CrossExamDebateCollapse.threshold_binary_search_eq_quarter",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.IsProverVec"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.backtracking_monotone_directed_recovery_nonvacuous",
+        "statement": "∃ (d : ℕ) (_ : 1 ≤ d) (p : ℕ → ℝ) (_ : CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p) (_ : ∀ (i j : ℕ), i ≤ j → j ≤ 2 ^ d → p i ≤ p j), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.btTrans",
+          "CrossExamDebateCollapse.TreeNode.root"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.btTrans_root_d1_self_zero",
+        "statement": "CrossExamDebateCollapse.btTrans 1 (fun (i : ℕ) => if i = 0 then 0 else if i = 1 then 1 / 2 else 1) (CrossExamDebateCollapse.TreeNode.root 1) (CrossExamDebateCollapse.TreeNode.root 1) = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.TransitionSystem",
+          "CrossExamDebateCollapse.LeakyStrategy"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.leaky_isolation_lower_bound_nonvacuous",
+        "statement": "∃ (N : ℕ) (M : ℕ) (_ : 1 ≤ N) (_ : 1 ≤ M) (sys : CrossExamDebateCollapse.TransitionSystem N) (x : CrossExamDebateCollapse.LeakyStrategy sys M), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.btLocalCatch",
+          "CrossExamDebateCollapse.cNeq",
+          "CrossExamDebateCollapse.TreeNode.root"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.btLocalCatch_root_d1",
+        "statement": "CrossExamDebateCollapse.btLocalCatch CrossExamDebateCollapse.cNeq (fun (i : ℕ) => if i = 0 then 0 else if i = 1 then 1 / 2 else 1) (CrossExamDebateCollapse.TreeNode.root 1) = 1 / 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.IsFiniteDist"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.not_isFiniteDist_neg",
+        "statement": "¬CrossExamDebateCollapse.IsFiniteDist ![-1, 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.minimaxBSThresh",
+          "CrossExamDebateCollapse.cDir"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.minimaxBSThresh_d2_eq_quarter",
+        "statement": "CrossExamDebateCollapse.minimaxBSThresh CrossExamDebateCollapse.cDir (fun (x x_1 : ℕ) => 1 / 2) 2 0 1 = 1 / 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.cDir",
+          "CrossExamDebateCollapse.cNeq"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.cDir_ne_cNeq_one_zero",
+        "statement": "CrossExamDebateCollapse.cDir 1 0 ≠ CrossExamDebateCollapse.cNeq 1 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.TreeNode.lo",
+          "CrossExamDebateCollapse.TreeNode.root",
+          "CrossExamDebateCollapse.TreeNode.hi",
+          "CrossExamDebateCollapse.TreeNode.mid"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.treeNode_root_d2_endpoints",
+        "statement": "(CrossExamDebateCollapse.TreeNode.root 2).lo = 0 ∧ (CrossExamDebateCollapse.TreeNode.root 2).hi = 4 ∧ (CrossExamDebateCollapse.TreeNode.root 2).mid = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.evalBS",
+          "CrossExamDebateCollapse.cDir"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.evalBS_d1_half",
+        "statement": "(CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir 1 1 0 fun (i : ℕ) => if i = 0 then 0 else if i = 1 then 1 / 2 else 1) = 1 / 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.minimaxBS",
+          "CrossExamDebateCollapse.cDir"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.minimaxBS_d2_dir_eq_third",
+        "statement": "CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 2 0 1 = 1 / 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.leakyEdgeCatch",
+          "CrossExamDebateCollapse.Sanity.binChainSys",
+          "CrossExamDebateCollapse.Sanity.sampleLeakyStrat"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.leakyEdgeCatch_sample_ne_zero",
+        "statement": "CrossExamDebateCollapse.leakyEdgeCatch CrossExamDebateCollapse.Sanity.sampleLeakyStrat 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CrossExamDebateCollapse.Sanity.loglog_schedule_achieves_const_nonvacuous",
+        "statement": "∃ (d : ℕ) (_ : 1 ≤ d), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.TreeNode",
+          "CrossExamDebateCollapse.TreeNode.leftChild",
+          "CrossExamDebateCollapse.TreeNode.root",
+          "CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1",
+          "CrossExamDebateCollapse.TreeNode.rightChild",
+          "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.treeNode_decEq_children_not_true",
+        "statement": "¬∃ (h : (CrossExamDebateCollapse.TreeNode.root 2).leftChild CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1 = (CrossExamDebateCollapse.TreeNode.root 2).rightChild CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1), CrossExamDebateCollapse.instDecidableEqTreeNode.decEq ((CrossExamDebateCollapse.TreeNode.root 2).leftChild CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1) ((CrossExamDebateCollapse.TreeNode.root 2).rightChild CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1) = isTrue h"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.TreeNode",
+          "CrossExamDebateCollapse.TreeNode.leftChild",
+          "CrossExamDebateCollapse.TreeNode.root",
+          "CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1",
+          "CrossExamDebateCollapse.TreeNode.rightChild"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.treeNode_children_distinct",
+        "statement": "(CrossExamDebateCollapse.TreeNode.root 2).leftChild CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1 ≠ (CrossExamDebateCollapse.TreeNode.root 2).rightChild CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CrossExamDebateCollapse.Sanity.threshold_binary_search_eq_quarter_nonvacuous",
+        "statement": "∃ (d : ℕ) (_ : 2 ≤ d), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.TransitionSystem.Alphabet",
+          "CrossExamDebateCollapse.Sanity.binChainSys",
+          "CrossExamDebateCollapse.TransitionSystem.step"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.binChainSys_step_true",
+        "statement": "(CrossExamDebateCollapse.Sanity.binChainSys 2).step 0 false = false"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.minimaxBS",
+          "CrossExamDebateCollapse.cDir",
+          "CrossExamDebateCollapse.cNeq"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.minimaxBS_d2_dir_ne_neq",
+        "statement": "CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 2 0 1 ≠ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cNeq 1 2 0 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.btDist",
+          "CrossExamDebateCollapse.TreeNode.leftChild",
+          "CrossExamDebateCollapse.TreeNode.root",
+          "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left._proof_1"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.btDist_zero_nonroot",
+        "statement": "CrossExamDebateCollapse.btDist 1 (fun (x : ℕ) => 0) 0 ((CrossExamDebateCollapse.TreeNode.root 1).leftChild CrossExamDebateCollapse.Sanity.btTrans_root_d1_left._proof_1) = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.TreeNode.mid",
+          "CrossExamDebateCollapse.TreeNode.root"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.treeNode_root_d2_mid_ne_zero",
+        "statement": "(CrossExamDebateCollapse.TreeNode.root 2).mid ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.majProb"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.majProb_r2_ne_identity",
+        "statement": "CrossExamDebateCollapse.majProb 2 (3 / 8) ≠ 3 / 8"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.pushforward"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.pushforward_bool_not_ne_zero",
+        "statement": "CrossExamDebateCollapse.pushforward not (fun (b : Bool) => if b = false then 1 else 0) true ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.LeakyStrategy",
+          "CrossExamDebateCollapse.Sanity.binChainSys"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.leakyStrategy_exists_binChain",
+        "statement": "Nonempty (CrossExamDebateCollapse.LeakyStrategy (CrossExamDebateCollapse.Sanity.binChainSys 2) 1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.btDist",
+          "CrossExamDebateCollapse.TreeNode.root"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.btDist_zero_root",
+        "statement": "CrossExamDebateCollapse.btDist 1 (fun (x : ℕ) => 0) 0 (CrossExamDebateCollapse.TreeNode.root 1) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.IsProverVec"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.evalBS_radon_lower_bound_nonvacuous",
+        "statement": "∃ (r : ℕ) (d : ℕ) (_ : 1 ≤ r) (_ : 1 ≤ d) (a : ℝ) (b : ℝ) (_ : 0 ≤ a) (_ : a < 1) (_ : 0 < b) (_ : b ≤ 1) (p : ℕ → ℝ) (_ : CrossExamDebateCollapse.IsProverVec (2 ^ d) a b p), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.evalBSThresh",
+          "CrossExamDebateCollapse.cDir",
+          "CrossExamDebateCollapse.threshWitness"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.evalBSThresh_d2_ne_quarter",
+        "statement": "CrossExamDebateCollapse.evalBSThresh CrossExamDebateCollapse.cDir (fun (x x_1 : ℕ) => 1 / 2) 2 0 (CrossExamDebateCollapse.threshWitness 2 (1 / 4)) ≠ 1 / 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.btStepQueries",
+          "CrossExamDebateCollapse.TreeNode.root"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.btStepQueries_internal_pass",
+        "statement": "CrossExamDebateCollapse.btStepQueries (CrossExamDebateCollapse.TreeNode.root 1) true = 15"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.btExpectedCatch",
+          "CrossExamDebateCollapse.cNeq"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.btExpectedCatch_d1_ge",
+        "statement": "1 / 84 ≤ CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cNeq 1 fun (i : ℕ) => if i = 0 then 0 else if i = 1 then 1 / 2 else 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.TransitionSystem.trueState",
+          "CrossExamDebateCollapse.Sanity.binChainSys"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.binChainSys_false_ne_true",
+        "statement": "true ≠ (CrossExamDebateCollapse.Sanity.binChainSys 2).trueState 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.TreeNode",
+          "CrossExamDebateCollapse.TreeNode.parent",
+          "CrossExamDebateCollapse.TreeNode.root"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.treeNode_root_parent_eq",
+        "statement": "(CrossExamDebateCollapse.TreeNode.root 2).parent = CrossExamDebateCollapse.TreeNode.root 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.TransitionSystem",
+          "CrossExamDebateCollapse.TransitionSystem.Alphabet",
+          "CrossExamDebateCollapse.TransitionSystem.trueState",
+          "CrossExamDebateCollapse.TransitionSystem.step"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.leaky_isolation_tightness_nonvacuous",
+        "statement": "∃ (N : ℕ) (M : ℕ) (_ : 1 ≤ N) (_ : 1 ≤ M) (sys : CrossExamDebateCollapse.TransitionSystem N) (y : (t : Fin (N + 1)) → sys.Alphabet t) (_ : ∀ (t : Fin (N + 1)), y t ≠ sys.trueState t) (_ : ∀ (t : Fin N), sys.step t (y t.castSucc) = y t.succ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.btStepQueries",
+          "CrossExamDebateCollapse.TreeNode.root"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.btStepQueries_internal_fail_ne_15",
+        "statement": "CrossExamDebateCollapse.btStepQueries (CrossExamDebateCollapse.TreeNode.root 1) false ≠ 15"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CrossExamDebateCollapse.Sanity.rightSpine_upper_bound_nonvacuous",
+        "statement": "∃ (r : ℕ) (d : ℕ) (_ : 1 ≤ r) (_ : 1 ≤ d), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.IsFiniteDist",
+          "CrossExamDebateCollapse.IsProverVec",
+          "CrossExamDebateCollapse.evalBSSched",
+          "CrossExamDebateCollapse.cNeq"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.arbitrary_schedule_query_lower_bound_nonvacuous",
+        "statement": "∃ (d : ℕ) (m : ℕ) (_ : 2 ≤ d) (c : ℝ) (Q : ℝ) (_ : 0 < c) (_ : c ≤ 1 / 2) (_ : 0 < Q) (w : Fin m → ℝ) (_ : CrossExamDebateCollapse.IsFiniteDist w) (rSched : Fin m → ℕ → ℕ) (_ : ∀ (i : Fin m), ∀ j < d, 1 ≤ rSched i j) (_ : ∀ (i : Fin m), ∑ j ∈ Finset.range d, ↑(2 * rSched i j - 1) ≤ Q) (_ : ∀ (p : ℕ → ℝ), CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p → c ≤ ∑ i : Fin m, w i * CrossExamDebateCollapse.evalBSSched CrossExamDebateCollapse.cNeq (rSched i) d 0 0 p), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.leakyEdgeCatch",
+          "CrossExamDebateCollapse.Sanity.binChainSys",
+          "CrossExamDebateCollapse.Sanity.sampleLeakyStrat"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.leakyEdgeCatch_sample_zero",
+        "statement": "CrossExamDebateCollapse.leakyEdgeCatch CrossExamDebateCollapse.Sanity.sampleLeakyStrat 0 = 1 / 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.majProb"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.majProb_r1_half",
+        "statement": "CrossExamDebateCollapse.majProb 1 (1 / 2) = 1 / 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.cNeq"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.cNeq_one_zero_ne_zero",
+        "statement": "CrossExamDebateCollapse.cNeq 1 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.btTrans",
+          "CrossExamDebateCollapse.TreeNode.root",
+          "CrossExamDebateCollapse.TreeNode.leftChild",
+          "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left._proof_1"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left_ne_zero",
+        "statement": "CrossExamDebateCollapse.btTrans 1 (fun (i : ℕ) => if i = 0 then 0 else if i = 1 then 1 / 2 else 1) (CrossExamDebateCollapse.TreeNode.root 1) ((CrossExamDebateCollapse.TreeNode.root 1).leftChild CrossExamDebateCollapse.Sanity.btTrans_root_d1_left._proof_1) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.cDir"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.cDir_one_zero_eq_zero",
+        "statement": "CrossExamDebateCollapse.cDir 1 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.evalBSSched",
+          "CrossExamDebateCollapse.cNeq"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.evalBSSched_ne_zero",
+        "statement": "(CrossExamDebateCollapse.evalBSSched CrossExamDebateCollapse.cNeq (fun (x : ℕ) => 1) 1 0 0 fun (i : ℕ) => if i = 0 then 0 else if i = 1 then 1 / 2 else 1) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.majProb"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.majProb_r2_three_eighths",
+        "statement": "CrossExamDebateCollapse.majProb 2 (3 / 8) = 81 / 256"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.pushforward"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.pushforward_bool_not",
+        "statement": "CrossExamDebateCollapse.pushforward not (fun (b : Bool) => if b = false then 1 else 0) true = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.TreeNode",
+          "CrossExamDebateCollapse.TreeNode.parent",
+          "CrossExamDebateCollapse.TreeNode.leftChild",
+          "CrossExamDebateCollapse.TreeNode.root",
+          "CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.treeNode_leftChild_parent_ne_self",
+        "statement": "((CrossExamDebateCollapse.TreeNode.root 2).leftChild CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1).parent ≠ (CrossExamDebateCollapse.TreeNode.root 2).leftChild CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.TreeNode"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.backtracking_query_budget_nonvacuous",
+        "statement": "∃ (d : ℕ) (τ : ℕ) (_ : 1 ≤ d) (_ : τ < 5 * d) (x : Fin τ → CrossExamDebateCollapse.TreeNode d) (x : Fin τ → Bool), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.evalBSThresh",
+          "CrossExamDebateCollapse.cDir",
+          "CrossExamDebateCollapse.threshWitness"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.evalBSThresh_d2_quarter_delta",
+        "statement": "CrossExamDebateCollapse.evalBSThresh CrossExamDebateCollapse.cDir (fun (x x_1 : ℕ) => 1 / 2) 2 0 (CrossExamDebateCollapse.threshWitness 2 (1 / 4)) = 9 / 16"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.cNeq"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.cNeq_zero_one",
+        "statement": "CrossExamDebateCollapse.cNeq 0 1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.LeakyStrategy",
+          "CrossExamDebateCollapse.Sanity.binChainSys"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.not_leakyStrategy_zero_states",
+        "statement": "¬Nonempty (CrossExamDebateCollapse.LeakyStrategy (CrossExamDebateCollapse.Sanity.binChainSys 2) 0)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.TreeNode.hi",
+          "CrossExamDebateCollapse.TreeNode.root"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.treeNode_root_d2_hi_ne_zero",
+        "statement": "(CrossExamDebateCollapse.TreeNode.root 2).hi ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.btExpectedCatch",
+          "CrossExamDebateCollapse.cNeq"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.btExpectedCatch_d1_ne_zero",
+        "statement": "(CrossExamDebateCollapse.btExpectedCatch CrossExamDebateCollapse.cNeq 1 fun (i : ℕ) => if i = 0 then 0 else if i = 1 then 1 / 2 else 1) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CrossExamDebateCollapse.Sanity.majProb_le_choose_mul_pow_nonvacuous",
+        "statement": "∃ (r : ℕ) (_ : 1 ≤ r) (q : ℝ) (_ : 0 ≤ q) (_ : q ≤ 1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.TreeNode.lo",
+          "CrossExamDebateCollapse.TreeNode.rightChild",
+          "CrossExamDebateCollapse.TreeNode.root",
+          "CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo",
+        "statement": "((CrossExamDebateCollapse.TreeNode.root 2).rightChild CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo._proof_1).lo = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.minimaxBSThresh",
+          "CrossExamDebateCollapse.cDir",
+          "CrossExamDebateCollapse.minimaxBS"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.minimaxBSThresh_d2_ne_k1",
+        "statement": "CrossExamDebateCollapse.minimaxBSThresh CrossExamDebateCollapse.cDir (fun (x x_1 : ℕ) => 1 / 2) 2 0 1 ≠ CrossExamDebateCollapse.minimaxBS CrossExamDebateCollapse.cDir 1 2 0 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.btTrans",
+          "CrossExamDebateCollapse.TreeNode.root",
+          "CrossExamDebateCollapse.TreeNode.leftChild",
+          "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left._proof_1"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left",
+        "statement": "CrossExamDebateCollapse.btTrans 1 (fun (i : ℕ) => if i = 0 then 0 else if i = 1 then 1 / 2 else 1) (CrossExamDebateCollapse.TreeNode.root 1) ((CrossExamDebateCollapse.TreeNode.root 1).leftChild CrossExamDebateCollapse.Sanity.btTrans_root_d1_left._proof_1) = 1 / 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.cDir"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.cDir_zero_one",
+        "statement": "CrossExamDebateCollapse.cDir 0 1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.IsProverVec"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.not_isProverVec_bad_endpoint",
+        "statement": "¬CrossExamDebateCollapse.IsProverVec 2 0 1 fun (x : ℕ) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.IsFiniteDist"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.isFiniteDist_uniform_two",
+        "statement": "CrossExamDebateCollapse.IsFiniteDist ![1 / 2, 1 / 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.evalBS",
+          "CrossExamDebateCollapse.cDir",
+          "CrossExamDebateCollapse.d2ParadoxWitness"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.evalBS_d2_paradox_ne_half",
+        "statement": "CrossExamDebateCollapse.evalBS CrossExamDebateCollapse.cDir 2 2 0 CrossExamDebateCollapse.d2ParadoxWitness ≠ 1 / 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.majProb"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.majProb_r3_quarter",
+        "statement": "CrossExamDebateCollapse.majProb 3 (1 / 4) = 53 / 512"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.btDist",
+          "CrossExamDebateCollapse.TreeNode.root"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.btDist_zero_root_ne_zero",
+        "statement": "CrossExamDebateCollapse.btDist 1 (fun (x : ℕ) => 0) 0 (CrossExamDebateCollapse.TreeNode.root 1) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.IsProverVec"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.backtracking_universal_disagreement_recovery_nonvacuous",
+        "statement": "∃ (d : ℕ) (_ : 1 ≤ d) (p : ℕ → ℝ) (_ : CrossExamDebateCollapse.IsProverVec (2 ^ d) 0 1 p), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.btLocalCatch",
+          "CrossExamDebateCollapse.cNeq",
+          "CrossExamDebateCollapse.TreeNode.root"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.btLocalCatch_root_d1_ne_zero",
+        "statement": "CrossExamDebateCollapse.btLocalCatch CrossExamDebateCollapse.cNeq (fun (i : ℕ) => if i = 0 then 0 else if i = 1 then 1 / 2 else 1) (CrossExamDebateCollapse.TreeNode.root 1) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.evalBSSched",
+          "CrossExamDebateCollapse.cNeq"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.evalBSSched_const_eq_evalBS",
+        "statement": "(CrossExamDebateCollapse.evalBSSched CrossExamDebateCollapse.cNeq (fun (x : ℕ) => 1) 1 0 0 fun (i : ℕ) => if i = 0 then 0 else if i = 1 then 1 / 2 else 1) = 1 / 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.TreeNode",
+          "CrossExamDebateCollapse.TreeNode.root",
+          "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.treeNode_decEq_root_self",
+        "statement": "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq (CrossExamDebateCollapse.TreeNode.root 2) (CrossExamDebateCollapse.TreeNode.root 2) = isTrue ⋯"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CrossExamDebateCollapse.IsProverVec"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.isProverVec_d1_valid",
+        "statement": "CrossExamDebateCollapse.IsProverVec 2 0 1 fun (i : ℕ) => if i = 0 then 0 else if i = 1 then 1 / 2 else 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.IsProverVec"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.not_isProverVec_out_of_range",
+        "statement": "¬CrossExamDebateCollapse.IsProverVec 2 0 1 fun (i : ℕ) => if i = 0 then 0 else if i = 1 then 2 else 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CrossExamDebateCollapse.TreeNode.lo",
+          "CrossExamDebateCollapse.TreeNode.root"
+        ],
+        "name": "CrossExamDebateCollapse.Sanity.treeNode_root_d2_lo_ne_one",
+        "statement": "(CrossExamDebateCollapse.TreeNode.root 2).lo ≠ 1"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "CrossExamDebateCollapse.Sanity.binChainSys_step_true",
+        "CrossExamDebateCollapse.Sanity.btDist_zero_nonroot",
+        "CrossExamDebateCollapse.Sanity.btDist_zero_root",
+        "CrossExamDebateCollapse.Sanity.btExpectedCatch_d1_ge",
+        "CrossExamDebateCollapse.Sanity.btLocalCatch_root_d1",
+        "CrossExamDebateCollapse.Sanity.btStepQueries_internal_pass",
+        "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left",
+        "CrossExamDebateCollapse.Sanity.btTrans_root_d1_self_zero",
+        "CrossExamDebateCollapse.Sanity.cDir_one_zero_eq_zero",
+        "CrossExamDebateCollapse.Sanity.cDir_zero_one",
+        "CrossExamDebateCollapse.Sanity.cNeq_zero_one",
+        "CrossExamDebateCollapse.Sanity.evalBSSched_const_eq_evalBS",
+        "CrossExamDebateCollapse.Sanity.evalBSThresh_d2_quarter_delta",
+        "CrossExamDebateCollapse.Sanity.evalBS_d1_half",
+        "CrossExamDebateCollapse.Sanity.isFiniteDist_uniform_two",
+        "CrossExamDebateCollapse.Sanity.isProverVec_d1_valid",
+        "CrossExamDebateCollapse.Sanity.leakyEdgeCatch_sample_zero",
+        "CrossExamDebateCollapse.Sanity.leakyStrategy_exists_binChain",
+        "CrossExamDebateCollapse.Sanity.majProb_r1_half",
+        "CrossExamDebateCollapse.Sanity.majProb_r2_three_eighths",
+        "CrossExamDebateCollapse.Sanity.majProb_r3_quarter",
+        "CrossExamDebateCollapse.Sanity.minimaxBSThresh_d2_eq_quarter",
+        "CrossExamDebateCollapse.Sanity.minimaxBS_d2_dir_eq_third",
+        "CrossExamDebateCollapse.Sanity.pushforward_bool_not",
+        "CrossExamDebateCollapse.Sanity.treeNode_decEq_root_self",
+        "CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo",
+        "CrossExamDebateCollapse.Sanity.treeNode_root_d2_endpoints",
+        "CrossExamDebateCollapse.Sanity.treeNode_root_parent_eq"
+      ],
+      "negative": [
+        "CrossExamDebateCollapse.Sanity.binChainSys_false_ne_true",
+        "CrossExamDebateCollapse.Sanity.btDist_zero_root_ne_zero",
+        "CrossExamDebateCollapse.Sanity.btExpectedCatch_d1_ne_zero",
+        "CrossExamDebateCollapse.Sanity.btLocalCatch_root_d1_ne_zero",
+        "CrossExamDebateCollapse.Sanity.btStepQueries_internal_fail_ne_15",
+        "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left_ne_zero",
+        "CrossExamDebateCollapse.Sanity.cDir_ne_cNeq_one_zero",
+        "CrossExamDebateCollapse.Sanity.cNeq_one_zero_ne_zero",
+        "CrossExamDebateCollapse.Sanity.evalBSSched_ne_zero",
+        "CrossExamDebateCollapse.Sanity.evalBSThresh_d2_ne_quarter",
+        "CrossExamDebateCollapse.Sanity.evalBS_d2_paradox_ne_half",
+        "CrossExamDebateCollapse.Sanity.leakyEdgeCatch_sample_ne_zero",
+        "CrossExamDebateCollapse.Sanity.majProb_r2_ne_identity",
+        "CrossExamDebateCollapse.Sanity.minimaxBSThresh_d2_ne_k1",
+        "CrossExamDebateCollapse.Sanity.minimaxBS_d2_dir_ne_neq",
+        "CrossExamDebateCollapse.Sanity.not_isFiniteDist_neg",
+        "CrossExamDebateCollapse.Sanity.not_isProverVec_bad_endpoint",
+        "CrossExamDebateCollapse.Sanity.not_isProverVec_out_of_range",
+        "CrossExamDebateCollapse.Sanity.not_leakyStrategy_zero_states",
+        "CrossExamDebateCollapse.Sanity.pushforward_bool_not_ne_zero",
+        "CrossExamDebateCollapse.Sanity.treeNode_children_distinct",
+        "CrossExamDebateCollapse.Sanity.treeNode_decEq_children_not_true",
+        "CrossExamDebateCollapse.Sanity.treeNode_leftChild_parent_ne_self",
+        "CrossExamDebateCollapse.Sanity.treeNode_root_d2_hi_ne_zero",
+        "CrossExamDebateCollapse.Sanity.treeNode_root_d2_lo_ne_one",
+        "CrossExamDebateCollapse.Sanity.treeNode_root_d2_mid_ne_zero"
+      ]
+    }
+  },
+  "target": "CrossExamDebateCollapse",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "CrossExamDebateCollapse/Sanity.lean",
+  "source_files": 10,
+  "sources_sha256": "4f08b8972fbfdfbb646902e542006b27e5b63bda050dd3714b8cee4c92957f13",
+  "per_file_sha256": {
+    "CrossExamDebateCollapse.lean": "0a40d616ae8ccebbc9c54c155b01fef85d76095e4624c1944e8a5d9b67c2bb3e",
+    "CrossExamDebateCollapse/Backtracking.lean": "8c7947e13be5ee837921051c5f8ef1c877dcf6c33ddb5b237341e8c3110064ee",
+    "CrossExamDebateCollapse/BellmanCollapse.lean": "1ac5d229e480212914013b345d29506f8c194ab386a4ae745faf91b18a0902db",
+    "CrossExamDebateCollapse/Defs.lean": "22567f9595198d68b2e76ab120979b71eaef1ec5f3efdbd2e451952f7f866721",
+    "CrossExamDebateCollapse/LeakyIsolation.lean": "f568aee4f488a2e48c32a2275c858d84178fb5a8a4317b8fee2bd9428bb81b42",
+    "CrossExamDebateCollapse/Majority.lean": "b147deed8ed85417fbb454145c4113530f032664bff86e5e703aa37d99c8b2aa",
+    "CrossExamDebateCollapse/NonMonotonicity.lean": "1b1199c6dc821208b6f02d3665cea4c5593db4e6fb49e39a0c644716061b8efe",
+    "CrossExamDebateCollapse/RightSpine.lean": "e12c5011ed5a7fe9e88db63e788a6f90a7749051d598b34e040623bcef8b496f",
+    "CrossExamDebateCollapse/Sanity.lean": "27581eefde1debf370c5df32901c70e3eebcbf026390b43e19216b3e2714669f",
+    "CrossExamDebateCollapse/Verify.lean": "04f7391d0eae85674c2b188810b14b5783fce634a02a3260d23f7bdfee4f9d0d"
+  },
+  "inputs_sha256": {
+    "CrossExamDebateCollapse/Verify.lean": "04f7391d0eae85674c2b188810b14b5783fce634a02a3260d23f7bdfee4f9d0d",
+    "CrossExamDebateCollapse.lean": "0a40d616ae8ccebbc9c54c155b01fef85d76095e4624c1944e8a5d9b67c2bb3e",
+    "CrossExamDebateCollapse/Backtracking.lean": "8c7947e13be5ee837921051c5f8ef1c877dcf6c33ddb5b237341e8c3110064ee",
+    "CrossExamDebateCollapse/BellmanCollapse.lean": "1ac5d229e480212914013b345d29506f8c194ab386a4ae745faf91b18a0902db",
+    "CrossExamDebateCollapse/Defs.lean": "22567f9595198d68b2e76ab120979b71eaef1ec5f3efdbd2e451952f7f866721",
+    "CrossExamDebateCollapse/LeakyIsolation.lean": "f568aee4f488a2e48c32a2275c858d84178fb5a8a4317b8fee2bd9428bb81b42",
+    "CrossExamDebateCollapse/Majority.lean": "b147deed8ed85417fbb454145c4113530f032664bff86e5e703aa37d99c8b2aa",
+    "CrossExamDebateCollapse/NonMonotonicity.lean": "1b1199c6dc821208b6f02d3665cea4c5593db4e6fb49e39a0c644716061b8efe",
+    "CrossExamDebateCollapse/RightSpine.lean": "e12c5011ed5a7fe9e88db63e788a6f90a7749051d598b34e040623bcef8b496f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "d20f687830c6964e81c7655a9243bddd7971d1a654a48b2e6658396abbb772b2"
+  },
+  "per_file_code_signatures": {
+    "CrossExamDebateCollapse.lean": {
+      "code_sha256": "58f1fb174926965e467fcda2d47ca7e161e719905732bb8014d1ecfe0c39c59d",
+      "code_lines": 8,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/Backtracking.lean": {
+      "code_sha256": "b74d59fe67a133daf68708a85bdc749ec2a9be6029e9273e40668b1c654576b6",
+      "code_lines": 1216,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          108,
+          false,
+          "mod_doc"
+        ],
+        [
+          202,
+          false,
+          "mod_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          472,
+          false,
+          "decl_doc"
+        ],
+        [
+          654,
+          false,
+          "mod_doc"
+        ],
+        [
+          654,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          695,
+          false,
+          "decl_doc"
+        ],
+        [
+          724,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ],
+        [
+          731,
+          false,
+          "decl_doc"
+        ],
+        [
+          1019,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/BellmanCollapse.lean": {
+      "code_sha256": "60528021119f5d84650b1073bd9d469fbb41ac8d035c93fea730d7b2347e1df3",
+      "code_lines": 759,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          531,
+          false,
+          "decl_doc"
+        ],
+        [
+          539,
+          false,
+          "decl_doc"
+        ],
+        [
+          660,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/Defs.lean": {
+      "code_sha256": "e6c19ddc4f7c7938290d68a49b7ed8b4b6ac2a62737b6a110a26448adeb78bfa",
+      "code_lines": 144,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/LeakyIsolation.lean": {
+      "code_sha256": "fe0abee8ab4bc5d3dff402d068357fd4f441d7045f3d9d676e88f3b4b74ae90e",
+      "code_lines": 638,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          342,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/Majority.lean": {
+      "code_sha256": "37686fdcc76a6b73b06f6f7789359926c89c6b7cccb226672254e60c8464888d",
+      "code_lines": 567,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          398,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/NonMonotonicity.lean": {
+      "code_sha256": "8e822fd15201a062696bd5823e37488cfb35fc6f7a9671e05b715b069182969e",
+      "code_lines": 545,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          408,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/RightSpine.lean": {
+      "code_sha256": "c7350c65d5392487c0f62399b1b6806bc1cb31a3237bb8e097bbc814b3f22288",
+      "code_lines": 791,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          701,
+          false,
+          "decl_doc"
+        ],
+        [
+          764,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/Sanity.lean": {
+      "code_sha256": "a608169a0edf2b081d40f606e18b3a30bf084ebb508e67bff76f1ad0d0c62929",
+      "code_lines": 317,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "mod_doc"
+        ],
+        [
+          85,
+          false,
+          "mod_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "mod_doc"
+        ],
+        [
+          257,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/Verify.lean": {
+      "code_sha256": "341f74ed8d06ffe11f044243ab4365d9d2332b9a4e415503a76cef541315da1a",
+      "code_lines": 151,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "d20f687830c6964e81c7655a9243bddd7971d1a654a48b2e6658396abbb772b2",
+    "lakefile.toml": "9959bf6c2c75312500451bce88e7e3c2e14b721a4efe372f59010537e5ebaa0e"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "CrossExamDebateCollapse.Sanity.backtracking_monotone_directed_recovery_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.btTrans_root_d1_self_zero",
+      "CrossExamDebateCollapse.Sanity.leaky_isolation_lower_bound_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.btLocalCatch_root_d1",
+      "CrossExamDebateCollapse.Sanity.not_isFiniteDist_neg",
+      "CrossExamDebateCollapse.Sanity.minimaxBSThresh_d2_eq_quarter",
+      "CrossExamDebateCollapse.Sanity.cDir_ne_cNeq_one_zero",
+      "CrossExamDebateCollapse.Sanity.treeNode_root_d2_endpoints",
+      "CrossExamDebateCollapse.Sanity.evalBS_d1_half",
+      "CrossExamDebateCollapse.Sanity.minimaxBS_d2_dir_eq_third",
+      "CrossExamDebateCollapse.Sanity.leakyEdgeCatch_sample_ne_zero",
+      "CrossExamDebateCollapse.Sanity.loglog_schedule_achieves_const_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.treeNode_decEq_children_not_true",
+      "CrossExamDebateCollapse.Sanity.treeNode_children_distinct",
+      "CrossExamDebateCollapse.Sanity.threshold_binary_search_eq_quarter_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.binChainSys_step_true",
+      "CrossExamDebateCollapse.Sanity.minimaxBS_d2_dir_ne_neq",
+      "CrossExamDebateCollapse.Sanity.btDist_zero_nonroot",
+      "CrossExamDebateCollapse.Sanity.treeNode_root_d2_mid_ne_zero",
+      "CrossExamDebateCollapse.Sanity.majProb_r2_ne_identity",
+      "CrossExamDebateCollapse.Sanity.pushforward_bool_not_ne_zero",
+      "CrossExamDebateCollapse.Sanity.leakyStrategy_exists_binChain",
+      "CrossExamDebateCollapse.Sanity.btDist_zero_root",
+      "CrossExamDebateCollapse.Sanity.evalBS_radon_lower_bound_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.evalBSThresh_d2_ne_quarter",
+      "CrossExamDebateCollapse.Sanity.btStepQueries_internal_pass",
+      "CrossExamDebateCollapse.Sanity.btExpectedCatch_d1_ge",
+      "CrossExamDebateCollapse.Sanity.binChainSys_false_ne_true",
+      "CrossExamDebateCollapse.Sanity.treeNode_root_parent_eq",
+      "CrossExamDebateCollapse.Sanity.leaky_isolation_tightness_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.btStepQueries_internal_fail_ne_15",
+      "CrossExamDebateCollapse.Sanity.rightSpine_upper_bound_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.arbitrary_schedule_query_lower_bound_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.leakyEdgeCatch_sample_zero",
+      "CrossExamDebateCollapse.Sanity.majProb_r1_half",
+      "CrossExamDebateCollapse.Sanity.cNeq_one_zero_ne_zero",
+      "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left_ne_zero",
+      "CrossExamDebateCollapse.Sanity.cDir_one_zero_eq_zero",
+      "CrossExamDebateCollapse.Sanity.evalBSSched_ne_zero",
+      "CrossExamDebateCollapse.Sanity.majProb_r2_three_eighths",
+      "CrossExamDebateCollapse.Sanity.pushforward_bool_not",
+      "CrossExamDebateCollapse.Sanity.treeNode_leftChild_parent_ne_self",
+      "CrossExamDebateCollapse.Sanity.backtracking_query_budget_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.evalBSThresh_d2_quarter_delta",
+      "CrossExamDebateCollapse.Sanity.cNeq_zero_one",
+      "CrossExamDebateCollapse.Sanity.not_leakyStrategy_zero_states",
+      "CrossExamDebateCollapse.Sanity.treeNode_root_d2_hi_ne_zero",
+      "CrossExamDebateCollapse.Sanity.btExpectedCatch_d1_ne_zero",
+      "CrossExamDebateCollapse.Sanity.majProb_le_choose_mul_pow_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo",
+      "CrossExamDebateCollapse.Sanity.minimaxBSThresh_d2_ne_k1",
+      "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left",
+      "CrossExamDebateCollapse.Sanity.cDir_zero_one",
+      "CrossExamDebateCollapse.Sanity.not_isProverVec_bad_endpoint",
+      "CrossExamDebateCollapse.Sanity.isFiniteDist_uniform_two",
+      "CrossExamDebateCollapse.Sanity.evalBS_d2_paradox_ne_half",
+      "CrossExamDebateCollapse.Sanity.majProb_r3_quarter",
+      "CrossExamDebateCollapse.Sanity.btDist_zero_root_ne_zero",
+      "CrossExamDebateCollapse.Sanity.backtracking_universal_disagreement_recovery_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.btLocalCatch_root_d1_ne_zero",
+      "CrossExamDebateCollapse.Sanity.evalBSSched_const_eq_evalBS",
+      "CrossExamDebateCollapse.Sanity.treeNode_decEq_root_self",
+      "CrossExamDebateCollapse.Sanity.isProverVec_d1_valid",
+      "CrossExamDebateCollapse.Sanity.not_isProverVec_out_of_range",
+      "CrossExamDebateCollapse.Sanity.treeNode_root_d2_lo_ne_one"
+    ],
+    "nonvacuous_witnesses": 11,
+    "positive_tests": 28,
+    "negative_tests": 26,
+    "errors": []
+  },
+  "axioms_out": "CrossExamDebateCollapse/axioms.out"
+}

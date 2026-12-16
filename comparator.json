@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CrossExamDebateCollapse.majProb_le_choose_mul_pow",
+    "CrossExamDebateCollapse.evalBS_radon_lower_bound",
+    "CrossExamDebateCollapse.exact_small_depth_values",
+    "CrossExamDebateCollapse.rightSpine_upper_bound",
+    "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
+    "CrossExamDebateCollapse.loglog_schedule_achieves_const",
+    "CrossExamDebateCollapse.threshold_binary_search_eq_quarter",
+    "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox",
+    "CrossExamDebateCollapse.d4_depth_reversal_witness",
+    "CrossExamDebateCollapse.leaky_isolation_lower_bound",
+    "CrossExamDebateCollapse.leaky_isolation_tightness",
+    "CrossExamDebateCollapse.backtracking_query_budget",
+    "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery",
+    "CrossExamDebateCollapse.backtracking_monotone_directed_recovery",
+    "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

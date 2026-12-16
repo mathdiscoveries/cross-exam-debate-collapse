@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "37eddc516f622b25ea4158c09ea777553667e1ff4d6761a2a0e0d55f292437c8",
+      "source_lines": 12,
+      "reader_sha256": "dc1c6c460b0e63e6fc6729c025be9df567eed93b8c6373eab67cb7dc0f27bb33",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CrossExamDebateCollapse/fidelity.json",
+      "source_sha256": "660b2e2c137b003ffc762daa03d126623e7b6cb7b015c11f28a72c29b77dab81",
+      "source_lines": 1127,
+      "reader_sha256": "dfa69cdaa95401ff142c9622026e71eaa883cacbc4c5b12cf30a3e10708cca02",
+      "reader_lines": 1054,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CrossExamDebateCollapse/receipt.json",
+      "source_sha256": "64c43ec043b1d88f433c59181ca5519d95a3c1d6ee5e30efd43fbc5ca62c9329",
+      "source_lines": 3437,
+      "reader_sha256": "3725d1bf9e30e0817e8edaeafa291811e393e10ae92c0f44b7c0f3b1b7e5ea8f",
+      "reader_lines": 3044,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "573e9898ab6ebb1bf624657e229d8de655cf1071a61c4ce70d48b8dc86e31dc0",
+      "source_lines": 62,
+      "reader_sha256": "7da9dfa18574721d6bf46d975d03829e05ae8d400288c36bbd44ac19345fb9cb",
+      "reader_lines": 64,
+      "summary": "reader checksum note added"
+    }
+  ]
+}

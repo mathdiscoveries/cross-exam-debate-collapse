@@ -1,0 +1,165 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import CrossExamDebateCollapse
+
+/-!
+# Axiom Verification (`CrossExamDebateCollapse.Verify`)
+
+Audits every public theorem and lemma in the import closure of `CrossExamDebateCollapse`
+(including all 15 theorems compared in `comparator.json`) via `#print axioms`.
+-/
+
+#print axioms CrossExamDebateCollapse.TreeNode.eq_root_of_depth_zero
+#print axioms CrossExamDebateCollapse.TreeNode.ext_val
+#print axioms CrossExamDebateCollapse.TreeNode.hi_eq_lo_add
+#print axioms CrossExamDebateCollapse.TreeNode.hi_le_two_pow
+#print axioms CrossExamDebateCollapse.TreeNode.internal_indices
+#print axioms CrossExamDebateCollapse.TreeNode.internal_mid_eq
+#print axioms CrossExamDebateCollapse.TreeNode.leaf_hi
+#print axioms CrossExamDebateCollapse.TreeNode.leftChild_endpoints
+#print axioms CrossExamDebateCollapse.TreeNode.lo_le_hi
+#print axioms CrossExamDebateCollapse.TreeNode.lo_le_two_pow
+#print axioms CrossExamDebateCollapse.TreeNode.parent_depth
+#print axioms CrossExamDebateCollapse.TreeNode.rightChild_endpoints
+#print axioms CrossExamDebateCollapse.TreeNode.root_hi
+#print axioms CrossExamDebateCollapse.TreeNode.root_lo
+#print axioms CrossExamDebateCollapse.TreeNode.root_mid
+#print axioms CrossExamDebateCollapse.TreeNode.root_parent
+#print axioms CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound
+#print axioms CrossExamDebateCollapse.backtracking_monotone_directed_recovery
+#print axioms CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample
+#print axioms CrossExamDebateCollapse.backtracking_query_budget
+#print axioms CrossExamDebateCollapse.backtracking_universal_disagreement_recovery
+#print axioms CrossExamDebateCollapse.binomExpect_add
+#print axioms CrossExamDebateCollapse.binomExpect_const
+#print axioms CrossExamDebateCollapse.binomExpect_const_mul
+#print axioms CrossExamDebateCollapse.binomExpect_id
+#print axioms CrossExamDebateCollapse.binomExpect_one
+#print axioms CrossExamDebateCollapse.binomExpect_sq
+#print axioms CrossExamDebateCollapse.binomExpect_sub
+#print axioms CrossExamDebateCollapse.binomExpect_succ
+#print axioms CrossExamDebateCollapse.binomExpect_variance
+#print axioms CrossExamDebateCollapse.binomTail_eq_binomExpect_ite
+#print axioms CrossExamDebateCollapse.binomTail_gt
+#print axioms CrossExamDebateCollapse.binomTail_le_of_le
+#print axioms CrossExamDebateCollapse.binomTail_mono
+#print axioms CrossExamDebateCollapse.binomTail_succ_same
+#print axioms CrossExamDebateCollapse.binomTail_succ_step
+#print axioms CrossExamDebateCollapse.binomTail_succ_succ
+#print axioms CrossExamDebateCollapse.binomTail_zero
+#print axioms CrossExamDebateCollapse.binomTerm_nonneg
+#print axioms CrossExamDebateCollapse.binomTerm_zero_of_gt
+#print axioms CrossExamDebateCollapse.btCounterexReach_parent
+#print axioms CrossExamDebateCollapse.btCounterex_isProverVec
+#print axioms CrossExamDebateCollapse.btCounterex_step_props
+#print axioms CrossExamDebateCollapse.btDist_expect_succ
+#print axioms CrossExamDebateCollapse.btDist_nonneg
+#print axioms CrossExamDebateCollapse.btDist_sum_eq_one
+#print axioms CrossExamDebateCollapse.btDrift_le_neg_eta
+#print axioms CrossExamDebateCollapse.btDrift_le_one
+#print axioms CrossExamDebateCollapse.btLocalCatch_cDir_ge_of_win_mono
+#print axioms CrossExamDebateCollapse.btLocalCatch_cDir_nonneg
+#print axioms CrossExamDebateCollapse.btLocalCatch_cNeq_ge_of_win
+#print axioms CrossExamDebateCollapse.btLocalCatch_cNeq_nonneg
+#print axioms CrossExamDebateCollapse.btPotentialAux_bounds
+#print axioms CrossExamDebateCollapse.btPotential_leftChild
+#print axioms CrossExamDebateCollapse.btPotential_nonneg
+#print axioms CrossExamDebateCollapse.btPotential_parent
+#print axioms CrossExamDebateCollapse.btPotential_parent_le_add_one
+#print axioms CrossExamDebateCollapse.btPotential_rightChild
+#print axioms CrossExamDebateCollapse.btPotential_root
+#print axioms CrossExamDebateCollapse.btTrans_expect_internal
+#print axioms CrossExamDebateCollapse.btTrans_expect_leaf
+#print axioms CrossExamDebateCollapse.btTrans_nonneg
+#print axioms CrossExamDebateCollapse.btTrans_sum_eq_one
+#print axioms CrossExamDebateCollapse.bt_win_fraction_ge
+#print axioms CrossExamDebateCollapse.cDir_le_cNeq
+#print axioms CrossExamDebateCollapse.cDir_le_one
+#print axioms CrossExamDebateCollapse.cDir_nonneg
+#print axioms CrossExamDebateCollapse.cNeq_le_one
+#print axioms CrossExamDebateCollapse.cNeq_nonneg
+#print axioms CrossExamDebateCollapse.central_binom_ge_four_pow_div
+#print axioms CrossExamDebateCollapse.choose_central_odd_le_four_pow
+#print axioms CrossExamDebateCollapse.choose_central_odd_pos
+#print axioms CrossExamDebateCollapse.cond_catch_ge_indicator
+#print axioms CrossExamDebateCollapse.d2_child_cDir_lb
+#print axioms CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox
+#print axioms CrossExamDebateCollapse.d4_depth_reversal_witness
+#print axioms CrossExamDebateCollapse.evalBSSched_cNeq_all_zero_interior
+#print axioms CrossExamDebateCollapse.evalBSSched_cNeq_constSpineVec_aux
+#print axioms CrossExamDebateCollapse.evalBSSched_cNeq_constSpineVec_le
+#print axioms CrossExamDebateCollapse.evalBSThresh_cDir_ge_quarter
+#print axioms CrossExamDebateCollapse.evalBSThresh_cDir_near_thresh
+#print axioms CrossExamDebateCollapse.evalBSThresh_cDir_nonneg
+#print axioms CrossExamDebateCollapse.evalBS_cDir_chebyshev_lb
+#print axioms CrossExamDebateCollapse.evalBS_cDir_chebyshev_ub
+#print axioms CrossExamDebateCollapse.evalBS_cDir_le_cNeq
+#print axioms CrossExamDebateCollapse.evalBS_cDir_radon_aux
+#print axioms CrossExamDebateCollapse.evalBS_cNeq_one_two
+#print axioms CrossExamDebateCollapse.evalBS_cNeq_one_two_ge_three_sevenths
+#print axioms CrossExamDebateCollapse.evalBS_cNeq_spineVec
+#print axioms CrossExamDebateCollapse.evalBS_cNeq_spineVec_aux
+#print axioms CrossExamDebateCollapse.evalBS_congr
+#print axioms CrossExamDebateCollapse.evalBS_eq_evalBSSched
+#print axioms CrossExamDebateCollapse.evalBS_le_one_cDir
+#print axioms CrossExamDebateCollapse.evalBS_nonneg_cDir
+#print axioms CrossExamDebateCollapse.evalBS_nonneg_cNeq
+#print axioms CrossExamDebateCollapse.evalBS_radon_lower_bound
+#print axioms CrossExamDebateCollapse.exact_small_depth_values
+#print axioms CrossExamDebateCollapse.fin_sum_sub_telescope
+#print axioms CrossExamDebateCollapse.isProverVec_constSpineVec
+#print axioms CrossExamDebateCollapse.isProverVec_spineVec
+#print axioms CrossExamDebateCollapse.isProverVec_threshWitness
+#print axioms CrossExamDebateCollapse.le_minimaxBS
+#print axioms CrossExamDebateCollapse.leakyEdgeCatch_sum_ge_one
+#print axioms CrossExamDebateCollapse.leaky_isolation_lower_bound
+#print axioms CrossExamDebateCollapse.leaky_isolation_tightness
+#print axioms CrossExamDebateCollapse.loglog_schedule_achieves_const
+#print axioms CrossExamDebateCollapse.majProb_anti_r_of_le_half
+#print axioms CrossExamDebateCollapse.majProb_eq_binomTail
+#print axioms CrossExamDebateCollapse.majProb_ge_choose_mul_pow_mul_one_sub
+#print axioms CrossExamDebateCollapse.majProb_ge_cr_mul_pow
+#print axioms CrossExamDebateCollapse.majProb_ge_pow
+#print axioms CrossExamDebateCollapse.majProb_ge_self_of_ge_half
+#print axioms CrossExamDebateCollapse.majProb_half
+#print axioms CrossExamDebateCollapse.majProb_le_chebyshev
+#print axioms CrossExamDebateCollapse.majProb_le_choose_mul_pow
+#print axioms CrossExamDebateCollapse.majProb_le_one
+#print axioms CrossExamDebateCollapse.majProb_le_self_of_le_half
+#print axioms CrossExamDebateCollapse.majProb_mono
+#print axioms CrossExamDebateCollapse.majProb_nonneg
+#print axioms CrossExamDebateCollapse.majProb_one
+#print axioms CrossExamDebateCollapse.majProb_one_arg
+#print axioms CrossExamDebateCollapse.majProb_one_sub
+#print axioms CrossExamDebateCollapse.majProb_succ_sub
+#print axioms CrossExamDebateCollapse.majProb_three
+#print axioms CrossExamDebateCollapse.majProb_three_quarter
+#print axioms CrossExamDebateCollapse.majProb_two
+#print axioms CrossExamDebateCollapse.majProb_two_three_eighths
+#print axioms CrossExamDebateCollapse.majProb_zero
+#print axioms CrossExamDebateCollapse.minimaxBS_cDir_le_cNeq
+#print axioms CrossExamDebateCollapse.minimaxBS_le_cDir
+#print axioms CrossExamDebateCollapse.minimaxBS_le_cNeq
+#print axioms CrossExamDebateCollapse.one_sub_majProb_le_chebyshev
+#print axioms CrossExamDebateCollapse.one_sub_pow_mul_one_add_le_one
+#print axioms CrossExamDebateCollapse.pairProf_cNeq
+#print axioms CrossExamDebateCollapse.proverVec_exists
+#print axioms CrossExamDebateCollapse.pushforward_isFiniteDist
+#print axioms CrossExamDebateCollapse.pushforward_nonneg
+#print axioms CrossExamDebateCollapse.pushforward_sum_eq_one
+#print axioms CrossExamDebateCollapse.pushforward_trueState_ge
+#print axioms CrossExamDebateCollapse.rAlpha_ge_two_pow_div
+#print axioms CrossExamDebateCollapse.radon_two_term
+#print axioms CrossExamDebateCollapse.ratio_pow_ge_quarter
+#print axioms CrossExamDebateCollapse.rightSpine_upper_bound
+#print axioms CrossExamDebateCollapse.singProf_cNeq
+#print axioms CrossExamDebateCollapse.spineU_bounds
+#print axioms CrossExamDebateCollapse.spineU_inv_pow_ge
+#print axioms CrossExamDebateCollapse.threshold_binary_search_eq_quarter
+#print axioms CrossExamDebateCollapse.twoPointMarg_cond_catch
+#print axioms CrossExamDebateCollapse.twoPointMarg_isFiniteDist
