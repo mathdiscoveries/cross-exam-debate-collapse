@@ -456,9 +456,13 @@ noncomputable def d2ParadoxWitness (i : ℕ) : ℝ :=
   | 3 => 5 / 8
   | _ => 1
 
-/-- **Theorem 2.2(2) (Uniform `d = 2` Sample-Size Non-Monotonicity Paradox)**:
-The single rational witness `p = (0, 3/8, 1/2, 5/8, 1)` certifies that for EVERY `r ≥ 2`,
-`1 / 4 < minimaxBS cDir r 2 0 1 ≤ evalBS cDir r 2 0 p ≤ 1361 / 4096 < 1 / 3 = minimaxBS cDir 1 2 0 1`. -/
+/-- **Theorem 2.2(2) (Failure of Monotone Improvement at Depth `d = 2`)**:
+Shows `minimaxBS cDir 1 2 0 1 = 1 / 3` and that for EVERY `r ≥ 2`,
+`1 / 4 < minimaxBS cDir r 2 0 1 ≤ evalBS cDir r 2 0 p ≤ 1361 / 4096 < 1 / 3`:
+the single rational witness `p = (0, 3/8, 1/2, 5/8, 1)` (`d2ParadoxWitness`) certifies the
+uniform upper bound `minimaxBS cDir r 2 0 1 ≤ evalBS cDir r 2 0 p ≤ 1361 / 4096 < 1 / 3`,
+while the strict lower bound `1 / 4 < minimaxBS cDir r 2 0 1` is proved separately over all
+admissible prover vectors at each fixed `r` in `hstrict_lb`. -/
 theorem d2_uniform_nonmonotonicity_paradox :
     minimaxBS cDir 1 2 0 1 = 1 / 3 ∧
     ∃ p : ℕ → ℝ, IsProverVec 4 0 1 p ∧

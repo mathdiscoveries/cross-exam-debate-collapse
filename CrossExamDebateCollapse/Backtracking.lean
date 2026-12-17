@@ -1125,11 +1125,13 @@ lemma btCounterex_step_props {d : ℕ} (hd : 3 ≤ d) {u : TreeNode d} (hreach :
       linarith
 
 /-- **Theorem 2.4(3b) (Non-Monotone Directed Counterexample & Global `O(1/d) → 0` Decay)**:
-For every `d ≥ 3`, the explicit non-monotone vector `btCounterexVec d` satisfies
-`IsProverVec (2^d) 0 1 (btCounterexVec d)` with `btCounterexVec d (2^(d - 1)) = 1 / 2`
-(making the root a Valid Gold node), yet `btLocalCatch cDir (btCounterexVec d) (TreeNode.root d) = 0`
-and `btExpectedCatch cDir d (btCounterexVec d) ≤ (5 * d - 1) / (2 * (d - 2)^2)`, which
-converges to `0` as `d → ∞`. -/
+Existentially certifies that there exists a family `f : ℕ → ℕ → ℝ` of non-monotone valid
+prover vectors — witnessed in this Solution proof by the explicit family `btCounterexVec d` —
+such that for every `d ≥ 3`, `IsProverVec (2^d) 0 1 (f d)` with `f d (2^(d - 1)) = 1 / 2`
+(making the root a Valid Gold node), yet `btLocalCatch cDir (f d) (TreeNode.root d) = 0`
+and `btExpectedCatch cDir d (f d) ≤ (5 * d - 1) / (2 * (d - 2)^2)`, which converges to `0`
+as `d → ∞`. (The compared statement in `Challenge.lean` is existential in `f` and does not
+name `btCounterexVec`.) -/
 theorem backtracking_nonmonotone_directed_counterexample :
     ∃ f : ℕ → ℕ → ℝ,
       (∀ d : ℕ, 3 ≤ d →

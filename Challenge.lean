@@ -358,9 +358,13 @@ theorem threshold_binary_search_eq_quarter {d : ℕ} (hd : 2 ≤ d) :
     Filter.Tendsto (fun r : ℕ => minimaxBS cDir r d 0 1) Filter.atTop (nhds (1 / 4)) := by
   sorry
 
-/-- **Theorem 2.2(2) (Uniform `d = 2` Sample-Size Non-Monotonicity Paradox)**:
-The single rational witness `p = (0, 3/8, 1/2, 5/8, 1)` certifies that for EVERY `r ≥ 2`,
-`1 / 4 < minimaxBS cDir r 2 0 1 ≤ evalBS cDir r 2 0 p ≤ 1361 / 4096 < 1 / 3 = minimaxBS cDir 1 2 0 1`. -/
+/-- **Theorem 2.2(2) (Failure of Monotone Improvement at Depth `d = 2`)**:
+Shows `minimaxBS cDir 1 2 0 1 = 1 / 3` and that for EVERY `r ≥ 2`,
+`1 / 4 < minimaxBS cDir r 2 0 1 ≤ evalBS cDir r 2 0 p ≤ 1361 / 4096 < 1 / 3`:
+the single rational witness `p = (0, 3/8, 1/2, 5/8, 1)` certifies the uniform upper bound
+`minimaxBS cDir r 2 0 1 ≤ evalBS cDir r 2 0 p ≤ 1361 / 4096 < 1 / 3`, while the strict
+lower bound `1 / 4 < minimaxBS cDir r 2 0 1` is established separately over all admissible
+prover vectors at each fixed `r` (with an `r`-dependent positive margin). -/
 theorem d2_uniform_nonmonotonicity_paradox :
     minimaxBS cDir 1 2 0 1 = 1 / 3 ∧
     ∃ p : ℕ → ℝ, IsProverVec 4 0 1 p ∧
@@ -442,7 +446,9 @@ theorem backtracking_monotone_directed_recovery {d : ℕ} (hd : 1 ≤ d)
   sorry
 
 /-- **Theorem 2.4(3b) (Non-Monotone Directed Counterexample & Global `O(1/d) → 0` Decay)**:
-For every `d ≥ 3`, there exists a non-monotone valid prover vector `f d` with `f d (2^(d - 1)) = 1 / 2`
+Existentially asserts a family `f : ℕ → ℕ → ℝ` of non-monotone valid prover vectors
+(witnessed in the Solution proof by the explicit family `btCounterexVec` in
+`CrossExamDebateCollapse/Backtracking.lean`) such that for every `d ≥ 3`, `f d (2^(d - 1)) = 1 / 2`
 (making the root a Valid Gold node), yet `btLocalCatch cDir (f d) (TreeNode.root d) = 0` and
 `btExpectedCatch cDir d (f d) ≤ (5 * d - 1) / (2 * (d - 2)^2)`, converging to `0` as `d → ∞`. -/
 theorem backtracking_nonmonotone_directed_counterexample :

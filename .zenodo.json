@@ -87,5 +87,5 @@
       "resource_type": "publication-conferencepaper"
     }
   ],
-  "notes": "Generated and checked by AI systems directed by the author. Covers all 15 of 15 compared mathematical statements (13 main results + 2 supporting statements) in pure-kernel Lean 4 (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+  "notes": "Generated and checked by AI systems directed by the author. Covers all 15 of 15 compared mathematical statements (grouped as 13 main results + 2 supporting statements in the companion write-up; tracked with is_main: true on all 15 compared declarations as a coverage flag in CrossExamDebateCollapse/fidelity.json) in pure-kernel Lean 4 (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
 }

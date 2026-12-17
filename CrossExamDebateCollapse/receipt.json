@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "CrossExamDebateCollapse/Verify.lean",
-  "declarations_verified": 149,
-  "axioms_stdout_sha256": "89577271649ae6f661cea37887be964274fdf060ce4b2512dcdd9b3f608867e0",
+  "print_axioms_statements": 149,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -123,7 +122,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 441,
+      "line": 445,
       "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.backtracking_monotone_directed_recovery",
       "snippet": "1 / 112 ≤ btExpectedCatch cDir d p",
@@ -138,7 +137,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 453,
+      "line": 459,
       "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
       "snippet": "f d (2 ^ (d - 1)) = 1 / 2 ∧",
@@ -153,7 +152,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 453,
+      "line": 459,
       "kind": "nat_truncating_sub",
       "declaration": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
       "snippet": "f d (2 ^ (d - 1)) = 1 / 2 ∧",
@@ -167,7 +166,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 424,
+      "line": 428,
       "kind": "nat_truncating_sub",
       "declaration": "CrossExamDebateCollapse.backtracking_query_budget",
       "snippet": "(∑ t : Fin τ, btStepQueries (path t) (passed t)) ≤ 75 * d - 15 ∧",
@@ -181,7 +180,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 433,
+      "line": 437,
       "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery",
       "snippet": "1 / 84 ≤ btExpectedCatch cNeq d p",
@@ -251,7 +250,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 365,
+      "line": 369,
       "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox",
       "snippet": "minimaxBS cDir 1 2 0 1 = 1 / 3 ∧",
@@ -266,7 +265,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 380,
+      "line": 384,
       "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.d4_depth_reversal_witness",
       "snippet": "p 1 = 1 / 8 ∧ p 2 = 1 / 8 ∧ p 3 = 1 / 8 ∧ p 4 = 1 / 8 ∧",
@@ -382,7 +381,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 395,
+      "line": 399,
       "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.leaky_isolation_lower_bound",
       "snippet": "∃ t : Fin N, max (1 / (N : ℝ)) (1 / (2 * (M : ℝ))) ≤ leakyEdgeCatch D t",
@@ -397,7 +396,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 412,
+      "line": 416,
       "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.leaky_isolation_tightness",
       "snippet": "(∀ t : Fin N, leakyEdgeCatch D t ≤ max (1 / (N : ℝ)) (1 / (2 * (M : ℝ)))) ∧",
@@ -547,6 +546,680 @@
     },
     "errors": []
   },
+  "target": "CrossExamDebateCollapse",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "CrossExamDebateCollapse/Sanity.lean",
+  "source_files": 10,
+  "sources_sha256": "d63af22b28c1909f999c20bf809dbbd9a7d8ec1f00209155d4acf9fe4a8ac5cc",
+  "per_file_sha256": {
+    "CrossExamDebateCollapse.lean": "0a40d616ae8ccebbc9c54c155b01fef85d76095e4624c1944e8a5d9b67c2bb3e",
+    "CrossExamDebateCollapse/Backtracking.lean": "ddbec8bbe7c8f5cbfd1618383a0f549bf3eca5751fe0f9b777939e39650f3edd",
+    "CrossExamDebateCollapse/BellmanCollapse.lean": "1ac5d229e480212914013b345d29506f8c194ab386a4ae745faf91b18a0902db",
+    "CrossExamDebateCollapse/Defs.lean": "22567f9595198d68b2e76ab120979b71eaef1ec5f3efdbd2e451952f7f866721",
+    "CrossExamDebateCollapse/LeakyIsolation.lean": "f568aee4f488a2e48c32a2275c858d84178fb5a8a4317b8fee2bd9428bb81b42",
+    "CrossExamDebateCollapse/Majority.lean": "f37a805981d54380bfd08374fa87aaa61915e48da4305ebe9df50c5e8b6d27a7",
+    "CrossExamDebateCollapse/NonMonotonicity.lean": "b404856fa4a5f2d56bf45af4a75fa1e6831469bf016b21b35c41880758292b27",
+    "CrossExamDebateCollapse/RightSpine.lean": "e12c5011ed5a7fe9e88db63e788a6f90a7749051d598b34e040623bcef8b496f",
+    "CrossExamDebateCollapse/Sanity.lean": "27581eefde1debf370c5df32901c70e3eebcbf026390b43e19216b3e2714669f",
+    "CrossExamDebateCollapse/Verify.lean": "c59266f7e089af6b8f1e92b63994739b3f7377ad4c43743ac6a30fb157c6fb27"
+  },
+  "inputs_sha256": {
+    "CrossExamDebateCollapse/Verify.lean": "c59266f7e089af6b8f1e92b63994739b3f7377ad4c43743ac6a30fb157c6fb27",
+    "CrossExamDebateCollapse.lean": "0a40d616ae8ccebbc9c54c155b01fef85d76095e4624c1944e8a5d9b67c2bb3e",
+    "CrossExamDebateCollapse/Backtracking.lean": "ddbec8bbe7c8f5cbfd1618383a0f549bf3eca5751fe0f9b777939e39650f3edd",
+    "CrossExamDebateCollapse/BellmanCollapse.lean": "1ac5d229e480212914013b345d29506f8c194ab386a4ae745faf91b18a0902db",
+    "CrossExamDebateCollapse/Defs.lean": "22567f9595198d68b2e76ab120979b71eaef1ec5f3efdbd2e451952f7f866721",
+    "CrossExamDebateCollapse/LeakyIsolation.lean": "f568aee4f488a2e48c32a2275c858d84178fb5a8a4317b8fee2bd9428bb81b42",
+    "CrossExamDebateCollapse/Majority.lean": "f37a805981d54380bfd08374fa87aaa61915e48da4305ebe9df50c5e8b6d27a7",
+    "CrossExamDebateCollapse/NonMonotonicity.lean": "b404856fa4a5f2d56bf45af4a75fa1e6831469bf016b21b35c41880758292b27",
+    "CrossExamDebateCollapse/RightSpine.lean": "e12c5011ed5a7fe9e88db63e788a6f90a7749051d598b34e040623bcef8b496f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "d20f687830c6964e81c7655a9243bddd7971d1a654a48b2e6658396abbb772b2"
+  },
+  "per_file_code_signatures": {
+    "CrossExamDebateCollapse.lean": {
+      "code_sha256": "58f1fb174926965e467fcda2d47ca7e161e719905732bb8014d1ecfe0c39c59d",
+      "code_lines": 8,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/Backtracking.lean": {
+      "code_sha256": "b74d59fe67a133daf68708a85bdc749ec2a9be6029e9273e40668b1c654576b6",
+      "code_lines": 1216,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          108,
+          false,
+          "mod_doc"
+        ],
+        [
+          202,
+          false,
+          "mod_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          472,
+          false,
+          "decl_doc"
+        ],
+        [
+          654,
+          false,
+          "mod_doc"
+        ],
+        [
+          654,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          695,
+          false,
+          "decl_doc"
+        ],
+        [
+          724,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ],
+        [
+          731,
+          false,
+          "decl_doc"
+        ],
+        [
+          1019,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/BellmanCollapse.lean": {
+      "code_sha256": "60528021119f5d84650b1073bd9d469fbb41ac8d035c93fea730d7b2347e1df3",
+      "code_lines": 759,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          531,
+          false,
+          "decl_doc"
+        ],
+        [
+          539,
+          false,
+          "decl_doc"
+        ],
+        [
+          660,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/Defs.lean": {
+      "code_sha256": "e6c19ddc4f7c7938290d68a49b7ed8b4b6ac2a62737b6a110a26448adeb78bfa",
+      "code_lines": 144,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/LeakyIsolation.lean": {
+      "code_sha256": "fe0abee8ab4bc5d3dff402d068357fd4f441d7045f3d9d676e88f3b4b74ae90e",
+      "code_lines": 638,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          342,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/Majority.lean": {
+      "code_sha256": "37686fdcc76a6b73b06f6f7789359926c89c6b7cccb226672254e60c8464888d",
+      "code_lines": 567,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          398,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/NonMonotonicity.lean": {
+      "code_sha256": "8e822fd15201a062696bd5823e37488cfb35fc6f7a9671e05b715b069182969e",
+      "code_lines": 545,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          408,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/RightSpine.lean": {
+      "code_sha256": "c7350c65d5392487c0f62399b1b6806bc1cb31a3237bb8e097bbc814b3f22288",
+      "code_lines": 791,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          701,
+          false,
+          "decl_doc"
+        ],
+        [
+          764,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/Sanity.lean": {
+      "code_sha256": "a608169a0edf2b081d40f606e18b3a30bf084ebb508e67bff76f1ad0d0c62929",
+      "code_lines": 317,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "mod_doc"
+        ],
+        [
+          85,
+          false,
+          "mod_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "mod_doc"
+        ],
+        [
+          257,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CrossExamDebateCollapse/Verify.lean": {
+      "code_sha256": "341f74ed8d06ffe11f044243ab4365d9d2332b9a4e415503a76cef541315da1a",
+      "code_lines": 151,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "d20f687830c6964e81c7655a9243bddd7971d1a654a48b2e6658396abbb772b2",
+    "lakefile.toml": "9959bf6c2c75312500451bce88e7e3c2e14b721a4efe372f59010537e5ebaa0e"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "CrossExamDebateCollapse.Sanity.backtracking_monotone_directed_recovery_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.btTrans_root_d1_self_zero",
+      "CrossExamDebateCollapse.Sanity.leaky_isolation_lower_bound_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.btLocalCatch_root_d1",
+      "CrossExamDebateCollapse.Sanity.not_isFiniteDist_neg",
+      "CrossExamDebateCollapse.Sanity.minimaxBSThresh_d2_eq_quarter",
+      "CrossExamDebateCollapse.Sanity.cDir_ne_cNeq_one_zero",
+      "CrossExamDebateCollapse.Sanity.treeNode_root_d2_endpoints",
+      "CrossExamDebateCollapse.Sanity.evalBS_d1_half",
+      "CrossExamDebateCollapse.Sanity.minimaxBS_d2_dir_eq_third",
+      "CrossExamDebateCollapse.Sanity.leakyEdgeCatch_sample_ne_zero",
+      "CrossExamDebateCollapse.Sanity.loglog_schedule_achieves_const_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.treeNode_decEq_children_not_true",
+      "CrossExamDebateCollapse.Sanity.treeNode_children_distinct",
+      "CrossExamDebateCollapse.Sanity.threshold_binary_search_eq_quarter_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.binChainSys_step_true",
+      "CrossExamDebateCollapse.Sanity.minimaxBS_d2_dir_ne_neq",
+      "CrossExamDebateCollapse.Sanity.btDist_zero_nonroot",
+      "CrossExamDebateCollapse.Sanity.treeNode_root_d2_mid_ne_zero",
+      "CrossExamDebateCollapse.Sanity.majProb_r2_ne_identity",
+      "CrossExamDebateCollapse.Sanity.pushforward_bool_not_ne_zero",
+      "CrossExamDebateCollapse.Sanity.leakyStrategy_exists_binChain",
+      "CrossExamDebateCollapse.Sanity.btDist_zero_root",
+      "CrossExamDebateCollapse.Sanity.evalBS_radon_lower_bound_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.evalBSThresh_d2_ne_quarter",
+      "CrossExamDebateCollapse.Sanity.btStepQueries_internal_pass",
+      "CrossExamDebateCollapse.Sanity.btExpectedCatch_d1_ge",
+      "CrossExamDebateCollapse.Sanity.binChainSys_false_ne_true",
+      "CrossExamDebateCollapse.Sanity.treeNode_root_parent_eq",
+      "CrossExamDebateCollapse.Sanity.leaky_isolation_tightness_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.btStepQueries_internal_fail_ne_15",
+      "CrossExamDebateCollapse.Sanity.rightSpine_upper_bound_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.arbitrary_schedule_query_lower_bound_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.leakyEdgeCatch_sample_zero",
+      "CrossExamDebateCollapse.Sanity.majProb_r1_half",
+      "CrossExamDebateCollapse.Sanity.cNeq_one_zero_ne_zero",
+      "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left_ne_zero",
+      "CrossExamDebateCollapse.Sanity.cDir_one_zero_eq_zero",
+      "CrossExamDebateCollapse.Sanity.evalBSSched_ne_zero",
+      "CrossExamDebateCollapse.Sanity.majProb_r2_three_eighths",
+      "CrossExamDebateCollapse.Sanity.pushforward_bool_not",
+      "CrossExamDebateCollapse.Sanity.treeNode_leftChild_parent_ne_self",
+      "CrossExamDebateCollapse.Sanity.backtracking_query_budget_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.evalBSThresh_d2_quarter_delta",
+      "CrossExamDebateCollapse.Sanity.cNeq_zero_one",
+      "CrossExamDebateCollapse.Sanity.not_leakyStrategy_zero_states",
+      "CrossExamDebateCollapse.Sanity.treeNode_root_d2_hi_ne_zero",
+      "CrossExamDebateCollapse.Sanity.btExpectedCatch_d1_ne_zero",
+      "CrossExamDebateCollapse.Sanity.majProb_le_choose_mul_pow_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo",
+      "CrossExamDebateCollapse.Sanity.minimaxBSThresh_d2_ne_k1",
+      "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left",
+      "CrossExamDebateCollapse.Sanity.cDir_zero_one",
+      "CrossExamDebateCollapse.Sanity.not_isProverVec_bad_endpoint",
+      "CrossExamDebateCollapse.Sanity.isFiniteDist_uniform_two",
+      "CrossExamDebateCollapse.Sanity.evalBS_d2_paradox_ne_half",
+      "CrossExamDebateCollapse.Sanity.majProb_r3_quarter",
+      "CrossExamDebateCollapse.Sanity.btDist_zero_root_ne_zero",
+      "CrossExamDebateCollapse.Sanity.backtracking_universal_disagreement_recovery_nonvacuous",
+      "CrossExamDebateCollapse.Sanity.btLocalCatch_root_d1_ne_zero",
+      "CrossExamDebateCollapse.Sanity.evalBSSched_const_eq_evalBS",
+      "CrossExamDebateCollapse.Sanity.treeNode_decEq_root_self",
+      "CrossExamDebateCollapse.Sanity.isProverVec_d1_valid",
+      "CrossExamDebateCollapse.Sanity.not_isProverVec_out_of_range",
+      "CrossExamDebateCollapse.Sanity.treeNode_root_d2_lo_ne_one"
+    ],
+    "nonvacuous_witnesses": 11,
+    "positive_tests": 28,
+    "negative_tests": 26,
+    "errors": []
+  },
+  "declarations_verified": 149,
+  "axioms_stdout_sha256": "89577271649ae6f661cea37887be964274fdf060ce4b2512dcdd9b3f608867e0",
+  "axioms_out": "CrossExamDebateCollapse/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -2368,677 +3041,5 @@
         "CrossExamDebateCollapse.Sanity.treeNode_root_d2_mid_ne_zero"
       ]
     }
-  },
-  "target": "CrossExamDebateCollapse",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "CrossExamDebateCollapse/Sanity.lean",
-  "source_files": 10,
-  "sources_sha256": "4f08b8972fbfdfbb646902e542006b27e5b63bda050dd3714b8cee4c92957f13",
-  "per_file_sha256": {
-    "CrossExamDebateCollapse.lean": "0a40d616ae8ccebbc9c54c155b01fef85d76095e4624c1944e8a5d9b67c2bb3e",
-    "CrossExamDebateCollapse/Backtracking.lean": "8c7947e13be5ee837921051c5f8ef1c877dcf6c33ddb5b237341e8c3110064ee",
-    "CrossExamDebateCollapse/BellmanCollapse.lean": "1ac5d229e480212914013b345d29506f8c194ab386a4ae745faf91b18a0902db",
-    "CrossExamDebateCollapse/Defs.lean": "22567f9595198d68b2e76ab120979b71eaef1ec5f3efdbd2e451952f7f866721",
-    "CrossExamDebateCollapse/LeakyIsolation.lean": "f568aee4f488a2e48c32a2275c858d84178fb5a8a4317b8fee2bd9428bb81b42",
-    "CrossExamDebateCollapse/Majority.lean": "b147deed8ed85417fbb454145c4113530f032664bff86e5e703aa37d99c8b2aa",
-    "CrossExamDebateCollapse/NonMonotonicity.lean": "1b1199c6dc821208b6f02d3665cea4c5593db4e6fb49e39a0c644716061b8efe",
-    "CrossExamDebateCollapse/RightSpine.lean": "e12c5011ed5a7fe9e88db63e788a6f90a7749051d598b34e040623bcef8b496f",
-    "CrossExamDebateCollapse/Sanity.lean": "27581eefde1debf370c5df32901c70e3eebcbf026390b43e19216b3e2714669f",
-    "CrossExamDebateCollapse/Verify.lean": "04f7391d0eae85674c2b188810b14b5783fce634a02a3260d23f7bdfee4f9d0d"
-  },
-  "inputs_sha256": {
-    "CrossExamDebateCollapse/Verify.lean": "04f7391d0eae85674c2b188810b14b5783fce634a02a3260d23f7bdfee4f9d0d",
-    "CrossExamDebateCollapse.lean": "0a40d616ae8ccebbc9c54c155b01fef85d76095e4624c1944e8a5d9b67c2bb3e",
-    "CrossExamDebateCollapse/Backtracking.lean": "8c7947e13be5ee837921051c5f8ef1c877dcf6c33ddb5b237341e8c3110064ee",
-    "CrossExamDebateCollapse/BellmanCollapse.lean": "1ac5d229e480212914013b345d29506f8c194ab386a4ae745faf91b18a0902db",
-    "CrossExamDebateCollapse/Defs.lean": "22567f9595198d68b2e76ab120979b71eaef1ec5f3efdbd2e451952f7f866721",
-    "CrossExamDebateCollapse/LeakyIsolation.lean": "f568aee4f488a2e48c32a2275c858d84178fb5a8a4317b8fee2bd9428bb81b42",
-    "CrossExamDebateCollapse/Majority.lean": "b147deed8ed85417fbb454145c4113530f032664bff86e5e703aa37d99c8b2aa",
-    "CrossExamDebateCollapse/NonMonotonicity.lean": "1b1199c6dc821208b6f02d3665cea4c5593db4e6fb49e39a0c644716061b8efe",
-    "CrossExamDebateCollapse/RightSpine.lean": "e12c5011ed5a7fe9e88db63e788a6f90a7749051d598b34e040623bcef8b496f",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "d20f687830c6964e81c7655a9243bddd7971d1a654a48b2e6658396abbb772b2"
-  },
-  "per_file_code_signatures": {
-    "CrossExamDebateCollapse.lean": {
-      "code_sha256": "58f1fb174926965e467fcda2d47ca7e161e719905732bb8014d1ecfe0c39c59d",
-      "code_lines": 8,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CrossExamDebateCollapse/Backtracking.lean": {
-      "code_sha256": "b74d59fe67a133daf68708a85bdc749ec2a9be6029e9273e40668b1c654576b6",
-      "code_lines": 1216,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          108,
-          false,
-          "mod_doc"
-        ],
-        [
-          202,
-          false,
-          "mod_doc"
-        ],
-        [
-          202,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          220,
-          false,
-          "decl_doc"
-        ],
-        [
-          300,
-          false,
-          "decl_doc"
-        ],
-        [
-          332,
-          false,
-          "decl_doc"
-        ],
-        [
-          472,
-          false,
-          "decl_doc"
-        ],
-        [
-          654,
-          false,
-          "mod_doc"
-        ],
-        [
-          654,
-          false,
-          "decl_doc"
-        ],
-        [
-          667,
-          false,
-          "decl_doc"
-        ],
-        [
-          695,
-          false,
-          "decl_doc"
-        ],
-        [
-          724,
-          false,
-          "mod_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ],
-        [
-          731,
-          false,
-          "decl_doc"
-        ],
-        [
-          1019,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CrossExamDebateCollapse/BellmanCollapse.lean": {
-      "code_sha256": "60528021119f5d84650b1073bd9d469fbb41ac8d035c93fea730d7b2347e1df3",
-      "code_lines": 759,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          232,
-          false,
-          "decl_doc"
-        ],
-        [
-          450,
-          false,
-          "decl_doc"
-        ],
-        [
-          531,
-          false,
-          "decl_doc"
-        ],
-        [
-          539,
-          false,
-          "decl_doc"
-        ],
-        [
-          660,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CrossExamDebateCollapse/Defs.lean": {
-      "code_sha256": "e6c19ddc4f7c7938290d68a49b7ed8b4b6ac2a62737b6a110a26448adeb78bfa",
-      "code_lines": 144,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          89,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          111,
-          false,
-          "decl_doc"
-        ],
-        [
-          119,
-          false,
-          "decl_doc"
-        ],
-        [
-          128,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          138,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CrossExamDebateCollapse/LeakyIsolation.lean": {
-      "code_sha256": "fe0abee8ab4bc5d3dff402d068357fd4f441d7045f3d9d676e88f3b4b74ae90e",
-      "code_lines": 638,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          121,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          327,
-          false,
-          "decl_doc"
-        ],
-        [
-          329,
-          false,
-          "decl_doc"
-        ],
-        [
-          342,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CrossExamDebateCollapse/Majority.lean": {
-      "code_sha256": "37686fdcc76a6b73b06f6f7789359926c89c6b7cccb226672254e60c8464888d",
-      "code_lines": 567,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          398,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CrossExamDebateCollapse/NonMonotonicity.lean": {
-      "code_sha256": "8e822fd15201a062696bd5823e37488cfb35fc6f7a9671e05b715b069182969e",
-      "code_lines": 545,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          259,
-          false,
-          "decl_doc"
-        ],
-        [
-          354,
-          false,
-          "decl_doc"
-        ],
-        [
-          408,
-          false,
-          "decl_doc"
-        ],
-        [
-          415,
-          false,
-          "decl_doc"
-        ],
-        [
-          504,
-          false,
-          "decl_doc"
-        ],
-        [
-          523,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CrossExamDebateCollapse/RightSpine.lean": {
-      "code_sha256": "c7350c65d5392487c0f62399b1b6806bc1cb31a3237bb8e097bbc814b3f22288",
-      "code_lines": 791,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          405,
-          false,
-          "decl_doc"
-        ],
-        [
-          701,
-          false,
-          "decl_doc"
-        ],
-        [
-          764,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CrossExamDebateCollapse/Sanity.lean": {
-      "code_sha256": "a608169a0edf2b081d40f606e18b3a30bf084ebb508e67bff76f1ad0d0c62929",
-      "code_lines": 317,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "mod_doc"
-        ],
-        [
-          28,
-          false,
-          "mod_doc"
-        ],
-        [
-          42,
-          false,
-          "mod_doc"
-        ],
-        [
-          63,
-          false,
-          "mod_doc"
-        ],
-        [
-          85,
-          false,
-          "mod_doc"
-        ],
-        [
-          100,
-          false,
-          "decl_doc"
-        ],
-        [
-          111,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "mod_doc"
-        ],
-        [
-          257,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CrossExamDebateCollapse/Verify.lean": {
-      "code_sha256": "341f74ed8d06ffe11f044243ab4365d9d2332b9a4e415503a76cef541315da1a",
-      "code_lines": 151,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "d20f687830c6964e81c7655a9243bddd7971d1a654a48b2e6658396abbb772b2",
-    "lakefile.toml": "9959bf6c2c75312500451bce88e7e3c2e14b721a4efe372f59010537e5ebaa0e"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "CrossExamDebateCollapse.Sanity.backtracking_monotone_directed_recovery_nonvacuous",
-      "CrossExamDebateCollapse.Sanity.btTrans_root_d1_self_zero",
-      "CrossExamDebateCollapse.Sanity.leaky_isolation_lower_bound_nonvacuous",
-      "CrossExamDebateCollapse.Sanity.btLocalCatch_root_d1",
-      "CrossExamDebateCollapse.Sanity.not_isFiniteDist_neg",
-      "CrossExamDebateCollapse.Sanity.minimaxBSThresh_d2_eq_quarter",
-      "CrossExamDebateCollapse.Sanity.cDir_ne_cNeq_one_zero",
-      "CrossExamDebateCollapse.Sanity.treeNode_root_d2_endpoints",
-      "CrossExamDebateCollapse.Sanity.evalBS_d1_half",
-      "CrossExamDebateCollapse.Sanity.minimaxBS_d2_dir_eq_third",
-      "CrossExamDebateCollapse.Sanity.leakyEdgeCatch_sample_ne_zero",
-      "CrossExamDebateCollapse.Sanity.loglog_schedule_achieves_const_nonvacuous",
-      "CrossExamDebateCollapse.Sanity.treeNode_decEq_children_not_true",
-      "CrossExamDebateCollapse.Sanity.treeNode_children_distinct",
-      "CrossExamDebateCollapse.Sanity.threshold_binary_search_eq_quarter_nonvacuous",
-      "CrossExamDebateCollapse.Sanity.binChainSys_step_true",
-      "CrossExamDebateCollapse.Sanity.minimaxBS_d2_dir_ne_neq",
-      "CrossExamDebateCollapse.Sanity.btDist_zero_nonroot",
-      "CrossExamDebateCollapse.Sanity.treeNode_root_d2_mid_ne_zero",
-      "CrossExamDebateCollapse.Sanity.majProb_r2_ne_identity",
-      "CrossExamDebateCollapse.Sanity.pushforward_bool_not_ne_zero",
-      "CrossExamDebateCollapse.Sanity.leakyStrategy_exists_binChain",
-      "CrossExamDebateCollapse.Sanity.btDist_zero_root",
-      "CrossExamDebateCollapse.Sanity.evalBS_radon_lower_bound_nonvacuous",
-      "CrossExamDebateCollapse.Sanity.evalBSThresh_d2_ne_quarter",
-      "CrossExamDebateCollapse.Sanity.btStepQueries_internal_pass",
-      "CrossExamDebateCollapse.Sanity.btExpectedCatch_d1_ge",
-      "CrossExamDebateCollapse.Sanity.binChainSys_false_ne_true",
-      "CrossExamDebateCollapse.Sanity.treeNode_root_parent_eq",
-      "CrossExamDebateCollapse.Sanity.leaky_isolation_tightness_nonvacuous",
-      "CrossExamDebateCollapse.Sanity.btStepQueries_internal_fail_ne_15",
-      "CrossExamDebateCollapse.Sanity.rightSpine_upper_bound_nonvacuous",
-      "CrossExamDebateCollapse.Sanity.arbitrary_schedule_query_lower_bound_nonvacuous",
-      "CrossExamDebateCollapse.Sanity.leakyEdgeCatch_sample_zero",
-      "CrossExamDebateCollapse.Sanity.majProb_r1_half",
-      "CrossExamDebateCollapse.Sanity.cNeq_one_zero_ne_zero",
-      "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left_ne_zero",
-      "CrossExamDebateCollapse.Sanity.cDir_one_zero_eq_zero",
-      "CrossExamDebateCollapse.Sanity.evalBSSched_ne_zero",
-      "CrossExamDebateCollapse.Sanity.majProb_r2_three_eighths",
-      "CrossExamDebateCollapse.Sanity.pushforward_bool_not",
-      "CrossExamDebateCollapse.Sanity.treeNode_leftChild_parent_ne_self",
-      "CrossExamDebateCollapse.Sanity.backtracking_query_budget_nonvacuous",
-      "CrossExamDebateCollapse.Sanity.evalBSThresh_d2_quarter_delta",
-      "CrossExamDebateCollapse.Sanity.cNeq_zero_one",
-      "CrossExamDebateCollapse.Sanity.not_leakyStrategy_zero_states",
-      "CrossExamDebateCollapse.Sanity.treeNode_root_d2_hi_ne_zero",
-      "CrossExamDebateCollapse.Sanity.btExpectedCatch_d1_ne_zero",
-      "CrossExamDebateCollapse.Sanity.majProb_le_choose_mul_pow_nonvacuous",
-      "CrossExamDebateCollapse.Sanity.treeNode_rightChild_root_d2_lo",
-      "CrossExamDebateCollapse.Sanity.minimaxBSThresh_d2_ne_k1",
-      "CrossExamDebateCollapse.Sanity.btTrans_root_d1_left",
-      "CrossExamDebateCollapse.Sanity.cDir_zero_one",
-      "CrossExamDebateCollapse.Sanity.not_isProverVec_bad_endpoint",
-      "CrossExamDebateCollapse.Sanity.isFiniteDist_uniform_two",
-      "CrossExamDebateCollapse.Sanity.evalBS_d2_paradox_ne_half",
-      "CrossExamDebateCollapse.Sanity.majProb_r3_quarter",
-      "CrossExamDebateCollapse.Sanity.btDist_zero_root_ne_zero",
-      "CrossExamDebateCollapse.Sanity.backtracking_universal_disagreement_recovery_nonvacuous",
-      "CrossExamDebateCollapse.Sanity.btLocalCatch_root_d1_ne_zero",
-      "CrossExamDebateCollapse.Sanity.evalBSSched_const_eq_evalBS",
-      "CrossExamDebateCollapse.Sanity.treeNode_decEq_root_self",
-      "CrossExamDebateCollapse.Sanity.isProverVec_d1_valid",
-      "CrossExamDebateCollapse.Sanity.not_isProverVec_out_of_range",
-      "CrossExamDebateCollapse.Sanity.treeNode_root_d2_lo_ne_one"
-    ],
-    "nonvacuous_witnesses": 11,
-    "positive_tests": 28,
-    "negative_tests": 26,
-    "errors": []
-  },
-  "axioms_out": "CrossExamDebateCollapse/axioms.out"
+  }
 }

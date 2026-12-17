@@ -10,8 +10,10 @@ public import CrossExamDebateCollapse
 /-!
 # Axiom Verification (`CrossExamDebateCollapse.Verify`)
 
-Audits every public theorem and lemma in the import closure of `CrossExamDebateCollapse`
-(including all 15 theorems compared in `comparator.json`) via `#print axioms`.
+Audits the 149 explicitly listed project-local public theorems and lemmas of
+`CrossExamDebateCollapse` (15 compared theorems in `comparator.json` plus 134 supporting
+proof-library declarations; imported Mathlib theorems and `Sanity.lean` checks lie outside
+this enumeration) via `#print axioms`.
 -/
 
 #print axioms CrossExamDebateCollapse.TreeNode.eq_root_of_depth_zero

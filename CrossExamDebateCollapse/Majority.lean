@@ -23,7 +23,7 @@ Pure-algebraic properties of the odd-sample majority probability `majProb r q = 
 - Exact step-difference identity `majProb (r + 1) q - majProb r q = C_r * q^r * (1 - q)^r * (2q - 1)`;
 - Theorem 2.1(1) algebraic tail bound `majProb r q ≤ C_r * q^r` and `1 - majProb r q ≤ C_r * (1 - q)^r`;
 - Lower bounds `q^(2r-1) ≤ majProb r q` and `C_r * (1/2)^(r-1) * q^r ≤ majProb r q` on `[0, 1/2]`;
-- Finite-sum variance identity and Chebyshev tail bound `majProb r q ≤ 1 / (4 * (2r-1) * δ^2)`.
+- Finite-sum variance identity and Chebyshev tail bound `majProb r q ≤ 1 / (4 * (2r-1) * δ^2)` for `r ≥ 1`, `δ > 0`, and `0 ≤ q ≤ 1/2 - δ`.
 -/
 
 @[expose] public section

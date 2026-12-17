@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/cross-exam-debate-collapse"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion write-up and archive. Covers all 15 of 15 compared mathematical statements (13 main results + 2 supporting statements) in pure-kernel Lean 4 (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion write-up and archive. Covers all 15 of 15 compared mathematical statements (grouped as 13 main results + 2 supporting statements in the companion write-up; tracked with is_main: true on all 15 compared declarations as a coverage flag in CrossExamDebateCollapse/fidelity.json) in pure-kernel Lean 4 (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "AI safety via debate"
     authors:
       - "Geoffrey Irving"
@@ -148,7 +148,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Pure-kernel Lean 4 formalization (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Covers all 15 of 15 compared statements (13 main results + 2 supporting statements) of the companion write-up."
+  scope: "Pure-kernel Lean 4 formalization (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Covers all 15 of 15 compared statements (grouped as 13 main results + 2 supporting statements — majProb_le_choose_mul_pow and backtracking_query_budget — in the companion write-up, while CrossExamDebateCollapse/fidelity.json marks is_main: true on all 15 compared declarations as a coverage flag)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -158,14 +158,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems operated by the author"
-      tool_setup: "The human author handled problem selection, workflow operation, and release curation; AI systems drafted proofs and Lean 4 code (specific AI model identities and versions are unrecorded in this manifest where models is empty); mechanical checking was performed by the Lean 4 v4.35.0 kernel via lake build, CrossExamDebateCollapse/Verify.lean, and comparator."
+      tool_setup: "The human author handled problem selection, workflow operation, and release curation; AI systems drafted proofs and Lean 4 code (specific AI model identities and versions are unrecorded in this manifest where models is empty); mechanical checking was performed by the Lean 4 v4.35.0 kernel via lake build, CrossExamDebateCollapse/Verify.lean, and local kernel specification comparison against comparator.json (independent Palomar Comparator verification runs after submission)."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Goal-directed mathematical discovery and pure-kernel Lean 4 formalization."
   spend_usd: "not tracked"
-  notes: "The human author performed problem selection, workflow operation, and release curation; AI systems generated and revised the formalization (specific AI model identities and versions are unrecorded where models: []). Mechanical verification used the Lean 4 v4.35.0 kernel (lake build, CrossExamDebateCollapse/Verify.lean, and comparator). No human mathematician has yet refereed the proof."
+  notes: "The human author performed problem selection, workflow operation, and release curation; AI systems generated and revised the formalization (specific AI model identities and versions are unrecorded where models: []). Mechanical verification used the Lean 4 v4.35.0 kernel (lake build, CrossExamDebateCollapse/Verify.lean, and local kernel specification comparison against comparator.json; independent Palomar Comparator verification runs after submission). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -174,7 +174,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI review systems operated by the author"
-  notes: "In addition to mechanical kernel checking via lake build, CrossExamDebateCollapse/Verify.lean (149 explicitly listed proof-library declarations, zero sorry outside Challenge.lean, zero native_decide, standard axioms only), and comparator, a recorded automated statement-fidelity assessment in CrossExamDebateCollapse/fidelity.json examined all 27 explicit core definitions and structures plus the derived equality procedure instDecidableEqTreeNode.decEq (28 audited domain entries total), all 15 compared theorem statements in Challenge.lean, all 11 hypothesis-satisfiability witnesses plus 54 definition controls in CrossExamDebateCollapse/Sanity.lean, and all 37 merged static/kernel footgun flags by mapping and comparing each formal declaration against the informal mathematical statements of the companion write-up (15 of 15 exact, 0 blocking findings). No human mathematician has yet refereed the proof."
+  notes: "In addition to mechanical kernel checking via lake build, CrossExamDebateCollapse/Verify.lean (149 explicitly listed project-local proof-library declarations, zero sorry outside Challenge.lean, zero native_decide, standard axioms only), and local kernel specification comparison against comparator.json (independent Palomar Comparator verification runs after submission), a recorded automated statement-fidelity assessment in CrossExamDebateCollapse/fidelity.json examined all 27 explicit core definitions and structures plus the derived equality procedure instDecidableEqTreeNode.decEq (28 audited domain entries total), all 15 compared theorem statements in Challenge.lean (all 15 carry is_main: true in CrossExamDebateCollapse/fidelity.json as a coverage flag, grouped as 13 main results + 2 supporting statements in the companion write-up), all 11 hypothesis-satisfiability witnesses plus 54 definition controls in CrossExamDebateCollapse/Sanity.lean, and all 37 static/kernel specification checks by mapping and comparing each formal declaration against the informal mathematical statements of the companion write-up (15 of 15 exact). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CrossExamDebateCollapse"
@@ -194,7 +194,7 @@ alignment:
     - name: "threshold_binary_search_eq_quarter"
       informal: "Theorem 2.2(1) (Threshold limit 1/4): for all d >= 2, exact-threshold binary search has infimal directed catch 1/4 for every bounded node-dependent tie rule, and minimaxBS cDir r d 0 1 -> 1/4 as r -> infinity."
     - name: "d2_uniform_nonmonotonicity_paradox"
-      informal: "Theorem 2.2(2) (Uniform d = 2 non-monotonicity paradox): at d = 2, minimaxBS cDir 1 2 0 1 = 1/3, and for each fixed r >= 2 we have 1/4 < minimaxBS cDir r 2 0 1 (the margin depends on r, so no positive gap is uniform in r), while the single witness (0, 3/8, 1/2, 5/8, 1) certifies the upper bound minimaxBS cDir r 2 0 1 <= evalBS cDir r 2 0 p <= 1361/4096 < 1/3."
+      informal: "Theorem 2.2(2) (Failure of monotone improvement at depth d = 2): at d = 2, minimaxBS cDir 1 2 0 1 = 1/3, and for every larger odd sample count r >= 2 the minimax value lies strictly below 1/3 and strictly above 1/4: the single witness (0, 3/8, 1/2, 5/8, 1) certifies the uniform upper bound minimaxBS cDir r 2 0 1 <= evalBS cDir r 2 0 p <= 1361/4096 < 1/3, while the strict lower bound 1/4 < minimaxBS cDir r 2 0 1 is proved separately over all admissible vectors at each fixed r (with an r-dependent margin)."
     - name: "d4_depth_reversal_witness"
       informal: "Theorem 2.2(3) (Depth reversal at d = 4): explicit 17-entry rational witness certifies evalBS cDir 1 4 0 p = 32657/131072 and minimaxBS cDir 1 4 0 1 <= 32657/131072 < 1/4."
     - name: "leaky_isolation_lower_bound"
@@ -208,4 +208,4 @@ alignment:
     - name: "backtracking_monotone_directed_recovery"
       informal: "Theorem 2.4(3a) (Monotone directed recovery): for every d >= 1 and monotone prover vector p with p 0 = 0 and p (2^d) = 1, btExpectedCatch cDir d p >= 1/112."
     - name: "backtracking_nonmonotone_directed_counterexample"
-      informal: "Theorem 2.4(3b) (Non-monotone directed counterexample): for every d >= 3, explicit non-monotone prover vector with midpoint 1/2 has root directed catch 0 and global directed catch <= (5d - 1)/(2(d - 2)^2) -> 0."
+      informal: "Theorem 2.4(3b) (Non-monotone directed counterexample): existentially certifies a family f of non-monotone prover vectors (witnessed in the Solution proof by btCounterexVec in CrossExamDebateCollapse/Backtracking.lean) such that for every d >= 3, midpoint 1/2 gives root directed catch 0 and global directed catch <= (5d - 1)/(2(d - 2)^2) -> 0."

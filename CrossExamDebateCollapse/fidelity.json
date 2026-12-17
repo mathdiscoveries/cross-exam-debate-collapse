@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "target": "CrossExamDebateCollapse",
-  "sources_sha256": "4f08b8972fbfdfbb646902e542006b27e5b63bda050dd3714b8cee4c92957f13",
+  "sources_sha256": "d63af22b28c1909f999c20bf809dbbd9a7d8ec1f00209155d4acf9fe4a8ac5cc",
   "external_hypotheses": [],
   "open_problems": [],
   "verdict": "PASS",
@@ -1050,5 +1050,6 @@
       ],
       "justification": "The infimum and limit are real, fixing both quarters as 1/4 with nonzero divisor. The limit is along natural sample indices."
     }
-  ]
+  ],
+  "shipped_source_files": 10
 }

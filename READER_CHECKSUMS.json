@@ -3,34 +3,471 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
     {
-      "path": "CITATION.cff",
-      "source_sha256": "37eddc516f622b25ea4158c09ea777553667e1ff4d6761a2a0e0d55f292437c8",
-      "source_lines": 12,
-      "reader_sha256": "dc1c6c460b0e63e6fc6729c025be9df567eed93b8c6373eab67cb7dc0f27bb33",
-      "reader_lines": 11,
-      "summary": "standalone reader metadata export"
+      "path": "Challenge.lean",
+      "source_sha256": "3367628e18154af7e9ef53fa9bd99f8eaf6fb8ab5b89a065744a2e911bdb4ee2",
+      "source_lines": 467,
+      "reader_sha256": "3367628e18154af7e9ef53fa9bd99f8eaf6fb8ab5b89a065744a2e911bdb4ee2",
+      "reader_lines": 467,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d5eb0f19e19f6daac590c9ac5322e8f854dc9da4bd066b3098842b4ad9b12cc0",
+      "dossier_code_sha256": "4fa692b6f98141cb2549f15d0bce8a5911df279b2bf0f24131813fee27bf95f7",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "mod_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CrossExamDebateCollapse/Backtracking.lean",
+      "source_sha256": "ddbec8bbe7c8f5cbfd1618383a0f549bf3eca5751fe0f9b777939e39650f3edd",
+      "source_lines": 1332,
+      "reader_sha256": "ddbec8bbe7c8f5cbfd1618383a0f549bf3eca5751fe0f9b777939e39650f3edd",
+      "reader_lines": 1332,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8c7947e13be5ee837921051c5f8ef1c877dcf6c33ddb5b237341e8c3110064ee",
+      "dossier_code_sha256": "b74d59fe67a133daf68708a85bdc749ec2a9be6029e9273e40668b1c654576b6",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          108,
+          false,
+          "mod_doc"
+        ],
+        [
+          202,
+          false,
+          "mod_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          472,
+          false,
+          "decl_doc"
+        ],
+        [
+          654,
+          false,
+          "mod_doc"
+        ],
+        [
+          654,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          695,
+          false,
+          "decl_doc"
+        ],
+        [
+          724,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ],
+        [
+          731,
+          false,
+          "decl_doc"
+        ],
+        [
+          1019,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CrossExamDebateCollapse/Majority.lean",
+      "source_sha256": "f37a805981d54380bfd08374fa87aaa61915e48da4305ebe9df50c5e8b6d27a7",
+      "source_lines": 639,
+      "reader_sha256": "f37a805981d54380bfd08374fa87aaa61915e48da4305ebe9df50c5e8b6d27a7",
+      "reader_lines": 639,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b147deed8ed85417fbb454145c4113530f032664bff86e5e703aa37d99c8b2aa",
+      "dossier_code_sha256": "37686fdcc76a6b73b06f6f7789359926c89c6b7cccb226672254e60c8464888d",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          398,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CrossExamDebateCollapse/NonMonotonicity.lean",
+      "source_sha256": "b404856fa4a5f2d56bf45af4a75fa1e6831469bf016b21b35c41880758292b27",
+      "source_lines": 604,
+      "reader_sha256": "b404856fa4a5f2d56bf45af4a75fa1e6831469bf016b21b35c41880758292b27",
+      "reader_lines": 604,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1b1199c6dc821208b6f02d3665cea4c5593db4e6fb49e39a0c644716061b8efe",
+      "dossier_code_sha256": "8e822fd15201a062696bd5823e37488cfb35fc6f7a9671e05b715b069182969e",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          408,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CrossExamDebateCollapse/Verify.lean",
+      "source_sha256": "c59266f7e089af6b8f1e92b63994739b3f7377ad4c43743ac6a30fb157c6fb27",
+      "source_lines": 167,
+      "reader_sha256": "c59266f7e089af6b8f1e92b63994739b3f7377ad4c43743ac6a30fb157c6fb27",
+      "reader_lines": 167,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "04f7391d0eae85674c2b188810b14b5783fce634a02a3260d23f7bdfee4f9d0d",
+      "dossier_code_sha256": "341f74ed8d06ffe11f044243ab4365d9d2332b9a4e415503a76cef541315da1a",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
     },
     {
       "path": "CrossExamDebateCollapse/fidelity.json",
       "source_sha256": "660b2e2c137b003ffc762daa03d126623e7b6cb7b015c11f28a72c29b77dab81",
       "source_lines": 1127,
-      "reader_sha256": "dfa69cdaa95401ff142c9622026e71eaa883cacbc4c5b12cf30a3e10708cca02",
-      "reader_lines": 1054,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "6de40748741541f234d1c0d2a4cf171d1bff9357409dc2c432c972d48c56da37",
+      "reader_lines": 1055,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "CrossExamDebateCollapse/receipt.json",
-      "source_sha256": "64c43ec043b1d88f433c59181ca5519d95a3c1d6ee5e30efd43fbc5ca62c9329",
-      "source_lines": 3437,
-      "reader_sha256": "3725d1bf9e30e0817e8edaeafa291811e393e10ae92c0f44b7c0f3b1b7e5ea8f",
-      "reader_lines": 3044,
+      "source_sha256": "f18429125f3bac71739b54dfd92b6343752e3d3713549496c030846993eb2dd1",
+      "source_lines": 3454,
+      "reader_sha256": "bec45336816620127f5b7114d0623694ddbd227b364b975cd340fe9cd3475b02",
+      "reader_lines": 3045,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "573e9898ab6ebb1bf624657e229d8de655cf1071a61c4ce70d48b8dc86e31dc0",
+      "source_sha256": "adcdc5be49c6744637402cf386cee9e18009093f2c0dd402af53a98606ca7e15",
       "source_lines": 62,
-      "reader_sha256": "7da9dfa18574721d6bf46d975d03829e05ae8d400288c36bbd44ac19345fb9cb",
+      "reader_sha256": "b7754070b9298ad03388896f4d9bc6765d4b40ec3df7d9e71425cf1a991d547f",
       "reader_lines": 64,
       "summary": "reader checksum note added"
     }
