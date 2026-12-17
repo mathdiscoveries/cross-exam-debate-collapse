@@ -18,12 +18,12 @@ sources:
   - title: "Exact Collapse, Non-Monotonicity, Leaky Isolation, and Backtracking Recovery in Cross-Examination Debate"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/cross-exam-debate-collapse"
+    id: "https://doi.org/10.5281/zenodo.25327504"
     type: paper
-    location: "https://mathdiscoveries.org/results/cross-exam-debate-collapse"
+    location: "https://doi.org/10.5281/zenodo.25327504"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion write-up and archive. Covers all 15 of 15 compared mathematical statements (grouped as 13 main results + 2 supporting statements in the companion write-up; tracked with is_main: true on all 15 compared declarations as a coverage flag in CrossExamDebateCollapse/fidelity.json) in pure-kernel Lean 4 (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion write-up and archive. Covers all 15 of 15 compared mathematical statements (grouped as 13 main results + 2 supporting statements in the companion write-up; tracked with is_main: true on all 15 compared declarations as a coverage flag in CrossExamDebateCollapse/fidelity.json) in pure-kernel Lean 4 (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/cross-exam-debate-collapse."
   - title: "AI safety via debate"
     authors:
       - "Geoffrey Irving"
