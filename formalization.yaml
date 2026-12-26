@@ -144,6 +144,60 @@ sources:
     location: "https://doi.org/10.4230/LIPIcs.STACS.2025.29"
     relationship: background
     note: "LIPIcs STACS 2025, Article 29 (zbMATH/LIPIcs record read; full PDF unread). Optimal noisy binary searching in sorted arrays and graphs."
+  - title: "The Geometry of Generalized Binary Search"
+    authors:
+      - "Robert D. Nowak"
+    id: "arXiv:0910.4397"
+    type: paper
+    location: "https://arxiv.org/abs/0910.4397"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "When Honesty is Not Enough in AI Debate"
+    authors:
+      - "Rayne Holland"
+      - "Liming Zhu"
+      - "Jason Xue"
+    id: "arXiv:2609.29189"
+    type: paper
+    location: "https://arxiv.org/abs/2609.29189"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "How to Have a Sensitive Debate: An Instance-Optimal Protocol for AI Debate"
+    authors:
+      - "Jiawei Li"
+      - "Zhiyang Xun"
+      - "Lijie Chen"
+      - "Jonah Brown-Cohen"
+    id: "arXiv:2610.02557"
+    type: paper
+    location: "https://arxiv.org/abs/2610.02557"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Efficient Scalable Oversight via Rewinding"
+    authors:
+      - "Ziyi Guan"
+      - "Yael Tauman Kalai"
+      - "Ron Rothblum"
+      - "Zoe Xi"
+    id: "arXiv:2610.40535"
+    type: paper
+    location: "https://arxiv.org/abs/2610.40535"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Quantum Search in an Ordered List via Adaptive Learning"
+    authors:
+      - "M. Ben-Or"
+      - "Avinatan Hassidim"
+    id: "arXiv:quant-ph/0703231"
+    type: paper
+    location: "https://arxiv.org/abs/quant-ph/0703231"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
