@@ -21,9 +21,12 @@ import Mathlib.Tactic.Ring
 Proves:
 - Theorem 2.1(4) (`rightSpine_upper_bound`): explicit right-spine prover vector achieving
   `evalBS cDir ≤ evalBS cNeq ≤ (2^r + (d - 1) * r * α_r)^(-1/r) ≤ (1 / 2) * (1 + (d - 1) / (8r))^(-1/r)`;
-- Theorem 2.1(5a) (`arbitrary_schedule_query_lower_bound`): schedule-independent constant-spine
-  prover forcing `Q ≥ (d / (2 * log (2 / c))) * (log ⌊d / 2⌋ - log (log (1 / c)))` for any
-  fixed or randomized mixture of depth-indexed odd sample schedules of budget `≤ Q`;
+- Theorem 2.1(5a) (`arbitrary_schedule_query_lower_bound`): for `d ≥ 2`, `c ∈ (0, 1/2]` and
+  `Q > 0`, every finite randomized mixture of depth-indexed odd sample schedules
+  (`rSched i j ≥ 1` for all `j < d`), each of total budget at most `Q`, that guarantees expected
+  disagreement catch at least `c` against every valid prover vector with endpoints `(0, 1)`
+  satisfies `Q ≥ (d / (2 * log (2 / c))) * (log ⌊d / 2⌋ - log (log (1 / c)))`. The proof uses one
+  constant-spine prover vector that does not depend on the schedule;
 - Theorem 2.1(5b) (`loglog_schedule_achieves_const`): constant `r = max 1 (Nat.clog 2 d)`
   achieves worst-case directed and disagreement catch probability at least `1 / 32`.
 -/

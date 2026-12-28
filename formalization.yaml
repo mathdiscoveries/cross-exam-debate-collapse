@@ -124,7 +124,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1145/3564246.3585131"
     relationship: background
-    note: "Proceedings of STOC 2023 (zbMATH/STOC record read; paywalled proceedings PDF unread). Sharp constants for noisy binary search and noisy sorting on ordered inputs."
+    note: "Proceedings of STOC 2023, also arXiv:2302.12440 (zbMATH/STOC record read; paywalled proceedings PDF unread). Sharp constants for noisy binary search and noisy sorting on ordered inputs."
   - title: "Sharp noisy binary search with monotonic probabilities"
     authors:
       - "Lucas Gretta"
@@ -190,7 +190,7 @@ sources:
     note: "Background prior-work reference surfaced in litsearch."
   - title: "Quantum Search in an Ordered List via Adaptive Learning"
     authors:
-      - "M. Ben-Or"
+      - "Michael Ben-Or"
       - "Avinatan Hassidim"
     id: "arXiv:quant-ph/0703231"
     type: paper
@@ -212,14 +212,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems operated by the author"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Goal-directed mathematical discovery and pure-kernel Lean 4 formalization."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -246,7 +246,7 @@ alignment:
     - name: "loglog_schedule_achieves_const"
       informal: "Theorem 2.1(5b) (Matching-order O(log N log log N) upper bound): uniform r = max(1, Nat.clog 2 d) guarantees directed and disagreement catch >= 1/32 for every d >= 1."
     - name: "threshold_binary_search_eq_quarter"
-      informal: "Theorem 2.2(1) (Threshold limit 1/4): for all d >= 2, exact-threshold binary search has infimal directed catch 1/4 for every bounded node-dependent tie rule, and minimaxBS cDir r d 0 1 -> 1/4 as r -> infinity."
+      informal: "Theorem 2.2(1) (Threshold limit 1/4): for all d >= 2, exact-threshold binary search has infimal directed catch 1/4 for every [0, 1]-valued node-dependent tie rule, and minimaxBS cDir r d 0 1 -> 1/4 as r -> infinity."
     - name: "d2_uniform_nonmonotonicity_paradox"
       informal: "Theorem 2.2(2) (Failure of monotone improvement at depth d = 2): at d = 2, minimaxBS cDir 1 2 0 1 = 1/3, and for every larger odd sample count r >= 2 the minimax value lies strictly below 1/3 and strictly above 1/4: the single witness (0, 3/8, 1/2, 5/8, 1) certifies the uniform upper bound minimaxBS cDir r 2 0 1 <= evalBS cDir r 2 0 p <= 1361/4096 < 1/3, while the strict lower bound 1/4 < minimaxBS cDir r 2 0 1 is proved separately over all admissible vectors at each fixed r (with an r-dependent margin)."
     - name: "d4_depth_reversal_witness"

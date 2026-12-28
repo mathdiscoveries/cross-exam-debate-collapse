@@ -4,12 +4,12 @@
   "files": [
     {
       "path": "Challenge.lean",
-      "source_sha256": "3367628e18154af7e9ef53fa9bd99f8eaf6fb8ab5b89a065744a2e911bdb4ee2",
-      "source_lines": 467,
-      "reader_sha256": "3367628e18154af7e9ef53fa9bd99f8eaf6fb8ab5b89a065744a2e911bdb4ee2",
-      "reader_lines": 467,
+      "source_sha256": "96617d08c9216c1ec4d3baa85631731a2eb3d81964654bbccc06c0a800839f71",
+      "source_lines": 475,
+      "reader_sha256": "96617d08c9216c1ec4d3baa85631731a2eb3d81964654bbccc06c0a800839f71",
+      "reader_lines": 475,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "d5eb0f19e19f6daac590c9ac5322e8f854dc9da4bd066b3098842b4ad9b12cc0",
+      "dossier_sha256": "3367628e18154af7e9ef53fa9bd99f8eaf6fb8ab5b89a065744a2e911bdb4ee2",
       "dossier_code_sha256": "4fa692b6f98141cb2549f15d0bce8a5911df279b2bf0f24131813fee27bf95f7",
       "dossier_doc_slots": [
         [
@@ -232,16 +232,20 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "3367628e18154af7e9ef53fa9bd99f8eaf6fb8ab5b89a065744a2e911bdb4ee2",
+        "d5eb0f19e19f6daac590c9ac5322e8f854dc9da4bd066b3098842b4ad9b12cc0"
       ]
     },
     {
       "path": "CrossExamDebateCollapse/Backtracking.lean",
-      "source_sha256": "ddbec8bbe7c8f5cbfd1618383a0f549bf3eca5751fe0f9b777939e39650f3edd",
-      "source_lines": 1332,
-      "reader_sha256": "ddbec8bbe7c8f5cbfd1618383a0f549bf3eca5751fe0f9b777939e39650f3edd",
-      "reader_lines": 1332,
+      "source_sha256": "3bc7f9cd093662860b3fceca9509c659f8a6177f324225ecf2eadf2634861de6",
+      "source_lines": 1334,
+      "reader_sha256": "3bc7f9cd093662860b3fceca9509c659f8a6177f324225ecf2eadf2634861de6",
+      "reader_lines": 1334,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "8c7947e13be5ee837921051c5f8ef1c877dcf6c33ddb5b237341e8c3110064ee",
+      "dossier_sha256": "ddbec8bbe7c8f5cbfd1618383a0f549bf3eca5751fe0f9b777939e39650f3edd",
       "dossier_code_sha256": "b74d59fe67a133daf68708a85bdc749ec2a9be6029e9273e40668b1c654576b6",
       "dossier_doc_slots": [
         [
@@ -339,6 +343,162 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "ddbec8bbe7c8f5cbfd1618383a0f549bf3eca5751fe0f9b777939e39650f3edd",
+        "8c7947e13be5ee837921051c5f8ef1c877dcf6c33ddb5b237341e8c3110064ee"
+      ]
+    },
+    {
+      "path": "CrossExamDebateCollapse/Defs.lean",
+      "source_sha256": "5b90b8163c6339d109eb86d09de9083811937a5c6c3d282dbf8a07f38780b5e8",
+      "source_lines": 262,
+      "reader_sha256": "5b90b8163c6339d109eb86d09de9083811937a5c6c3d282dbf8a07f38780b5e8",
+      "reader_lines": 262,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "22567f9595198d68b2e76ab120979b71eaef1ec5f3efdbd2e451952f7f866721",
+      "dossier_code_sha256": "e6c19ddc4f7c7938290d68a49b7ed8b4b6ac2a62737b6a110a26448adeb78bfa",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ]
       ]
     },
     {
@@ -380,12 +540,12 @@
     },
     {
       "path": "CrossExamDebateCollapse/NonMonotonicity.lean",
-      "source_sha256": "b404856fa4a5f2d56bf45af4a75fa1e6831469bf016b21b35c41880758292b27",
-      "source_lines": 604,
-      "reader_sha256": "b404856fa4a5f2d56bf45af4a75fa1e6831469bf016b21b35c41880758292b27",
-      "reader_lines": 604,
+      "source_sha256": "783ff9540cf084d5cc19e59b993eb3d82c957655bceb4ad441ed31f0459dc072",
+      "source_lines": 606,
+      "reader_sha256": "783ff9540cf084d5cc19e59b993eb3d82c957655bceb4ad441ed31f0459dc072",
+      "reader_lines": 606,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "1b1199c6dc821208b6f02d3665cea4c5593db4e6fb49e39a0c644716061b8efe",
+      "dossier_sha256": "b404856fa4a5f2d56bf45af4a75fa1e6831469bf016b21b35c41880758292b27",
       "dossier_code_sha256": "8e822fd15201a062696bd5823e37488cfb35fc6f7a9671e05b715b069182969e",
       "dossier_doc_slots": [
         [
@@ -428,6 +588,57 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "b404856fa4a5f2d56bf45af4a75fa1e6831469bf016b21b35c41880758292b27",
+        "1b1199c6dc821208b6f02d3665cea4c5593db4e6fb49e39a0c644716061b8efe"
+      ]
+    },
+    {
+      "path": "CrossExamDebateCollapse/RightSpine.lean",
+      "source_sha256": "c19ef9aa403294a740bd9ded58e6dee137f6b456a215a63e769648d23ef77584",
+      "source_lines": 853,
+      "reader_sha256": "c19ef9aa403294a740bd9ded58e6dee137f6b456a215a63e769648d23ef77584",
+      "reader_lines": 853,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e12c5011ed5a7fe9e88db63e788a6f90a7749051d598b34e040623bcef8b496f",
+      "dossier_code_sha256": "c7350c65d5392487c0f62399b1b6806bc1cb31a3237bb8e097bbc814b3f22288",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          701,
+          false,
+          "decl_doc"
+        ],
+        [
+          764,
+          false,
+          "decl_doc"
+        ]
       ]
     },
     {
@@ -449,33 +660,33 @@
     },
     {
       "path": "CrossExamDebateCollapse/fidelity.json",
-      "source_sha256": "660b2e2c137b003ffc762daa03d126623e7b6cb7b015c11f28a72c29b77dab81",
-      "source_lines": 1127,
-      "reader_sha256": "6de40748741541f234d1c0d2a4cf171d1bff9357409dc2c432c972d48c56da37",
-      "reader_lines": 1055,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "source_sha256": "62b027bdbddbe836b59f5f653fc7b646f9c41a0ef36ceac8aee77fabbb2d1df5",
+      "source_lines": 727,
+      "reader_sha256": "deb99b444c619374464f972ea5de6a772ce7346bbb6227f358b300fd8afb7ce5",
+      "reader_lines": 706,
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "CrossExamDebateCollapse/receipt.json",
-      "source_sha256": "f18429125f3bac71739b54dfd92b6343752e3d3713549496c030846993eb2dd1",
-      "source_lines": 3454,
-      "reader_sha256": "bec45336816620127f5b7114d0623694ddbd227b364b975cd340fe9cd3475b02",
-      "reader_lines": 3045,
+      "source_sha256": "ffc404f94d1dcf816efec4c10379202d19c98355dc4b19db5ac55e9890628073",
+      "source_lines": 3491,
+      "reader_sha256": "1b9f12b75a37a66908e2b6661d59dd8e6d5611b25fdc40c9a0627f1ab9dfde9e",
+      "reader_lines": 3044,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "530c7a164c400230224ac4ccdd6a19731d05a81737409a62b7285f2e2cf1f968",
+      "source_sha256": "efe03be7d82fc6c074227160119cf3a21a64ce9c3e22284e5e24cd1c31ab764f",
       "source_lines": 66,
-      "reader_sha256": "4eca9d4b717fefe58eb551840f7ac41f2d2b05431475b2008871601f849d0efb",
+      "reader_sha256": "8f4a616264d2e21173453c5ef2a9f1d86b5d81c6af1195a8d9bbb6ec3a41d32d",
       "reader_lines": 68,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "300f54b05967670de3d9b064f1e8471cbf80b62c7653d66f5bbf20af05338776",
+      "source_sha256": "838aad23bf20ede0d8988a9f2d531c63a7cd2d266a0cba43e50b913e7e35f1dc",
       "source_lines": 265,
-      "reader_sha256": "0f2263b75acbdc243613b2e3465033e67c5ff3d1568b3c932472987631265077",
+      "reader_sha256": "7de75fd01eb2a147c8f17e3262e3b2b9d39a3f38851f28bf854de705c803ca53",
       "reader_lines": 265,
       "summary": "standalone reader metadata export"
     }

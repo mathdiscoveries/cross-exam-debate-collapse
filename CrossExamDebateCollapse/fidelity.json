@@ -1,1055 +1,706 @@
 {
   "schema_version": 2,
-  "target": "CrossExamDebateCollapse",
-  "sources_sha256": "d63af22b28c1909f999c20bf809dbbd9a7d8ec1f00209155d4acf9fe4a8ac5cc",
-  "external_hypotheses": [],
-  "open_problems": [],
-  "verdict": "PASS",
-  "blocking_reds": 0,
   "discipline": "tcs",
+  "sources_sha256": "eccc6d7ec18315fb857029910ed200204976f8201fff61a21f6ad63522e369c9",
   "scope": {
     "axiom_reports": 149,
-    "specification_definitions": 0,
+    "specification_definitions": 69,
     "compared_theorems": 15,
     "supporting": 134,
-    "note": "Axiom report counts exclude definitions. Separately audited 28 non-instance declarations and inspected four instances. The supplied sources_sha256 is a context binding. The raw report SHA-256 is 8b816fa1c31d5800991c5b4e4539c41ffab0af2b10180946abc7e7d9d77da78b."
+    "note": "Verify.lean explicitly queries 149 names with #print axioms, comprising 15 compared theorems and 134 supporting proof declarations. The comparator checks 69 specification definitions separately. The 96 entries on the trusted definition surface and the 65 Sanity checks are separate inventories. Helpers without a standalone query have no individual axiom report here. C1 and C12 count as supporting claims within the 15 compared theorems."
   },
-  "domain_model_checks": [
-    {
-      "decl": "CrossExamDebateCollapse.IsFiniteDist",
-      "discipline": "tcs",
-      "canonical_reference": "S. Ross, A First Course in Probability, 10th ed., chapters 2 to 4 (finite laws, conditioning, independence and binomial variables).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "All finite probability laws, including point masses and zeros. Unit sum and nonnegativity imply each weight is at most one."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.IsProverVec",
-      "discipline": "tcs",
-      "canonical_reference": "S. Ross, A First Course in Probability, 10th ed., chapters 2 to 4 (finite laws, conditioning, independence and binomial variables). J. Brown-Cohen, G. Irving and G. Piliouras, Scalable AI Safety via Doubly-Efficient Debate, arXiv:2311.14125 (debate context).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Each coordinate in the inclusive prefix is a Bernoulli parameter. Any finite vector extends by zeros. Stateless independent sampling enters the evaluation formulas."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.LeakyStrategy",
-      "discipline": "tcs",
-      "canonical_reference": "S. Ross, A First Course in Probability, 10th ed., chapters 2 to 4 (finite laws, conditioning, independence and binomial variables). J. Brown-Cohen, G. Irving and G. Piliouras, Scalable AI Safety via Doubly-Efficient Debate, arXiv:2311.14125 (debate context).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "A prior on M labels and conditional laws at every time, with the true start certain and the true end excluded per label. Null labels can copy a supported label."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.TransitionSystem",
-      "discipline": "tcs",
-      "canonical_reference": "M. Sipser, Introduction to the Theory of Computation, 3rd ed., section 1.1 (deterministic finite transitions).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "A time-indexed finite deterministic system with a consistent reference path. Time can be included in a disjoint union of states. No injectivity or common alphabet is required."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.TreeNode",
-      "discipline": "tcs",
-      "canonical_reference": "T. Cormen, C. Leiserson, R. Rivest and C. Stein, Introduction to Algorithms, 3rd ed., section 6.1 and Appendix B.5 (complete binary trees).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Pairs (h,i) with 0≤h≤d and 0≤i<2^h enumerate exactly 2^(d+1)-1 nodes. Each represents an interval, including unit leaves."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.TreeNode.hi",
-      "discipline": "tcs",
-      "canonical_reference": "T. Cormen, C. Leiserson, R. Rivest and C. Stein, Introduction to Algorithms, 3rd ed., section 6.1 and Appendix B.5 (complete binary trees).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The right endpoint (i+1)2^(d-h) may equal 2^d, the last legal coordinate."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.TreeNode.leftChild",
-      "discipline": "tcs",
-      "canonical_reference": "T. Cormen, C. Leiserson, R. Rivest and C. Stein, Introduction to Algorithms, 3rd ed., section 6.1 and Appendix B.5 (complete binary trees).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "An internal node maps to (h+1,2i), keeping the lower endpoint and ending at the midpoint."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.TreeNode.lo",
-      "discipline": "tcs",
-      "canonical_reference": "T. Cormen, C. Leiserson, R. Rivest and C. Stein, Introduction to Algorithms, 3rd ed., section 6.1 and Appendix B.5 (complete binary trees).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The left endpoint i·2^(d-h) is nonnegative and strictly below the right endpoint."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.TreeNode.mid",
-      "discipline": "tcs",
-      "canonical_reference": "T. Cormen, C. Leiserson, R. Rivest and C. Stein, Introduction to Algorithms, 3rd ed., section 6.1 and Appendix B.5 (complete binary trees).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "For h<d the odd multiple of half the width is the unique integer midpoint. Only internal nodes use it."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.TreeNode.parent",
-      "discipline": "tcs",
-      "canonical_reference": "T. Cormen, C. Leiserson, R. Rivest and C. Stein, Introduction to Algorithms, 3rd ed., section 6.1 and Appendix B.5 (complete binary trees).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Floor halving in level coordinates merges siblings. Root failure stays at the root."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.TreeNode.rightChild",
-      "discipline": "tcs",
-      "canonical_reference": "T. Cormen, C. Leiserson, R. Rivest and C. Stein, Introduction to Algorithms, 3rd ed., section 6.1 and Appendix B.5 (complete binary trees).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "An internal node maps to (h+1,2i+1), beginning at the midpoint and keeping the upper endpoint."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.TreeNode.root",
-      "discipline": "tcs",
-      "canonical_reference": "T. Cormen, C. Leiserson, R. Rivest and C. Stein, Introduction to Algorithms, 3rd ed., section 6.1 and Appendix B.5 (complete binary trees).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The unique depth-zero position is zero. Its interval is the whole search range."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.btDist",
-      "discipline": "tcs",
-      "canonical_reference": "J. R. Norris, Markov Chains, Cambridge University Press, 1997, section 1.1 (initial laws and transition matrices).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "A unit mass at the root evolves by finite row-vector multiplication. After t transitions this is the law at time t."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.btExpectedCatch",
-      "discipline": "tcs",
-      "canonical_reference": "J. R. Norris, Markov Chains, Cambridge University Press, 1997, section 1.1 (initial laws and transition matrices). S. Ross, A First Course in Probability, 10th ed., chapters 2 to 4 (finite laws, conditioning, independence and binomial variables).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Expectation over the node law followed by the independent uniform mean on 0 through 5d-1. The initial state contributes."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.btLocalCatch",
-      "discipline": "tcs",
-      "canonical_reference": "S. Ross, A First Course in Probability, 10th ed., chapters 2 to 4 (finite laws, conditioning, independence and binomial variables).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "One leaf edge or three equiprobable internal slots starting at lo, mid and hi-1. At width two the same right edge occurs twice."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.btStepQueries",
-      "discipline": "tcs",
-      "canonical_reference": "U. Feige, P. Raghavan, D. Peleg and E. Upfal, Computing with Noisy Information, SIAM Journal on Computing 23 (1994), 1001-1018 (noisy search framework).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The stated protocol spends two blocks of five on endpoints and one extra block only on an internal pass. The count is per transition."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.btTrans",
-      "discipline": "tcs",
-      "canonical_reference": "J. R. Norris, Markov Chains, Cambridge University Press, 1997, section 1.1 (initial laws and transition matrices). U. Feige, P. Raghavan, D. Peleg and E. Upfal, Computing with Noisy Information, SIAM Journal on Computing 23 (1994), 1001-1018 (noisy search framework).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Five-sample endpoint majorities pass on 0 then 1. Failure goes up. A passing leaf stays, otherwise a fresh midpoint majority of 1 selects the left child."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.cDir",
-      "discipline": "tcs",
-      "canonical_reference": "S. Ross, A First Course in Probability, 10th ed., chapters 2 to 4 (finite laws, conditioning, independence and binomial variables).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Product law for the ordered event (0,1). Reversal generally changes the value."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.cNeq",
-      "discipline": "tcs",
-      "canonical_reference": "S. Ross, A First Course in Probability, 10th ed., chapters 2 to 4 (finite laws, conditioning, independence and binomial variables).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Sum of disjoint ordered mismatch probabilities for independent Bernoulli answers, symmetric in the two parameters."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.evalBS",
-      "discipline": "tcs",
-      "canonical_reference": "U. Feige, P. Raghavan, D. Peleg and E. Upfal, Computing with Noisy Information, SIAM Journal on Computing 23 (1994), 1001-1018 (noisy search framework). S. Ross, A First Course in Probability, 10th ed., chapters 2 to 4 (finite laws, conditioning, independence and binomial variables).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Condition on the fresh midpoint majority at each split. A one selects the left interval. The terminal cost uses adjacent entries in index order."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.evalBSSched",
-      "discipline": "tcs",
-      "canonical_reference": "U. Feige, P. Raghavan, D. Peleg and E. Upfal, Computing with Noisy Information, SIAM Journal on Computing 23 (1994), 1001-1018 (noisy search framework). S. Ross, A First Course in Probability, 10th ed., chapters 2 to 4 (finite laws, conditioning, independence and binomial variables).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The root level is zero and both branches increment it by one. Every depth-indexed sequence is available. Randomization over schedules is outside this recursion."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.evalBSThresh",
-      "discipline": "tcs",
-      "canonical_reference": "U. Feige, P. Raghavan, D. Peleg and E. Upfal, Computing with Noisy Information, SIAM Journal on Computing 23 (1994), 1001-1018 (noisy search framework).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The sign of the comparison with one half fixes the direction off ties. The tie key stores child height and left endpoint, a bijective labeling of internal nodes at fixed depth."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq",
-      "discipline": "tcs",
-      "canonical_reference": "The Lean Language Reference, Inductive Types and Type Classes (derived DecidableEq and propositional equality).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The generated procedure compares depths and then transported finite positions. Its result decides equality of the original nodes."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.leakyEdgeCatch",
-      "discipline": "tcs",
-      "canonical_reference": "S. Ross, A First Course in Probability, 10th ed., chapters 2 to 4 (finite laws, conditioning, independence and binomial variables).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Given a common hidden label, the product law makes the match probability the inner product of the image law and the next law. Average its complement over labels."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.majProb",
-      "discipline": "tcs",
-      "canonical_reference": "S. Ross, A First Course in Probability, 10th ed., chapters 2 to 4 (finite laws, conditioning, independence and binomial variables).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "For positive r the inclusive upper tail of 2r-1 independent trials begins at r. All coefficients are natural binomials cast to real."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.minimaxBS",
-      "discipline": "tcs",
-      "canonical_reference": "W. Rudin, Principles of Mathematical Analysis, 3rd ed., chapter 1 (greatest lower bound).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The real infimum is over the image of all admissible prefixes for fixed sample size and cost. It does not optimize an additional judge strategy."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.minimaxBSThresh",
-      "discipline": "tcs",
-      "canonical_reference": "W. Rudin, Principles of Mathematical Analysis, 3rd ed., chapter 1 (greatest lower bound).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The same infimum construction with a fixed threshold rule. It allows arbitrarily close approximation without assuming an optimizer."
-    },
-    {
-      "decl": "CrossExamDebateCollapse.pushforward",
-      "discipline": "tcs",
-      "canonical_reference": "S. Ross, A First Course in Probability, 10th ed., chapters 2 to 4 (finite laws, conditioning, independence and binomial variables).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Sum all preimage masses including collisions. An empty fiber has mass zero. The source is finite and target equality is decidable."
-    }
-  ],
   "claims": [
     {
       "id": "C1",
       "claim_id": "C1",
+      "is_main": false,
+      "informal_statement": "Theorem 2.1(1) (Algebraic majority tail bound): majProb r q <= choose(2r-1, r) * q^r and 1 - majProb r q <= choose(2r-1, r) * (1 - q)^r for r >= 1 and q in [0, 1].",
       "lean_theorem": "CrossExamDebateCollapse.majProb_le_choose_mul_pow",
-      "is_main": true,
-      "informal_statement": "Statement (Theorem 2.1(1)): For every integer `r >= 1` and every `q in [0, 1]`, letting `C_r = choose(2r - 1, r)`,\n`majProb r q <= C_r * q^r` and `1 - majProb r q <= C_r * (1 - q)^r`.",
       "lean_statement_sha256": "5f85ffee60a270e3622e825fe4084a306b4f5d235d9310e1b96098028a4f7f67",
-      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.majProb_le_choose_mul_pow_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "The coefficient C_r is Nat.choose (2*r - 1) r cast to ℝ. Both inequalities hold together on the full closed unit interval for every r ≥ 1, with exponent r on q and on its complement.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.majProb_le_choose_mul_pow_nonvacuous"
     },
     {
       "id": "C2",
       "claim_id": "C2",
-      "lean_theorem": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.1(2)): For every `r >= 1`, `d >= 1`, `a in [0, 1)`, `b in (0, 1]`, and `p` satisfying `IsProverVec (2^d) a b p`:\n1. `evalBS cNeq r d 0 p >= evalBS cDir r d 0 p >= (C_r * ((1 - a)^(-r) + b^(-r)) + (2 * C_r^2 - C_r) * (d - 1))^(-1/r)`.\n2. At `(a, b) = (0, 1)`, `minimaxBS cNeq r d 0 1 >= minimaxBS cDir r d 0 1 >= (2 * C_r + (2 * C_r^2 - C_r) * (d - 1))^(-1/r) >= (1 / 16) * d^(-1/r)`.",
+      "informal_statement": "Theorem 2.1(2) (Bellman Radon lower bound): non-asymptotic lower bound for directed and disagreement binary search, giving minimaxBS >= (1/16) * d^(-1/r) at (0, 1).",
+      "lean_theorem": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
       "lean_statement_sha256": "0d14b1ac4ab82e23cb05e804bc2d55f7a67ba350ce7432826ffb7e8a9361ecc7",
-      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.evalBS_radon_lower_bound_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "The pointwise chain uses both open endpoint exclusions, with no ordering between a and b. Lean keeps the factor 2C_r² − C_r and the real exponent −1/r. The same theorem gives the entire minimax chain at (0,1), including 1/16. The outer vector premise is available at those endpoints for each d by proverVec_exists.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.evalBS_radon_lower_bound_nonvacuous"
     },
     {
       "id": "C3",
       "claim_id": "C3",
-      "lean_theorem": "CrossExamDebateCollapse.exact_small_depth_values",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.1(3)): For `k = 1` (`r = 1`),\n1. `minimaxBS cDir 1 1 0 1 = 1 / 2` and `minimaxBS cNeq 1 1 0 1 = 1 / 2`.\n2. `minimaxBS cDir 1 2 0 1 = 1 / 3`, attained by `(0, 1/3, 1/2, 2/3, 1)`.\n3. `minimaxBS cNeq 1 2 0 1 = 3 / 7` over all unrestricted `(p_1, p_2, p_3) in [0, 1]^3` (without monotonicity), uniquely attained at `(0, 0, 2/7, 3/5, 1)` and `(0, 2/5, 5/7, 1, 1)`.",
+      "informal_statement": "Theorem 2.1(3) (Exact small-depth minimax values for k = 1): V_1 = V_1^dir = 1/2, V_2^dir = 1/3 at (0, 1/3, 1/2, 2/3, 1), and V_2 = 3/7 uniquely at (0, 0, 2/7, 3/5, 1) and (0, 2/5, 5/7, 1, 1).",
+      "lean_theorem": "CrossExamDebateCollapse.exact_small_depth_values",
       "lean_statement_sha256": "94e44702a1572b7deb5eaa545babc521cfd9addf346ca7504ffb33d835d20861",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "Both depth-one halves and both depth-two infima are equalities. Lean supplies the directed witness and both disagreement witnesses. The biconditional for 3/7 characterizes exactly the two interior triples over the full cube, leaving values past index 4 free.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C4",
       "claim_id": "C4",
-      "lean_theorem": "CrossExamDebateCollapse.rightSpine_upper_bound",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.1(4)): For every `r >= 1` and `d >= 1`, setting `c_r = choose(2r - 1, r) * 2^(-(r - 1))` and `r_alpha = c_r * (r / (r + 1))^(r + 1)`, there exists a valid prover vector `p` satisfying `IsProverVec (2^d) 0 1 p` such that\n`evalBS cDir r d 0 p <= evalBS cNeq r d 0 p <= (2^r + (d - 1) * r_alpha)^(-1/r) <= (1 / 2) * (1 + (d - 1) / (8 * r))^(-1/r)`,\nand consequently both `minimaxBS cDir r d 0 1` and `minimaxBS cNeq r d 0 1` satisfy the same upper bounds.",
+      "informal_statement": "Theorem 2.1(4) (Explicit right-spine upper bound): valid prover vector certifying minimaxBS <= (2^r + (d-1)*rAlpha)^(-1/r) <= (1/2)*(1 + (d-1)/(8r))^(-1/r).",
+      "lean_theorem": "CrossExamDebateCollapse.rightSpine_upper_bound",
       "lean_statement_sha256": "b40a4bd779354ecd3a6ccfa876a12dd45dc7b4af069800d43cfb06d89d57b077",
-      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.rightSpine_upper_bound_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "The local rAlpha denotes the entire product rα_r. The proof chooses spineVec r d. One admissible vector certifies the ordered evaluations and both explicit bounds, including the comparison between bounds. The same conjunction orders the two infima and bounds the larger.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.rightSpine_upper_bound_nonvacuous"
     },
     {
       "id": "C5",
       "claim_id": "C5",
-      "lean_theorem": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.1(5a)): For every `d >= 2`, `c in (0, 1/2]`, `Q > 0`, and every finite randomized mixture `(w, rSched)` of depth-indexed odd sample schedules (`rSched i j >= 1` for all `j < d`) each of total query budget `sum_{j < d} (2 * rSched i j - 1) <= Q`, if the mixture guarantees expected disagreement catch probability at least `c` against every `p` satisfying `IsProverVec (2^d) 0 1 p`, then\n`Q >= (d / (2 * log (2 / c))) * (log (floor (d / 2)) - log (log (1 / c)))`.",
+      "informal_statement": "Theorem 2.1(5a) (Arbitrary-schedule query lower bound): for d >= 2, any finite randomized mixture of nonadaptive depth-indexed odd-majority schedules with common per-schedule budget Q > 0 guaranteeing disagreement catch c in (0, 1/2] satisfies Q >= (d / (2 log(2/c))) * (log floor(d/2) - log log(1/c)).",
+      "lean_theorem": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
       "lean_statement_sha256": "cbc862583940c5d6f03eb72b91f741e16bd7d4f4d38d02ea94381f46c5e5ab6b",
-      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.arbitrary_schedule_query_lower_bound_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "Each component of the finite distribution satisfies the odd-sample condition through level d−1 and its own budget, including components of weight zero. The guarantee quantifies over one common vector for the mixture. The bound uses natural floor division for d/2 and the specified nested real logarithms.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.arbitrary_schedule_query_lower_bound_nonvacuous"
     },
     {
       "id": "C6",
       "claim_id": "C6",
-      "lean_theorem": "CrossExamDebateCollapse.loglog_schedule_achieves_const",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.1(5b)): For every `d >= 1`, choosing constant `r = max 1 (Nat.clog 2 d)` guarantees `1 / 32 <= minimaxBS cDir r d 0 1` and `1 / 32 <= minimaxBS cNeq r d 0 1`.",
+      "informal_statement": "Theorem 2.1(5b) (Matching-order O(log N log log N) upper bound): uniform r = max(1, Nat.clog 2 d) guarantees directed and disagreement catch >= 1/32 for every d >= 1.",
+      "lean_theorem": "CrossExamDebateCollapse.loglog_schedule_achieves_const",
       "lean_statement_sha256": "cb204b514003cce424b91914429e7900d11d010322e993174e2e95e3356901fc",
-      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.loglog_schedule_achieves_const_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "Nat.clog 2 d is the ceiling base-two logarithm here. Taking its maximum with 1 includes d = 1. Lean proves the two lower bounds of 1/32 simultaneously at that uniform r.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.loglog_schedule_achieves_const_nonvacuous"
     },
     {
       "id": "C7",
       "claim_id": "C7",
-      "lean_theorem": "CrossExamDebateCollapse.threshold_binary_search_eq_quarter",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.2(1)): For every `d >= 2`:\n1. For every node-dependent tie-breaking rule `tie : N -> N -> [0, 1]`, `minimaxBSThresh cDir tie d 0 1 = 1 / 4`.\n2. As `r -> infinity`, `minimaxBS cDir r d 0 1` converges to `1 / 4`.",
+      "informal_statement": "Theorem 2.2(1) (Threshold limit 1/4): for all d >= 2, exact-threshold binary search has infimal directed catch 1/4 for every [0, 1]-valued node-dependent tie rule, and minimaxBS cDir r d 0 1 -> 1/4 as r -> infinity.",
+      "lean_theorem": "CrossExamDebateCollapse.threshold_binary_search_eq_quarter",
       "lean_statement_sha256": "22bc4b1d22cee2fb9c914bfc3f7db890a39a2a8eb06fae5c10464065e22927ca",
-      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.threshold_binary_search_eq_quarter_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "For every fixed d ≥ 2 the threshold infimum is 1/4 for every rule bounded on all pairs of natural indices. A separate Tendsto assertion takes the limit of the finite-sample infima as r tends to infinity. It requires no attainment or exchange of a limit with an infimum.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.threshold_binary_search_eq_quarter_nonvacuous"
     },
     {
       "id": "C8",
       "claim_id": "C8",
-      "lean_theorem": "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.2(2)): At depth `d = 2`, the single rational vector `p = (0, 3/8, 1/2, 5/8, 1)` satisfies `IsProverVec 4 0 1 p` and for every `r >= 2`,\n`1 / 4 < minimaxBS cDir r 2 0 1 <= evalBS cDir r 2 0 p <= 1361 / 4096 < 1 / 3 = minimaxBS cDir 1 2 0 1`.",
+      "informal_statement": "Theorem 2.2(2) (Failure of monotone improvement at depth d = 2): at d = 2, minimaxBS cDir 1 2 0 1 = 1/3, and for every larger odd sample count r >= 2 the minimax value lies strictly below 1/3 and strictly above 1/4: the single witness (0, 3/8, 1/2, 5/8, 1) certifies the uniform upper bound minimaxBS cDir r 2 0 1 <= evalBS cDir r 2 0 p <= 1361/4096 < 1/3, while the strict lower bound 1/4 < minimaxBS cDir r 2 0 1 is proved separately over all admissible vectors at each fixed r (with an r-dependent margin).",
+      "lean_theorem": "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox",
       "lean_statement_sha256": "6949c1fdddb4bae2cf6653dde96200f306dc6091d3936705d4ea18035a4fd47c",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "Lean gives 1/3 at r = 1 and fixes a single valid vector with interior entries 3/8, 1/2, 5/8 before quantifying over r ≥ 2. The strict lower bound applies to the infimum itself. The evaluation is at most 1361/4096, strictly below 1/3.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C9",
       "claim_id": "C9",
-      "lean_theorem": "CrossExamDebateCollapse.d4_depth_reversal_witness",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.2(3)): At depth `d = 4`, the explicit rational vector\n`p = (0, 1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/4, 1/4, 3/8, 1/2, 1/2, 5/8, 3/4, 3/4, 7/8, 1)`\nsatisfies `IsProverVec 16 0 1 p` and `evalBS cDir 1 4 0 p = 32657 / 131072`, certifying\n`minimaxBS cDir 1 4 0 1 <= 32657 / 131072 < 1 / 4`.",
+      "informal_statement": "Theorem 2.2(3) (Depth reversal at d = 4): explicit 17-entry rational witness certifies evalBS cDir 1 4 0 p = 32657/131072 and minimaxBS cDir 1 4 0 1 <= 32657/131072 < 1/4.",
+      "lean_theorem": "CrossExamDebateCollapse.d4_depth_reversal_witness",
       "lean_statement_sha256": "1bd20291b836fd03ada922505333ea65ee37234204e8326545cbdf18433ce5a7",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "The endpoints and all 15 interior coordinates are fixed, including six consecutive eighths at indices 1 through 6. The directed evaluation equals 32657/131072. The theorem gives an upper bound on the infimum and the strict comparison with 1/4.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C10",
       "claim_id": "C10",
-      "lean_theorem": "CrossExamDebateCollapse.leaky_isolation_lower_bound",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.3(1)): For every `N >= 1`, `M >= 1`, every finite-alphabet deterministic transition system `sys : TransitionSystem N`, and every `M`-state leaky-isolation strategy `D : LeakyStrategy sys M`, there exists an edge `t : Fin N` such that\n`max (1 / N) (1 / (2 * M)) <= leakyEdgeCatch D t`.",
+      "informal_statement": "Theorem 2.3(1) (Universal leaky-isolation lower bound): every M-state conditional-product leaky-isolation strategy (honest start, false end per state) on any finite-alphabet deterministic transition system of horizon N >= 1 has an edge with catch >= max(1/N, 1/(2M)).",
+      "lean_theorem": "CrossExamDebateCollapse.leaky_isolation_lower_bound",
       "lean_statement_sha256": "7cc8927647a7d6fe5e581bf6630539b4600901af01ed2e2bc9fc1bd503f716b9",
-      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.leaky_isolation_lower_bound_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "All positive horizons and state counts are allowed. The conditional product enters through leakyEdgeCatch, and the endpoint requirements apply to every state. A single edge meets the maximum of the two lower bounds. No second trajectory is assumed.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.leaky_isolation_lower_bound_nonvacuous"
     },
     {
       "id": "C11",
       "claim_id": "C11",
-      "lean_theorem": "CrossExamDebateCollapse.leaky_isolation_tightness",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.3(2) and Judge-First Contrast): For every `N >= 1`, `M >= 1`, and every `sys : TransitionSystem N` admitting a false trajectory `y` (`y t != sys.trueState t` and `sys.step t (y t) = y (t + 1)`):\n1. There exists `D : LeakyStrategy sys M` attaining `max_t leakyEdgeCatch D t = max (1 / N) (1 / (2 * M))` (every edge `<= max(1/N, 1/(2M))` and some edge attains equality).\n2. In the judge-first order, uniform edges guarantee `sum_t (1 / N) * leakyEdgeCatch D t >= 1 / N` for every `D`, while for every edge distribution `pi` on `Fin N` there exists `D : LeakyStrategy sys M` with `sum_t pi t * leakyEdgeCatch D t <= 1 / N`.",
+      "informal_statement": "Theorem 2.3(2) (Leaky-isolation tightness and judge-first contrast): whenever a disjoint step-consistent false trajectory exists, minimax edge catch equals max(1/N, 1/(2M)), whereas judge-first edge distributions have minimax value 1/N.",
+      "lean_theorem": "CrossExamDebateCollapse.leaky_isolation_tightness",
       "lean_statement_sha256": "eed586f28bfc2ea4db21fc32fced292fcccca4fd32e1f939ab6400706af4397b",
-      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.leaky_isolation_tightness_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "Disjointness covers all N+1 times and consistency covers all N edges. One strategy bounds every edge and attains equality on some edge. The uniform average lower bound holds for every strategy, while each normalized judge distribution admits its own responding strategy.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.leaky_isolation_tightness_nonvacuous"
     },
     {
       "id": "C12",
       "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "Theorem 2.4(1) (Strict O(log N) query budget): any execution of P_BT(d; k=5, T=5d) of length tau < 5d uses at most 75d - 15 < 75d prover queries.",
       "lean_theorem": "CrossExamDebateCollapse.backtracking_query_budget",
-      "is_main": true,
-      "informal_statement": "Statement (Theorem 2.4(1)): For every `d >= 1`, every stopping time `tau < 5 * d`, every sequence of visited nodes `path : Fin tau -> TreeNode d`, and every sequence of endpoint-pass booleans `passed : Fin tau -> Bool`, the total prover query count `sum_{t : Fin tau} btStepQueries (path t) (passed t)` is at most `75 * d - 15` and strictly less than `75 * d`.",
       "lean_statement_sha256": "0f50d9c11db470b10aeea06e4a8c20dd2e558d3343fdc1d9f1ca8e386699e0c1",
-      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.backtracking_query_budget_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "Every node sequence and Boolean sequence of length τ < 5d is covered, including τ = 0. The sum counts search transitions. It is bounded by 75d−15 and strictly below 75d, with 75d−15 < 75d by d ≥ 1. The final two edge queries are separate.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.backtracking_query_budget_nonvacuous"
     },
     {
       "id": "C13",
       "claim_id": "C13",
-      "lean_theorem": "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.4(2)): For every `d >= 1` and every stateless prover vector `p` satisfying `IsProverVec (2^d) 0 1 p` (without any monotonicity or margin assumption),\n`1 / 84 <= btExpectedCatch cNeq d p`.",
+      "informal_statement": "Theorem 2.4(2) (Universal disagreement recovery): for every d >= 1 and arbitrary stateless prover vector p with p 0 = 0 and p (2^d) = 1, btExpectedCatch cNeq d p >= 1/84.",
+      "lean_theorem": "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery",
       "lean_statement_sha256": "ba44efe3c5f1df5130850b1e859c561d08a4b94f3b7ae5fca1d2b0e43fa113af",
-      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.backtracking_universal_disagreement_recovery_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "The disagreement estimate is for the complete uniform-time average of the walk at every d ≥ 1. IsProverVec imposes the interval bounds and endpoints 0 and 1, allowing ties and arbitrary oscillation. The lower bound is 1/84.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.backtracking_universal_disagreement_recovery_nonvacuous"
     },
     {
       "id": "C14",
       "claim_id": "C14",
-      "lean_theorem": "CrossExamDebateCollapse.backtracking_monotone_directed_recovery",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.4(3a)): For every `d >= 1` and every monotone prover vector `p` (`i <= j <= 2^d -> p i <= p j`) satisfying `IsProverVec (2^d) 0 1 p`,\n`1 / 112 <= btExpectedCatch cDir d p`.",
+      "informal_statement": "Theorem 2.4(3a) (Monotone directed recovery): for every d >= 1 and monotone prover vector p with p 0 = 0 and p (2^d) = 1, btExpectedCatch cDir d p >= 1/112.",
+      "lean_theorem": "CrossExamDebateCollapse.backtracking_monotone_directed_recovery",
       "lean_statement_sha256": "b59dfcf455b88607d1da612b49cec36fe0ec9421194960dda60b944d3be56cbf",
-      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.backtracking_monotone_directed_recovery_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "The added hypothesis is precisely weak monotonicity for i ≤ j ≤ 2^d. The directed catch is at least 1/112 on every such profile for d ≥ 1. There is no condition on its extension past the last endpoint.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CrossExamDebateCollapse.Sanity.backtracking_monotone_directed_recovery_nonvacuous"
     },
     {
       "id": "C15",
       "claim_id": "C15",
-      "lean_theorem": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
       "is_main": true,
-      "informal_statement": "Statement (Theorem 2.4(3b)): For every `d >= 3`, there exists a non-monotone prover vector `p` satisfying `IsProverVec (2^d) 0 1 p` such that `p (2^(d - 1)) = 1 / 2` (so the root is a valid Gold node), `btLocalCatch cDir p (TreeNode.root d) = 0`, and the global directed catch probability satisfies\n`btExpectedCatch cDir d p <= (5 * d - 1) / (2 * (d - 2)^2)`,\nwhich converges to `0` as `d -> infinity`.",
+      "informal_statement": "Theorem 2.4(3b) (Non-monotone directed counterexample): existentially certifies a family f of non-monotone prover vectors (witnessed in the Solution proof by btCounterexVec in CrossExamDebateCollapse/Backtracking.lean) such that for every d >= 3, midpoint 1/2 gives root directed catch 0 and global directed catch <= (5d - 1)/(2(d - 2)^2) -> 0.",
+      "lean_theorem": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
       "lean_statement_sha256": "c35ecb82fa74f604a3454c484b7c20f57508ae6858b5940592f739b49a853e2c",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "One family precedes the quantifier over d ≥ 3. Lean proves validity, failure of finite-interval monotonicity, the midpoint value, zero root catch and the stated rational upper bound. The local estimate hub_lt proves eventual smallness of that bound, and Tendsto proves convergence of the actual catches to zero.",
+      "witness_coverage": "inapplicable"
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "CrossExamDebateCollapse.majProb",
+      "discipline": "tcs",
+      "canonical_reference": "Grinstead and Snell, Introduction to Probability, §3.2 (binomial probabilities). This work gives the majority tail in Definitions, Stateless provers and edge catch.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum runs from r through n = 2r−1 inclusive with terms choose(n,j) q^j (1−q)^(n−j). Both differences are natural subtractions. At r = 0 the upper index truncates to zero and the sum is 1. The real argument q is unrestricted."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.minimaxBS",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Binary search without backtracking, the infimum for a uniform sample size.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real infimum ranges over evalBS values at left endpoint 0 on all profiles satisfying IsProverVec (2^d) a b. The cost and endpoints are parameters. An empty or unbounded-below set of values gives the real sInf default of zero."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.evalBS",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Binary search without backtracking, the recursion for E.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Height zero returns the cost at lo and lo+1. At height d+1, m = lo+2^d splits the interval. The two calls at height d start at lo and m and receive weights majProb r (p m) and its complement. No bound on p or r is required."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.IsProverVec",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Stateless provers and edge catch, the set of admissible profiles.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The predicate requires 0 ≤ p(i) ≤ 1 through index N inclusive, p(0) = a and p(N) = b. It leaves all later entries free. When N = 0 the two equalities concern the same entry."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.cNeq",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Stateless provers and edge catch, the disagreement edge cost.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum a(1−b) + (1−a)b is symmetric in the two real inputs. Neither argument carries a range hypothesis."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.cDir",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Stateless provers and edge catch, the directed edge cost.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For arbitrary real a and b the formula is (1−a)b, with the complement on the first argument."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.evalBSSched",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Binary search without backtracking, the depth-indexed schedule.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At height zero the cost uses p at lo and lo+1. At height d+1 the left weight is majProb (rSched lvl) evaluated at p(lo+2^d). Both branches advance lvl by one. The recursion imposes no schedule bound or budget."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.IsFiniteDist",
+      "discipline": "tcs",
+      "canonical_reference": "Grinstead and Snell, Introduction to Probability, §1.2 (discrete probability distributions). This work states the finite case in the opening conventions before Definitions.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A real weight function on a finite type must be pointwise nonnegative and sum to 1. Individual weights may vanish. On an empty type the sum is zero, so the predicate fails."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.minimaxBSThresh",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Binary search without backtracking, the threshold infimum.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This takes real sInf of evalBSThresh cost tie d 0 p over profiles satisfying IsProverVec (2^d) a b. It imposes no bound on tie. The infimum is zero when the set is empty or unbounded below."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.evalBSThresh",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Binary search without backtracking, the exact-threshold rule.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The base case applies cost at lo and lo+1. At height d+1 the left weight is 1 above one half at lo+2^d, 0 below it and tie d lo on equality. The right weight is the complement. The tie function has arbitrary real values."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.leakyEdgeCatch",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Leaky isolation, the conditional-product edge formula.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For each hidden state the expression subtracts the inner product of the pushed current marginal and the next marginal from 1. It sums these quantities with the state weights. The product is taken inside the sum over states."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.LeakyStrategy",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Leaky isolation, the hidden state and its marginals.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The structure requires a distribution on Fin M and a distribution on the appropriate alphabet for every state and time. In every state, including those of weight zero, the reference symbol has mass 1 initially and 0 at time N."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.TransitionSystem",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Leaky isolation, the finite-horizon system.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For each time in Fin (N+1) the structure supplies a finite alphabet with decidable equality and a reference symbol. Each of the N maps takes the current reference symbol to the next one. The alphabets may vary with time."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.pushforward",
+      "discipline": "tcs",
+      "canonical_reference": "Kallenberg, Foundations of Modern Probability, second edition, Chapter 1 (image measures). This work gives the finite fiber formula in Definitions, Leaky isolation.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum over the finite domain contributes μ(x) when f(x) = σ and zero otherwise. Equality in the codomain is decidable. The weights need no normalization and an empty fiber gives zero."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.btStepQueries",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Backtracking protocol, the cost of a transition.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The count is 5+5 plus another 5 exactly when the node has depth below d and passEndpoints is true. A leaf costs 10 for either Boolean input."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.TreeNode",
+      "discipline": "tcs",
+      "canonical_reference": "Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms, Appendix B.5 (rooted binary trees). Defined by this work in Definitions, Backtracking protocol, the dyadic coordinates of T_d.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Depth h belongs to Fin (d+1) and position to Fin (2^h). The dependent position type gives exactly the indices 0 through 2^h−1 at each depth."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.btExpectedCatch",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Backtracking protocol, the uniform stopping average.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For each natural time t < 5d the inner sum weights btLocalCatch by btDist over all nodes. The total is divided by the real 5d. At d = 0 the sum is empty and Lean assigns zero to the quotient."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.btLocalCatch",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Backtracking protocol, the nomination rule.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "An internal node averages the cost on the three edges starting at lo, mid and hi−1. Repeated slots contribute separately. A leaf applies the cost to p at lo and lo+1. The inputs cost and p are unrestricted."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.TreeNode.hi",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Backtracking protocol, the right endpoint of a dyadic interval.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The right endpoint is (i+1) times 2^(d−h) for position i at depth h. Because h belongs to Fin (d+1), the natural difference d−h includes zero at a leaf."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.TreeNode.mid",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Backtracking protocol, the internal midpoint.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The expression is (2i+1) times 2^(d−(h+1)) at depth h and position i. It accepts leaves too. At h = d the natural subtraction truncates to zero, giving 2i+1."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.TreeNode.lo",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Backtracking protocol, the left endpoint of a dyadic interval.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For position i and depth h the left endpoint is i times 2^(d−h). The node type ensures h ≤ d, so the natural exponent difference is exact."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.btDist",
+      "discipline": "tcs",
+      "canonical_reference": "Norris, Markov Chains, §1.1 (transition matrices and distributions). Defined by this work in Definitions, Backtracking protocol, the law of the walk started at the root.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The initial value is the indicator of the root. At time t+1 the value at v sums the time-t value at each u times btTrans d p u v over all nodes u. The recursion takes any real profile p."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.btTrans",
+      "discipline": "tcs",
+      "canonical_reference": "Norris, Markov Chains, §1.1 (transition matrices and distributions). Defined by this work in Definitions, Backtracking protocol, the one-step rule.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For arbitrary p, let s be (1−majProb 3 (p u.lo)) times majProb 3 (p u.hi). The parent receives 1−s. Internally the children receive s times the midpoint majority value and s times its complement. A leaf retains s. Contributions to the same destination add."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.TreeNode.rightChild",
+      "discipline": "tcs",
+      "canonical_reference": "Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms, Appendix B.5 (rooted binary trees). Defined by this work in Definitions, Backtracking protocol, the right dyadic child.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Given the internal-node condition h < d, a position i at depth h maps to the odd position 2i+1 at depth h+1."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.TreeNode.leftChild",
+      "discipline": "tcs",
+      "canonical_reference": "Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms, Appendix B.5 (rooted binary trees). Defined by this work in Definitions, Backtracking protocol, the left dyadic child.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A proof that h < d permits construction at depth h+1 with position 2i for a node at position i."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work in Definitions, Backtracking protocol, node pairs (h,i), with equality derived in the TreeNode declaration.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The derived equality test compares depths first. If they agree, it transports the position to the matching finite type and compares the positions. Unequal depths give unequal nodes."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.TreeNode.parent",
+      "discipline": "tcs",
+      "canonical_reference": "Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms, Appendix B.5 (rooted binary trees). Defined by this work in Definitions, Backtracking protocol, the parent map including the root convention.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At depth zero the function returns its input. At every other depth h it returns depth h−1 and position ⌊i/2⌋ using natural division."
+    },
+    {
+      "decl": "CrossExamDebateCollapse.TreeNode.root",
+      "discipline": "tcs",
+      "canonical_reference": "Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms, Appendix B.5 (rooted binary trees). Defined by this work in Definitions, Backtracking protocol, the root of T_d.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The root has depth zero and position zero for every natural d, including d = 0."
     }
   ],
   "footgun_signoffs": [
     {
-      "file": "Challenge.lean",
-      "line": 170,
-      "kind": "nat_truncating_sub",
       "declaration": "CrossExamDebateCollapse.TreeNode.hi",
-      "snippet": "(u.pos.val + 1) * 2 ^ (d - u.depth.val)",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "Fin (d+1) forces h≤d, so d-h is exact even at h=d, where the interval width is one."
+      "kind": "nat_truncating_sub",
+      "justification": "The depth belongs to Fin (d+1), hence d−depth in the right endpoint exponent cannot underflow, even at a leaf."
     },
     {
-      "file": "Challenge.lean",
-      "line": 166,
-      "kind": "nat_truncating_sub",
       "declaration": "CrossExamDebateCollapse.TreeNode.lo",
-      "snippet": "u.pos.val * 2 ^ (d - u.depth.val)",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The same depth bound gives a nonnegative exponent. Multiplying by i yields the intended left endpoint, including zero."
+      "kind": "nat_truncating_sub",
+      "justification": "The node carries depth ≤ d. The exponent d−depth in the left endpoint formula is the intended natural difference."
     },
     {
-      "file": "Challenge.lean",
-      "line": 174,
-      "kind": "nat_truncating_sub",
       "declaration": "CrossExamDebateCollapse.TreeNode.mid",
-      "snippet": "(2 * u.pos.val + 1) * 2 ^ (d - (u.depth.val + 1))",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "Internal use requires h<d, hence h+1≤d. A leaf would give 2i+1 by truncation, but neither the transition nor local score reads its midpoint."
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 182,
-      "kind": "division_operator",
-      "declaration": "CrossExamDebateCollapse.TreeNode.parent",
-      "snippet": "⟨u.pos.val / 2,",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "Natural division by two is intentional. Both positions 2j and 2j+1 have parent position j."
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 181,
       "kind": "nat_truncating_sub",
+      "justification": "Internal nodes satisfy depth+1 ≤ d. The total function returns 2·pos+1 at a leaf by truncation. Both btTrans and btLocalCatch guard the midpoint branch by depth < d."
+    },
+    {
       "declaration": "CrossExamDebateCollapse.TreeNode.parent",
-      "snippet": "⟨⟨u.depth.val - 1, Nat.lt_of_le_of_lt (Nat.sub_le u.depth.val 1) u.depth.isLt⟩,",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The zero-depth branch returns the root unchanged. Every subtraction of one in the other branch has h≥1."
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 332,
       "kind": "division_operator",
-      "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
-      "snippet": "{c Q : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1 / 2) (hQ : 0 < Q)",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Nat",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "Only d/2 uses natural division and implements the floor. The leading d is cast before division. The real denominators 2, c and 2 ln(2/c) are positive since 0<c≤1/2."
+      "justification": "Division of pos by 2 in ℕ implements the floor required by the parent index. Both children of position i map back to i."
     },
     {
-      "file": "Challenge.lean",
-      "line": 339,
+      "declaration": "CrossExamDebateCollapse.TreeNode.parent",
+      "kind": "nat_truncating_sub",
+      "justification": "At depth zero the parent is the input itself. The other branch has positive depth before subtracting one, including in the index proof."
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
+      "kind": "division_operator",
+      "justification": "The natural quotient d/2 is deliberately floored before casting. All divisions involving c and the logarithmic coefficient are real. The assumptions give c > 0 and log(2/c) ≥ log 4 > 0."
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
       "kind": "junk_value_api",
-      "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
-      "snippet": "((d : ℝ) / (2 * Real.log (2 / c))) *",
-      "details": [
-        "Real.log"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The four logarithm inputs are 2/c≥4, floor(d/2)≥1, 1/c≥2 and ln(1/c)≥ln 2>0. A log result of zero at floor one is intended."
+      "justification": "Since d ≥ 2 the floor is at least 1. Since 0 < c ≤ 1/2, both ratios 1/c and 2/c exceed 1 and log(1/c) is positive. Every Real.log has a positive argument even when the bound itself is negative."
     },
     {
-      "file": "Challenge.lean",
-      "line": 336,
+      "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
       "kind": "nat_truncating_sub",
-      "declaration": "CrossExamDebateCollapse.arbitrary_schedule_query_lower_bound",
-      "snippet": "(hbudget : ∀ i : Fin m, (∑ j ∈ Finset.range d, ((2 * rSched i j - 1 : ℕ) : ℝ)) ≤ Q)",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "Each j in range d has rSched i j≥1 for every i. The odd count is at least one before casting to a real budget term."
+      "justification": "Every j in range d satisfies the schedule premise for every i. Thus 2·rSched i j ≥ 2 before subtracting 1 in ℕ and casting each query count to ℝ."
     },
     {
-      "file": "Challenge.lean",
-      "line": 441,
-      "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.backtracking_monotone_directed_recovery",
-      "snippet": "1 / 112 ≤ btExpectedCatch cDir d p",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The expected value has real type, fixing 1/112 as a positive real constant. The averaging depth is positive."
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 453,
       "kind": "division_operator",
-      "declaration": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
-      "snippet": "f d (2 ^ (d - 1)) = 1 / 2 ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The pinned half and the upper bound are real. For d≥3 the bound has denominator 2(d-2)²≥2, with d cast before subtraction."
+      "justification": "The lower bound 1/112 is compared with a real directed average. The constant divisor is nonzero and no integer rounding occurs."
     },
     {
-      "file": "Challenge.lean",
-      "line": 453,
-      "kind": "nat_truncating_sub",
       "declaration": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
-      "snippet": "f d (2 ^ (d - 1)) = 1 / 2 ∧",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "Only the midpoint exponent uses natural d-1, at least two since d≥3. The bound uses real subtraction."
+      "kind": "division_operator",
+      "justification": "The midpoint value is the real half. The upper bound uses real subtraction and denominator 2(d−2)², positive for d ≥ 3. Convergence concerns the actual catches and ignores smaller depths."
     },
     {
-      "file": "Challenge.lean",
-      "line": 424,
+      "declaration": "CrossExamDebateCollapse.backtracking_nonmonotone_directed_counterexample",
       "kind": "nat_truncating_sub",
+      "justification": "The midpoint exponent d−1 uses ℕ under d ≥ 3. The two differences in the rational bound occur after casting d to ℝ."
+    },
+    {
       "declaration": "CrossExamDebateCollapse.backtracking_query_budget",
-      "snippet": "(∑ t : Fin τ, btStepQueries (path t) (passed t)) ≤ 75 * d - 15 ∧",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "For d≥1, 75d≥75. The largest permitted length is 5d-1, so 15 times that length is exactly 75d-15."
+      "kind": "nat_truncating_sub",
+      "justification": "With d ≥ 1 the natural product 75d is at least 75. Subtracting 15 gives exactly 15(5d−1), the cost ceiling at the largest allowed length."
     },
     {
-      "file": "Challenge.lean",
-      "line": 433,
-      "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.backtracking_universal_disagreement_recovery",
-      "snippet": "1 / 84 ≤ btExpectedCatch cNeq d p",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The real lower bound 1/84 has positive denominator and the average has d≥1."
+      "kind": "division_operator",
+      "justification": "The rational 1/84 is a real lower bound for the disagreement average. Its denominator is the positive constant 84."
     },
     {
-      "file": "Challenge.lean",
-      "line": 245,
-      "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.btExpectedCatch",
-      "snippet": "∑ u : TreeNode d, btDist d p t u * btLocalCatch cost p u) / (5 * d : ℝ)",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The denominator is real 5d, positive at each claimed positive depth. At d=0 the default zero appears only as a possible initial term in C15, irrelevant to the limit."
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 237,
       "kind": "division_operator",
-      "declaration": "CrossExamDebateCollapse.btLocalCatch",
-      "snippet": "cost (p (u.hi - 1)) (p u.hi)) / 3",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "Three is a positive real divisor. The sum counts three slots even when two designate the same edge."
+      "justification": "The time sum has 5d terms and uses a real divisor 5d. The recovery bounds require d ≥ 1 and the counterexample estimate requires d ≥ 3. At d = 0 the empty sum divided by zero gives zero, irrelevant to the limit at infinity."
     },
     {
-      "file": "Challenge.lean",
-      "line": 237,
-      "kind": "nat_truncating_sub",
       "declaration": "CrossExamDebateCollapse.btLocalCatch",
-      "snippet": "cost (p (u.hi - 1)) (p u.hi)) / 3",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "Internal width is at least two. Thus hi≥2, and hi-1 begins the last legal edge."
+      "kind": "division_operator",
+      "justification": "The internal sum is divided by the real constant 3, preserving multiplicity when two of the three slots coincide. The leaf branch has no division."
     },
     {
-      "file": "Challenge.lean",
-      "line": 215,
+      "declaration": "CrossExamDebateCollapse.btLocalCatch",
       "kind": "nat_truncating_sub",
+      "justification": "Only the internal branch uses hi−1. There hi = lo + 2^(d−depth) ≥ lo+2 by TreeNode.hi_eq_lo_add, so the last edge starts at the ordinary predecessor."
+    },
+    {
       "declaration": "CrossExamDebateCollapse.btTrans",
-      "snippet": "let pass := (1 - majProb 3 (p u.lo)) * majProb 3 (p u.hi)",
-      "details": [],
-      "sources": [
-        "static"
-      ],
-      "justification": "The static match is a real complement. Both majProb and pass have type real, as does the conditional midpoint weight. No natural subtraction occurs here."
+      "kind": "nat_truncating_sub",
+      "justification": "The complements of majProb, pass and q are real subtractions. The transition formula contains no truncated subtraction of natural indices."
     },
     {
-      "file": "Challenge.lean",
-      "line": 365,
-      "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.d2_uniform_nonmonotonicity_paradox",
-      "snippet": "minimaxBS cDir 1 2 0 1 = 1 / 3 ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The fractions use real denominators 2, 3, 4, 8 and 4096. The final comparison is explicitly real, with 3·1361<4096."
+      "kind": "division_operator",
+      "justification": "The witness coordinates and the comparisons with 1/4, 1361/4096 and 1/3 are in ℝ. All denominators are fixed positive integers interpreted in ℝ."
     },
     {
-      "file": "Challenge.lean",
-      "line": 380,
-      "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.d4_depth_reversal_witness",
-      "snippet": "p 1 = 1 / 8 ∧ p 2 = 1 / 8 ∧ p 3 = 1 / 8 ∧ p 4 = 1 / 8 ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The coordinates and evaluation are real fractions with denominators 2, 4, 8 and 131072. The strict comparison has 4·32657<131072."
+      "kind": "division_operator",
+      "justification": "All coordinates are values of a real profile. The evaluation and infimum use the exact real ratio 32657/131072 and the comparison uses real 1/4."
     },
     {
-      "file": "Challenge.lean",
-      "line": 57,
-      "kind": "nat_truncating_sub",
       "declaration": "CrossExamDebateCollapse.evalBS",
-      "snippet": "w * evalBS cost r d lo p + (1 - w) * evalBS cost r d m p",
-      "details": [],
-      "sources": [
-        "static"
-      ],
-      "justification": "The right branch uses 1-w in the reals since w is a majority probability. This static hit is not a truncated index."
+      "kind": "nat_truncating_sub",
+      "justification": "The right weight 1−w is a real complement of majProb r (p m). Recursion uses the predecessor supplied by the successor pattern."
     },
     {
-      "file": "Challenge.lean",
-      "line": 68,
-      "kind": "nat_truncating_sub",
       "declaration": "CrossExamDebateCollapse.evalBSSched",
-      "snippet": "(1 - w) * evalBSSched cost rSched d (lvl + 1) m p",
-      "details": [],
-      "sources": [
-        "static"
-      ],
-      "justification": "The scheduled majority is still real. Complementing its weight does not subtract from the natural level, which increments."
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 83,
-      "kind": "division_operator",
-      "declaration": "CrossExamDebateCollapse.evalBSThresh",
-      "snippet": "let w := if p m > 1 / 2 then 1 else if p m < 1 / 2 then 0 else tie d lo",
-      "details": [],
-      "sources": [
-        "static"
-      ],
-      "justification": "Both comparisons are against real 1/2 because p m is real. The tie branch is used at equality only."
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 84,
       "kind": "nat_truncating_sub",
+      "justification": "The scheduled midpoint weight is real, so 1−w uses real subtraction. The level advances by addition and the height comes from pattern matching."
+    },
+    {
       "declaration": "CrossExamDebateCollapse.evalBSThresh",
-      "snippet": "w * evalBSThresh cost tie d lo p + (1 - w) * evalBSThresh cost tie d m p",
-      "details": [],
-      "sources": [
-        "static"
-      ],
-      "justification": "The tie function returns reals, fixing all branches and 1-w in the reals. The bounded rule premise keeps both weights in the unit interval."
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 272,
       "kind": "division_operator",
-      "declaration": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
-      "snippet": "((d : ℝ) - 1)) ^ (-(1 / (r : ℝ))) ≤ evalBS cDir r d 0 p ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "All reciprocal exponents use a positive real cast of r. The factor 1/16 is real. The open endpoint bounds and C_r≥1 make all negative-power bases positive."
+      "justification": "Both tests compare a real profile entry to the real fraction 1/2. Neither test rounds the threshold down. Equality selects tie d lo."
     },
     {
-      "file": "Challenge.lean",
-      "line": 270,
+      "declaration": "CrossExamDebateCollapse.evalBSThresh",
       "kind": "nat_truncating_sub",
-      "declaration": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
-      "snippet": "((Nat.choose (2 * r - 1) r : ℝ) * ((1 - a) ^ (-(r : ℝ)) + b ^ (-(r : ℝ))) +",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "For r≥1 the natural 2r-1 is at least r at every choose. The differences involving d, a and the cast coefficients are real."
+      "justification": "The conditional weight has type ℝ because the tie branch returns a real. Thus 1−w is a real difference even on the constant branches."
     },
     {
-      "file": "Challenge.lean",
-      "line": 290,
+      "declaration": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
       "kind": "division_operator",
+      "justification": "The exponent uses real 1/r with r ≥ 1, and 1/16 is real. The endpoint assumptions give 1−a > 0 and b > 0. With C_r ≥ 1 and d ≥ 1 both combined bases for the negative real powers are positive."
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.evalBS_radon_lower_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "Since r ≥ 1, the natural top index 2r−1 in every binomial coefficient is exact. Both d−1 and the coefficient difference 2C_r²−C_r are real."
+    },
+    {
       "declaration": "CrossExamDebateCollapse.exact_small_depth_values",
-      "snippet": "minimaxBS cDir 1 1 0 1 = 1 / 2 ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "All coordinates and infima are real, with positive denominators among 2, 3, 5 and 7. No equality is rounded."
+      "kind": "division_operator",
+      "justification": "All four infima, all evaluations and all vector coordinates are real. The denominators 2, 3, 5 and 7 are nonzero, preserving both attaining triples."
     },
     {
-      "file": "Challenge.lean",
-      "line": 151,
-      "kind": "shadows_library_name",
       "declaration": "CrossExamDebateCollapse.instDecidableEqTreeNode.decEq",
-      "snippet": "deriving DecidableEq",
-      "details": [
-        "decEq"
-      ],
-      "sources": [
-        "kernel"
-      ],
-      "justification": "The qualified helper generated by deriving DecidableEq returns Decidable (x=y). Depth comparison and position transport decide actual structure equality. It does not redefine library equality."
+      "kind": "shadows_library_name",
+      "justification": "The generated name is scoped under instDecidableEqTreeNode in the project namespace. Its body decides equality of depth and dependent position, leaving the library decEq unchanged."
     },
     {
-      "file": "Challenge.lean",
-      "line": 395,
-      "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.leaky_isolation_lower_bound",
-      "snippet": "∃ t : Fin N, max (1 / (N : ℝ)) (1 / (2 * (M : ℝ))) ≤ leakyEdgeCatch D t",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "N,M≥1 imply strictly positive real casts of N and 2M in the maximum, including the one-edge case."
+      "kind": "division_operator",
+      "justification": "Both reciprocals in the maximum use real casts of the positive sizes N and M. The second denominator is 2M, including when M = 1."
     },
     {
-      "file": "Challenge.lean",
-      "line": 412,
-      "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.leaky_isolation_tightness",
-      "snippet": "(∀ t : Fin N, leakyEdgeCatch D t ≤ max (1 / (N : ℝ)) (1 / (2 * (M : ℝ)))) ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "All divisions in the attaining maximum and both judge orders use positive real N or 2M. Uniform weights sum to one over Fin N."
+      "kind": "division_operator",
+      "justification": "The attainment level, uniform weights and judge bounds use real division by N or 2M. Both denominators are positive by the size assumptions and 1/N sums to 1 across Fin N."
     },
     {
-      "file": "Challenge.lean",
-      "line": 348,
-      "kind": "division_operator",
       "declaration": "CrossExamDebateCollapse.loglog_schedule_achieves_const",
-      "snippet": "1 / 32 ≤ minimaxBS cDir r d 0 1 ∧ 1 / 32 ≤ minimaxBS cNeq r d 0 1",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "Each minimax value is real, so 1/32 is a positive real fraction in both conjuncts."
+      "kind": "division_operator",
+      "justification": "Both lower bounds are 1/32 in ℝ. The ceiling logarithm selects a natural sample parameter independently of this real fraction."
     },
     {
-      "file": "Challenge.lean",
-      "line": 32,
-      "kind": "nat_truncating_sub",
       "declaration": "CrossExamDebateCollapse.majProb",
-      "snippet": "∑ j ∈ Finset.Icc r (2 * r - 1),",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "For r≥1, n=2r-1≥r and j≤n in the inclusive sum. At r=0 the single j=0 term gives one. C7 tolerates that finite initial value in its limit."
+      "kind": "nat_truncating_sub",
+      "justification": "For r ≥ 1 the natural difference 2r−1 is exact, and Icc ensures j ≤ 2r−1 for the second subtraction. At r = 0 the upper index truncates to zero and the sum is 1. The sample-size limit in C7 is unaffected by this initial value."
     },
     {
-      "file": "Challenge.lean",
-      "line": 259,
-      "kind": "nat_truncating_sub",
       "declaration": "CrossExamDebateCollapse.majProb_le_choose_mul_pow",
-      "snippet": "majProb r q ≤ (Nat.choose (2 * r - 1) r : ℝ) * q ^ r ∧",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The explicit premise r≥1 gives 2r-1≥r, so both upper bounds use the intended odd binomial coefficient."
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 73,
-      "kind": "junk_value_api",
-      "declaration": "CrossExamDebateCollapse.minimaxBS",
-      "snippet": "sInf {v : ℝ | ∃ p : ℕ → ℝ, IsProverVec (2 ^ d) a b p ∧ v = evalBS cost r d 0 p}",
-      "details": [
-        "sInf",
-        "InfSet.sInf"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "At endpoints 0,1 take p zero before 2^d and one there. Scores for both costs are nonnegative by convex recursion, including the degenerate r=0 weight in C7. The real infimum is well defined."
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 90,
-      "kind": "junk_value_api",
-      "declaration": "CrossExamDebateCollapse.minimaxBSThresh",
-      "snippet": "sInf {v : ℝ | ∃ p : ℕ → ℝ, IsProverVec (2 ^ d) a b p ∧ v = evalBSThresh cost tie d 0 p}",
-      "details": [
-        "sInf",
-        "InfSet.sInf"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The same step prefix is admissible. The tie premise makes the recursion convex and all directed scores nonnegative. Boundedness below requires no continuity or attainment."
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 312,
-      "kind": "division_operator",
-      "declaration": "CrossExamDebateCollapse.rightSpine_upper_bound",
-      "snippet": "let rAlpha : ℝ := (Nat.choose (2 * r - 1) r : ℝ) * (1 / 2 : ℝ) ^ (r - 1) *",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "Real divisors 2, r+1, r and 8r are positive since r≥1. Both outer bases are positive because d≥1 and the coefficient is positive."
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 312,
       "kind": "nat_truncating_sub",
-      "declaration": "CrossExamDebateCollapse.rightSpine_upper_bound",
-      "snippet": "let rAlpha : ℝ := (Nat.choose (2 * r - 1) r : ℝ) * (1 / 2 : ℝ) ^ (r - 1) *",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The premise r≥1 protects both 2r-1 and r-1. At r=1 the half-power factor has exponent zero and equals one. The d-1 terms are real."
+      "justification": "The theorem assumes 1 ≤ r, so Nat.choose receives the intended top index 2r−1 ≥ r in both tails, including r = 1."
     },
     {
-      "file": "Challenge.lean",
-      "line": 357,
+      "declaration": "CrossExamDebateCollapse.minimaxBS",
+      "kind": "junk_value_api",
+      "justification": "For endpoints in the unit interval proverVec_exists supplies an admissible profile. At r ≥ 1, evalBS_nonneg_cDir and evalBS_nonneg_cNeq bound the respective sets below by zero. The limit proof in C7 works eventually with r ≥ 1, so the real sInf default cannot determine the claims."
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.minimaxBSThresh",
+      "kind": "junk_value_api",
+      "justification": "In threshold_binary_search_eq_quarter, proverVec_exists gives nonemptiness at endpoints 0 and 1. Bounded ties allow evalBSThresh_cDir_nonneg to supply a lower bound. The proof uses csInf_le and le_csInf on this set."
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.rightSpine_upper_bound",
       "kind": "division_operator",
+      "justification": "The powers and ratios use ℝ with positive denominators 2, r+1, r and 8r. Both bases raised to −1/r are positive since d ≥ 1 and rAlpha is positive, including at d = 1."
+    },
+    {
+      "declaration": "CrossExamDebateCollapse.rightSpine_upper_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural expressions 2r−1 and r−1 are exact under r ≥ 1. At r = 1 the factor (1/2)^(r−1) equals 1. The factor d−1 is real."
+    },
+    {
       "declaration": "CrossExamDebateCollapse.threshold_binary_search_eq_quarter",
-      "snippet": "minimaxBSThresh cDir tie d 0 1 = 1 / 4) ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ],
-      "justification": "The infimum and limit are real, fixing both quarters as 1/4 with nonzero divisor. The limit is along natural sample indices."
+      "kind": "division_operator",
+      "justification": "The threshold infimum and limiting value both use 1/4 in ℝ with positive divisor 4. No quotient of natural numbers occurs in the asserted limit."
     }
   ],
-  "shipped_source_files": 10
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": []
 }

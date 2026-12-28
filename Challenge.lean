@@ -27,7 +27,10 @@ matched by `Solution.lean` via `comparator.json`.
 namespace CrossExamDebateCollapse
 
 /-- Probability that at least `r` out of `2 * r - 1` independent `Bernoulli(q)` trials
-return `1` (the odd-sample majority probability `M_{2r-1}(q)` for `r ≥ 1`). -/
+return `1` (the odd-sample majority probability `M_{2r-1}(q)` for `r ≥ 1`).
+Both subtractions are taken in `ℕ` and are exact for `r ≥ 1`: then `1 ≤ 2 * r`, and every
+index `j` of the sum satisfies `j ≤ 2 * r - 1`. At `r = 0` the difference `2 * r - 1` truncates
+to `0` and the sum equals `1`; no compared theorem makes a claim about that value. -/
 def majProb (r : ℕ) (q : ℝ) : ℝ :=
   ∑ j ∈ Finset.Icc r (2 * r - 1),
     (Nat.choose (2 * r - 1) j : ℝ) * q ^ j * (1 - q) ^ (2 * r - 1 - j)
@@ -101,7 +104,9 @@ def pushforward {α β : Type} [Fintype α] [DecidableEq β]
 /-- A finite-alphabet deterministic transition system of horizon `N`:
 finite alphabets `Alphabet t` for `t ∈ {0, ..., N}`, arbitrary deterministic transition
 maps `step t : Alphabet t → Alphabet (t + 1)`, and a reference trajectory `trueState`
-satisfying `step t (trueState t) = trueState (t + 1)`. -/
+satisfying `step t (trueState t) = trueState (t + 1)`. The instances
+`TransitionSystem.instFintypeAlphabet` and `TransitionSystem.instDecidableEqAlphabet` below
+pass its fields `fintypeAlphabet` and `decEqAlphabet` to instance search and add no condition. -/
 structure TransitionSystem (N : ℕ) where
   Alphabet : Fin (N + 1) → Type
   [fintypeAlphabet : ∀ t, Fintype (Alphabet t)]
@@ -143,7 +148,10 @@ def leakyEdgeCatch {N M : ℕ} {sys : TransitionSystem N}
 
 /-- A node in the full binary tree `T_d` of dyadic subintervals of `[0, 2^d]` (having
 `2^(d+1) - 1` nodes total): `depth ∈ {0, ..., d}` is the distance from the root, and
-`pos ∈ {0, ..., 2^depth - 1}` is the left-to-right index at that depth. -/
+`pos ∈ {0, ..., 2^depth - 1}` is the left-to-right index at that depth. The instance
+`TreeNode.instFintype` below enumerates the nodes through their bijection with the pairs of a
+depth `h : Fin (d + 1)` and a position in `Fin (2 ^ h)`, so a sum over `TreeNode d` takes every
+node once. -/
 @[ext]
 structure TreeNode (d : ℕ) where
   depth : Fin (d + 1)

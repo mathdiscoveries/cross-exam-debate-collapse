@@ -21,9 +21,11 @@ Proves Theorem 2.2:
 - `threshold_binary_search_eq_quarter` (Theorem 2.2(1)): for every `d ≥ 2`, exact-threshold
   binary search has infimal directed catch `minimaxBSThresh cDir tie d 0 1 = 1 / 4` under any
   tie-breaking rule `tie : ℕ → ℕ → [0, 1]`, and `minimaxBS cDir r d 0 1 → 1 / 4` as `r → ∞`.
-- `d2_uniform_nonmonotonicity_paradox` (Theorem 2.2(2)): for every `r ≥ 2`,
-  `1 / 4 < minimaxBS cDir r 2 0 1 ≤ 1361 / 4096 < 1 / 3 = minimaxBS cDir 1 2 0 1`,
-  certified uniformly by `(0, 3/8, 1/2, 5/8, 1)` together with an explicit positive gap above `1/4`.
+- `d2_uniform_nonmonotonicity_paradox` (Theorem 2.2(2)): `minimaxBS cDir 1 2 0 1 = 1 / 3`, and the
+  single vector `p = (0, 3/8, 1/2, 5/8, 1)` satisfies, for every `r ≥ 2`,
+  `1 / 4 < minimaxBS cDir r 2 0 1 ≤ evalBS cDir r 2 0 p ≤ 1361 / 4096 < 1 / 3`.
+  The vector `p` gives the upper bound. The strict lower bound is proved over all valid prover
+  vectors at each fixed `r`, with a margin that depends on `r`.
 - `d4_depth_reversal_witness` (Theorem 2.2(3)): explicit rational depth-4 vector witnessing
   `minimaxBS cDir 1 4 0 1 ≤ 32657 / 131072 < 1 / 4`.
 -/

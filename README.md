@@ -57,7 +57,7 @@ Key motivating and related works logged in the literature search:
 - A. Pelc, *Searching games with errors -- fifty years of coping with liars*, Theor. Comput. Sci. 270(1-2) (2002), 71-109, `doi:10.1016/S0304-3975(01)00303-6`.
 - R. M. Karp and R. Kleinberg, *Noisy binary search and its applications*, Proc. SODA (2007), 881-890, `Zbl 1302.68107`.
 - M. Ben-Or and A. Hassidim, *The Bayesian learner is optimal for noisy binary search (and pretty good for quantum as well)*, Proc. FOCS (2008), 221-230, `doi:10.1109/FOCS.2008.58`.
-- Y. Gu and Y. Xu, *Optimal bounds for noisy sorting*, Proc. STOC (2023), `doi:10.1145/3564246.3585131`.
+- Y. Gu and Y. Xu, *Optimal bounds for noisy sorting*, Proc. STOC (2023), `doi:10.1145/3564246.3585131`, `arXiv:2302.12440`.
 - L. Gretta and E. Price, *Sharp noisy binary search with monotonic probabilities*, LIPIcs ICALP 2024, Article 75, `doi:10.4230/LIPIcs.ICALP.2024.75`.
 - D. Dereniowski, A. Łukasiewicz, and P. Uznański, *Noisy (binary) searching: simple, fast and correct*, LIPIcs STACS 2025, Article 29, `doi:10.4230/LIPIcs.STACS.2025.29`.
 - Robert D. Nowak, "The Geometry of Generalized Binary Search" ([arXiv:0910.4397](https://arxiv.org/abs/0910.4397)).

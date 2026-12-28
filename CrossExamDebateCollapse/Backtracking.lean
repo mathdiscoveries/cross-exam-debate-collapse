@@ -24,10 +24,12 @@ Proves Theorem 2.4 for the finite-horizon dyadic tree-walk protocol `P_BT(d; k =
   `1 / 84 ≤ btExpectedCatch cNeq d p`;
 - `backtracking_monotone_directed_recovery` (Theorem 2.4(3a)): for every `d ≥ 1` and every
   monotone prover vector `p` with `p 0 = 0, p (2^d) = 1`, `1 / 112 ≤ btExpectedCatch cDir d p`;
-- `backtracking_nonmonotone_directed_counterexample` (Theorem 2.4(3b)): for every `d ≥ 3`,
-  explicit non-monotone prover vector `p` where the root is a Valid Gold node (`p (2^(d-1)) = 1/2`),
-  yet `btLocalCatch cDir p (TreeNode.root d) = 0` and
-  `btExpectedCatch cDir d p ≤ (5d - 1) / (2 * (d - 2)^2) → 0` as `d → ∞`.
+- `backtracking_nonmonotone_directed_counterexample` (Theorem 2.4(3b)): there is a family
+  `f : ℕ → ℕ → ℝ`, for which the proof takes `btCounterexVec`, such that for every `d ≥ 3` the
+  function `f d` is a non-monotone valid prover vector with endpoints `(0, 1)`, the root is a
+  Valid Gold node (`f d (2^(d-1)) = 1/2`), yet `btLocalCatch cDir (f d) (TreeNode.root d) = 0` and
+  `btExpectedCatch cDir d (f d) ≤ (5d - 1) / (2 * (d - 2)^2)`. Moreover,
+  `btExpectedCatch cDir d (f d) → 0` as `d → ∞`.
 -/
 
 @[expose] public section
