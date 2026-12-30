@@ -1,4 +1,4 @@
-# CrossExamDebateCollapse (Lean 4)
+# Exact collapse, non-monotonicity, leaky isolation, and backtracking recovery in cross-examination debate (Lean 4)
 
 > Generated and machine-checked by AI systems. No human mathematician has yet refereed the proof.
 
@@ -65,4 +65,4 @@ Key motivating and related works logged in the literature search:
 - Jiawei Li, Zhiyang Xun, Lijie Chen, Jonah Brown-Cohen, "How to Have a Sensitive Debate: An Instance-Optimal Protocol for AI Debate" ([arXiv:2610.02557](https://arxiv.org/abs/2610.02557)).
 - Ziyi Guan, Yael Tauman Kalai, Ron Rothblum, Zoe Xi, "Efficient Scalable Oversight via Rewinding" ([arXiv:2610.40535](https://arxiv.org/abs/2610.40535)).
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

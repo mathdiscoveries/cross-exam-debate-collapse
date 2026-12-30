@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Exact Collapse, Non-Monotonicity, Leaky Isolation, and Backtracking Recovery in Cross-Examination Debate"
+title: "Exact collapse, non-monotonicity, leaky isolation, and backtracking recovery in cross-examination debate"
 abstract: "Generated and checked by AI systems directed by the author. Covers all 15 of 15 compared mathematical statements in pure-kernel Lean 4. No human mathematician has yet refereed the proof."
 authors:
   - family-names: "Hughes"
