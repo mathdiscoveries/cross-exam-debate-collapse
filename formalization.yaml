@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25327504"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion write-up and archive. Covers all 15 of 15 compared mathematical statements (grouped as 13 main results + 2 supporting statements in the companion write-up; tracked with is_main: true on all 15 compared declarations as a coverage flag in CrossExamDebateCollapse/fidelity.json) in pure-kernel Lean 4 (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/cross-exam-debate-collapse."
+    note: "Companion write-up and archive. Covers all 15 of 15 compared mathematical statements (13 main results + 2 supporting statements) in pure-kernel Lean 4 (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). All 15 claim entries of CrossExamDebateCollapse/fidelity.json have counts_as_lean: true and fidelity: exact. The 13 main results have is_main: true. The two supporting statements, majProb_le_choose_mul_pow and backtracking_query_budget, have is_main: false. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/cross-exam-debate-collapse."
   - title: "AI safety via debate"
     authors:
       - "Geoffrey Irving"
@@ -33,7 +33,7 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/1805.00899"
     relationship: background
-    note: "arXiv:1805.00899 (2018); arXiv bibliographic record and abstract read directly. Introduces the AI safety via debate formulation motivating subsequent cross-examination and doubly-efficient protocols."
+    note: "arXiv:1805.00899 (2018); open-access PDF read directly (Abstract, Sections 1 and 2.2). Introduces the AI safety via debate formulation motivating subsequent cross-examination and doubly-efficient protocols."
   - title: "Scalable AI Safety via Doubly-Efficient Debate"
     authors:
       - "Jonah Brown-Cohen"
@@ -78,7 +78,7 @@ sources:
     type: other
     location: "https://www.alignmentforum.org/posts/Br4xDbYu4Frwrb64a/writeup-progress-on-ai-safety-via-debate-1"
     relationship: background
-    note: "AI Alignment Forum technical writeup (February 2020); secondary summary read, full post unread. Introduced cross-examination of isolated debater copies."
+    note: "AI Alignment Forum technical writeup (February 2020); the post itself was opened in the prior-work search, for its example of cross-examination on a computation. Introduced cross-examination of isolated debater copies."
   - title: "Computing with noisy information"
     authors:
       - "Uriel Feige"
@@ -89,7 +89,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1137/S0097539791195877"
     relationship: background
-    note: "SIAM Journal on Computing 23(5) (1994), 1001-1018 (zbMATH Zbl 0813.68057 record read; paywalled journal PDF unread). Foundational O(log n) backtracking tree walk for monotone noisy binary search with fixed bounded error."
+    note: "SIAM Journal on Computing 23(5) (1994), 1001-1018 (Zbl 0813.68057); the full text was opened in the prior-work search, for its noisy binary search algorithm. Foundational O(log n) backtracking tree walk for monotone noisy binary search with fixed bounded error."
   - title: "Searching games with errors -- fifty years of coping with liars"
     authors:
       - "Andrzej Pelc"
@@ -97,7 +97,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1016/S0304-3975(01)00303-6"
     relationship: background
-    note: "Theoretical Computer Science 270(1-2) (2002), 71-109 (zbMATH Zbl 0984.68041 record read; paywalled journal PDF unread). Survey of searching games with errors and noisy binary search."
+    note: "Theoretical Computer Science 270(1-2) (2002), 71-109 (Zbl 0984.68041); the full text was opened in the prior-work search, for its section on random errors. Survey of searching games with errors and noisy binary search."
   - title: "Noisy binary search and its applications"
     authors:
       - "Richard M. Karp"
@@ -106,7 +106,7 @@ sources:
     type: paper
     location: "https://zbmath.org/1302.68107"
     relationship: background
-    note: "Proceedings of SODA 2007, 881-890 (zbMATH Zbl 1302.68107 record read; proceedings PDF unread). Studies noisy binary search for unknown monotonic probabilities p_1 <= ... <= p_n."
+    note: "Proceedings of SODA 2007, 881-890 (Zbl 1302.68107); the copy on an author's page was opened in the prior-work search, the proceedings PDF is unread. Studies noisy binary search for unknown monotonic probabilities p_1 <= ... <= p_n."
   - title: "The Bayesian learner is optimal for noisy binary search (and pretty good for quantum as well)"
     authors:
       - "Michael Ben-Or"
@@ -115,7 +115,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1109/FOCS.2008.58"
     relationship: background
-    note: "Proceedings of FOCS 2008, 221-230 (bibliographic record and abstract read; paywalled proceedings PDF unread). Optimal Bayesian noisy binary search in the monotone fixed-error setting."
+    note: "Proceedings of FOCS 2008, 221-230; the arXiv version, arXiv:quant-ph/0703231, was opened in the prior-work search, the proceedings PDF is unread. Optimal Bayesian noisy binary search in the monotone fixed-error setting."
   - title: "Optimal bounds for noisy sorting"
     authors:
       - "Yuzhou Gu"
@@ -124,7 +124,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1145/3564246.3585131"
     relationship: background
-    note: "Proceedings of STOC 2023, also arXiv:2302.12440 (zbMATH/STOC record read; paywalled proceedings PDF unread). Sharp constants for noisy binary search and noisy sorting on ordered inputs."
+    note: "Proceedings of STOC 2023, also arXiv:2302.12440; the arXiv version was read (Abstract, Sections 1 and 2), the proceedings PDF is unread. Sharp constants for noisy binary search and noisy sorting on ordered inputs."
   - title: "Sharp noisy binary search with monotonic probabilities"
     authors:
       - "Lucas Gretta"
@@ -133,7 +133,7 @@ sources:
     type: paper
     location: "https://doi.org/10.4230/LIPIcs.ICALP.2024.75"
     relationship: background
-    note: "LIPIcs ICALP 2024, Article 75 (zbMATH/LIPIcs record read; full PDF unread). Sharp high-probability noisy binary search under monotonic probabilities."
+    note: "LIPIcs ICALP 2024, Article 75, also arXiv:2311.00840; the open-access text was read (Abstract, Section 1). Sharp high-probability noisy binary search under monotonic probabilities."
   - title: "Noisy (binary) searching: simple, fast and correct"
     authors:
       - "Dariusz Dereniowski"
@@ -143,7 +143,7 @@ sources:
     type: paper
     location: "https://doi.org/10.4230/LIPIcs.STACS.2025.29"
     relationship: background
-    note: "LIPIcs STACS 2025, Article 29 (zbMATH/LIPIcs record read; full PDF unread). Optimal noisy binary searching in sorted arrays and graphs."
+    note: "LIPIcs STACS 2025, Article 29, also arXiv:2107.05753; the open-access text was read (Abstract, Section 1). Optimal noisy binary searching in sorted arrays and graphs."
   - title: "The Geometry of Generalized Binary Search"
     authors:
       - "Robert D. Nowak"
@@ -152,7 +152,7 @@ sources:
     location: "https://arxiv.org/abs/0910.4397"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "arXiv:0910.4397; full text opened in the prior-work search, for the parts on noisy generalized binary search. Conjectures that repeated queries cost an extra logarithmic factor there, for a noise bound below 1/2; no result on debate or on catch probabilities."
   - title: "When Honesty is Not Enough in AI Debate"
     authors:
       - "Rayne Holland"
@@ -163,7 +163,7 @@ sources:
     location: "https://arxiv.org/abs/2609.29189"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "arXiv:2609.29189; full text opened in the prior-work search, for its theorems. Bounds what a biased debater discloses in the stochastic-oracle cross-examination protocol; no binary search."
   - title: "How to Have a Sensitive Debate: An Instance-Optimal Protocol for AI Debate"
     authors:
       - "Jiawei Li"
@@ -175,7 +175,7 @@ sources:
     location: "https://arxiv.org/abs/2610.02557"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "arXiv:2610.02557; full text opened in the prior-work search, for its bounds on a cheating debater. Studies decay in the depth of a decomposition tree with a given block sensitivity, not repeated midpoint majorities."
   - title: "Efficient Scalable Oversight via Rewinding"
     authors:
       - "Ziyi Guan"
@@ -187,7 +187,7 @@ sources:
     location: "https://arxiv.org/abs/2610.40535"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "arXiv:2610.40535; full text opened in the prior-work search, for its lemmas on rewinding. Binds the prover by restoring an earlier state; no binary search for an inconsistent step."
   - title: "Quantum Search in an Ordered List via Adaptive Learning"
     authors:
       - "Michael Ben-Or"
@@ -197,12 +197,12 @@ sources:
     location: "https://arxiv.org/abs/quant-ph/0703231"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "arXiv:quant-ph/0703231 (2007); the arXiv version of the FOCS 2008 paper by the same authors listed above, opened in the prior-work search. Noisy binary search in a sorted list with one fixed error probability."
 
 related_formalizations: []
 
 status:
-  scope: "Pure-kernel Lean 4 formalization (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Covers all 15 of 15 compared statements (grouped as 13 main results + 2 supporting statements — majProb_le_choose_mul_pow and backtracking_query_budget — in the companion write-up, while CrossExamDebateCollapse/fidelity.json marks is_main: true on all 15 compared declarations as a coverage flag)."
+  scope: "Pure-kernel Lean 4 formalization (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Covers all 15 of 15 compared statements (13 main results + 2 supporting statements). All 15 claim entries of CrossExamDebateCollapse/fidelity.json have counts_as_lean: true and fidelity: exact. The 13 main results have is_main: true. The two supporting statements, majProb_le_choose_mul_pow and backtracking_query_budget, have is_main: false."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -228,7 +228,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI review systems operated by the author"
-  notes: "In addition to mechanical kernel checking via lake build, CrossExamDebateCollapse/Verify.lean (149 explicitly listed project-local proof-library declarations, zero sorry outside Challenge.lean, zero native_decide, standard axioms only), and local kernel specification comparison against comparator.json (independent Palomar Comparator verification runs after submission), a recorded automated statement-fidelity assessment in CrossExamDebateCollapse/fidelity.json examined all 27 explicit core definitions and structures plus the derived equality procedure instDecidableEqTreeNode.decEq (28 audited domain entries total), all 15 compared theorem statements in Challenge.lean (all 15 carry is_main: true in CrossExamDebateCollapse/fidelity.json as a coverage flag, grouped as 13 main results + 2 supporting statements in the companion write-up), all 11 hypothesis-satisfiability witnesses plus 54 definition controls in CrossExamDebateCollapse/Sanity.lean, and all 37 static/kernel specification checks by mapping and comparing each formal declaration against the informal mathematical statements of the companion write-up (15 of 15 exact). No human mathematician has yet refereed the proof."
+  notes: "In addition to mechanical kernel checking via lake build, CrossExamDebateCollapse/Verify.lean (149 explicitly listed project-local proof-library declarations, zero sorry outside Challenge.lean, zero native_decide, standard axioms only), and local kernel specification comparison against comparator.json (independent Palomar Comparator verification runs after submission), a recorded automated statement-fidelity assessment in CrossExamDebateCollapse/fidelity.json examined all 27 explicit core definitions and structures plus the derived equality procedure instDecidableEqTreeNode.decEq (28 audited domain entries total), all 15 compared theorem statements in Challenge.lean (all 15 have counts_as_lean: true and fidelity: exact; is_main is true for the 13 main results and false for the two supporting statements, majProb_le_choose_mul_pow and backtracking_query_budget), all 11 hypothesis-satisfiability witnesses plus 54 definition controls in CrossExamDebateCollapse/Sanity.lean, and all 37 static/kernel specification checks by mapping and comparing each formal declaration against the informal mathematical statements of the companion write-up (15 of 15 exact). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CrossExamDebateCollapse"

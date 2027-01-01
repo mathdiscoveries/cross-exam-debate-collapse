@@ -8,7 +8,7 @@ Companion write-up and archive: <https://mathdiscoveries.org/results/cross-exam-
 
 ## Compared Statements (15 of 15 Exact: 13 Main Results + 2 Supporting Statements)
 
-All 15 statements listed in `comparator.json` are specified in `Challenge.lean` and proved in `CrossExamDebateCollapse` (re-exported by `Solution.lean`); the companion write-up groups entries 1 and 12 (`majProb_le_choose_mul_pow` and `backtracking_query_budget`) as supporting statements and the remaining 13 as main results (while `CrossExamDebateCollapse/fidelity.json` sets `is_main: true` across all 15 compared declarations to track full comparison-surface coverage):
+All 15 statements listed in `comparator.json` are specified in `Challenge.lean` and proved in `CrossExamDebateCollapse` (re-exported by `Solution.lean`); the companion write-up groups entries 1 and 12 (`majProb_le_choose_mul_pow` and `backtracking_query_budget`) as supporting statements and the remaining 13 as main results. In `CrossExamDebateCollapse/fidelity.json` all 15 claim entries have `counts_as_lean: true` and `fidelity: exact`; `is_main` is `true` for the 13 main results and `false` for the two supporting statements:
 
 1. `CrossExamDebateCollapse.majProb_le_choose_mul_pow`
 2. `CrossExamDebateCollapse.evalBS_radon_lower_bound`
@@ -28,12 +28,12 @@ All 15 statements listed in `comparator.json` are specified in `Challenge.lean` 
 
 ## Verification Surface
 
-- `Challenge.lean`: Frozen specification containing all 27 explicit core definitions/structures (plus 3 explicit typeclass instances and derived `instDecidableEqTreeNode.decEq`, giving 28 audited domain entries total) and all 15 compared theorem statements.
+- `Challenge.lean`: Frozen specification containing all 27 explicit core definitions/structures and all 15 compared theorem statements. The 28 `domain_model_checks` in `CrossExamDebateCollapse/fidelity.json` cover these 27 and the derived equality procedure `instDecidableEqTreeNode.decEq`. `Challenge.lean` also declares 3 explicit instances, `TransitionSystem.instFintypeAlphabet`, `TransitionSystem.instDecidableEqAlphabet` and `TreeNode.instFintype`, which have no entry of their own among those 28.
 - `Solution.lean`: Re-exports `CrossExamDebateCollapse` without introducing additional axioms or `sorry`.
 - `comparator.json`: Lists all 15 compared theorems under permitted axioms `propext`, `Classical.choice`, and `Quot.sound` (`0 sorry` outside `Challenge.lean`, `0 native_decide`).
 - `CrossExamDebateCollapse/Sanity.lean`: 65 named theorems: 28 affirmative and 26 negative definition checks across the specification surface, plus 11 hypothesis-satisfiability witnesses covering all 11 binder-bearing compared theorems (the remaining 4 theorems are closed propositions).
 - `CrossExamDebateCollapse/Verify.lean` and `CrossExamDebateCollapse/axioms.out`: `#print axioms` reports for the 149 explicitly listed proof-library declarations (15 compared + 134 supporting; `Sanity.lean` is checked separately).
-- `CrossExamDebateCollapse/receipt.json` and `CrossExamDebateCollapse/fidelity.json`: Kernel verification receipt and recorded statement-fidelity assessment (`15 of 15` compared declarations exact — tracked with `is_main: true` for all 15 coverage entries in `fidelity.json` and grouped as 13 main results + 2 supporting statements in the companion write-up — `28 of 28` audited domain-model entries exact across the 27 explicit core definitions plus derived `instDecidableEqTreeNode.decEq`, and all `37` static/kernel specification checks verified safe).
+- `CrossExamDebateCollapse/receipt.json` and `CrossExamDebateCollapse/fidelity.json`: Kernel verification receipt and recorded statement-fidelity assessment (`15 of 15` compared declarations exact, each with `counts_as_lean: true`; `is_main` is `true` for the 13 main results and `false` for `majProb_le_choose_mul_pow` and `backtracking_query_budget`; `28 of 28` audited domain-model entries exact across the 27 explicit core definitions plus derived `instDecidableEqTreeNode.decEq`, and all `37` static/kernel specification checks verified safe).
 
 ## Build and Comparator Replay
 
